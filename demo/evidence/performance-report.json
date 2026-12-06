@@ -1,0 +1,29 @@
+{
+  "environment": "Windows 11 / headless Chromium / Playwright Python",
+  "checks": [
+    {
+      "fixture": "100_150",
+      "load_seconds": 0.239,
+      "global_ready_seconds": 0.375,
+      "nodes": 100,
+      "edges": 150,
+      "search_results": 1,
+      "list_reachable": 100,
+      "js_heap_mb": 3.26,
+      "errors": [],
+      "target_under_2s": true
+    },
+    {
+      "fixture": "500_800",
+      "load_seconds": 0.302,
+      "global_ready_seconds": 0.977,
+      "nodes": 500,
+      "edges": 800,
+      "search_results": 1,
+      "list_reachable": 500,
+      "js_heap_mb": 5.2,
+      "errors": [],
+      "target_under_2s": true
+    }
+  ]
+}

@@ -1,0 +1,1043 @@
+{
+  "schema_version": 4,
+  "workspace_id": "starmap-domain-career-general",
+  "title": "通用求职与就业合规（全专业示例）",
+  "revision": 1,
+  "created_at": "2026-12-04T03:00:00Z",
+  "updated_at": "2026-12-04T03:00:00Z",
+  "nodes": [
+    {
+      "id": "cg-jd-decompose",
+      "type": "mechanism",
+      "title": "JD 要求拆解与三态映射",
+      "aliases": [],
+      "domain": "career.general",
+      "summary": "把岗位 JD 原句拆成可学习、可验证的要求，逐条映射到知识空间并标记 covered/thin/gap/unmapped。",
+      "blocks": [
+        {
+          "id": "b-b3ce60897ed2",
+          "kind": "text",
+          "heading": "拆解方法",
+          "text": "保存 JD 原句与日期 → 逐条拆出知识要求（可补课）与非知识要求（经验年限、证书、到岗时间）→ 每条连接概念节点或实践任务。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-4972ea0d7f89",
+          "kind": "text",
+          "heading": "三态判定",
+          "text": "covered：有证据且显示类型与局限；thin：有知识但证据不足或只有即时表现；gap：空间缺可映射知识；unmapped：歧义或非知识要求，待人工核对。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-ea3fbb5bfef1",
+          "kind": "counterexample",
+          "heading": "边界",
+          "text": "「3 年经验」等非知识要求不得虚构可补课解决；禁止录取概率、胜任评分与无依据百分比。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-c4143f2b5bf3",
+          "kind": "text",
+          "heading": "核验状态",
+          "text": "本方法为 Skill 协议综合，无单一权威原文；判定规则见 references/career-protocol.md。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "cg-star",
+      "type": "concept",
+      "title": "STAR 结构化表达",
+      "aliases": [
+        "STAR法则",
+        "结构化面试表达"
+      ],
+      "domain": "career.expression",
+      "summary": "用情境（S）、任务（T）、行动（A）、结果（R）四要素组织经历叙述，让面试官能复核你做了什么。",
+      "blocks": [
+        {
+          "id": "b-45d5a4d86f8c",
+          "kind": "text",
+          "heading": "四要素",
+          "text": "S/T：背景与要解决的问题；A：你本人的具体行动（不是团队笼统动作）；R：可核验的结果与数据。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-d1975fe54666",
+          "kind": "counterexample",
+          "heading": "常见错误",
+          "text": "只罗列职责（「负责公众号运营」）而没有行动与结果；把团队成果写成个人贡献；用形容词代替事实（「效果很好」）。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-2ab31c22cb6c",
+          "kind": "text",
+          "heading": "证据边界",
+          "text": "结果未知或无数据时标 evidence_gaps，不编数字；模拟练习不包装成工作成果。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-5e1273aa9909",
+          "kind": "text",
+          "heading": "非技术岗适用",
+          "text": "师范、机械、经管、高职等专业的实习、社团、课程项目同样可用 STAR；行动与结果换成教学、工艺改进、活动组织等本专业事实。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "cg-evidence-gaps",
+      "type": "concept",
+      "title": "经历证据缺口（evidence_gaps）",
+      "aliases": [],
+      "domain": "career.expression",
+      "summary": "简历与面试叙述中缺少可核验事实的位置；必须显式标记，而不是用编造补齐。",
+      "blocks": [
+        {
+          "id": "b-fe150cd8ab73",
+          "kind": "text",
+          "heading": "定义",
+          "text": "结果数据缺失、个人贡献不明、时间线对不上、只有自述没有产物，都属于证据缺口。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-17761dff09ec",
+          "kind": "text",
+          "heading": "处理规则",
+          "text": "未知进 evidence_gaps；用户确认的自述仍是自述，不是独立验证；补齐靠真实材料（作品、记录、证明），不靠措辞包装。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-fd90d8ad2b76",
+          "kind": "text",
+          "heading": "与 JD 映射的关系",
+          "text": "只有自述的经历在 JD 映射中最多记 thin，不得升 covered。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "cg-probation-law",
+      "type": "concept",
+      "title": "试用期法定上限",
+      "aliases": [
+        "试用期规定",
+        "劳动合同法第十九条"
+      ],
+      "domain": "career.compliance",
+      "summary": "试用期时长由劳动合同期限分档决定，全国统一的强制性规定；口头承诺不能突破。",
+      "blocks": [
+        {
+          "id": "b-e3976038b2f4",
+          "kind": "text",
+          "heading": "法条原文（第十九条）",
+          "text": "劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。",
+          "source_refs": [
+            "src-lcl-2012"
+          ]
+        },
+        {
+          "id": "b-a7f5a6df1039",
+          "kind": "text",
+          "heading": "次数与包含关系",
+          "text": "同一用人单位与同一劳动者只能约定一次试用期；试用期包含在劳动合同期限内；劳动合同仅约定试用期的，试用期不成立，该期限为劳动合同期限。",
+          "source_refs": [
+            "src-lcl-2012"
+          ]
+        },
+        {
+          "id": "b-3b7a6f2143a0",
+          "kind": "text",
+          "heading": "不得约定试用期的情形",
+          "text": "以完成一定工作任务为期限的劳动合同或者劳动合同期限不满三个月的，不得约定试用期。",
+          "source_refs": [
+            "src-lcl-2012"
+          ]
+        },
+        {
+          "id": "b-7272a93b4927",
+          "kind": "text",
+          "heading": "试用期工资（第二十条）",
+          "text": "不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。",
+          "source_refs": [
+            "src-lcl-2012"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-lcl-2012"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "cg-probation-trap",
+      "type": "cause",
+      "title": "辨析「试用期 6 个月但先签 1 年合同」",
+      "aliases": [],
+      "domain": "career.compliance",
+      "summary": "HR 口头承诺「试用期 6 个月，先签 1 年合同，转正再重签」——该安排违反第十九条分档上限与次数限制。",
+      "blocks": [
+        {
+          "id": "b-687fc4aa409b",
+          "kind": "example",
+          "heading": "案例（虚构演示）",
+          "text": "某公司口头承诺试用期 6 个月，但先签 1 年期劳动合同，声称转正后再重签长期合同。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-1a398e47fab9",
+          "kind": "text",
+          "heading": "法律三段论",
+          "text": "大前提：1 年期合同属「一年以上不满三年」，试用期不得超过二个月（第十九条）。小前提：约定 6 个月试用期。结论：超出法定上限，违法。「先签短合同再重签」不能规避：试用期包含在合同期限内，且同一单位只能约定一次试用期。",
+          "source_refs": [
+            "src-lcl-2012",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-97d1753791d6",
+          "kind": "text",
+          "heading": "救济（第八十三条）",
+          "text": "依据第八十三条：违法约定的试用期由劳动行政部门责令改正；已经履行的，以试用期满月工资为标准，按已经履行的超过法定试用期的期间支付赔偿金。",
+          "source_refs": [
+            "src-lcl-2012"
+          ]
+        },
+        {
+          "id": "b-1f4fa3a5355f",
+          "kind": "text",
+          "heading": "边界",
+          "text": "本节点是学习用途的法条辨析，不构成个案法律意见；具体争议咨询当地人社部门或申请劳动仲裁。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-lcl-2012",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "cg-report-cert",
+      "type": "concept",
+      "title": "就业报到证取消",
+      "aliases": [
+        "报到证",
+        "取消报到证"
+      ],
+      "domain": "career.compliance",
+      "summary": "2023 年起不再发放就业报到证，补办、改派手续取消，不再是招聘录用、落户、档案转递的必需材料。",
+      "blocks": [
+        {
+          "id": "b-1c5e925d582f",
+          "kind": "text",
+          "heading": "政策原文",
+          "text": "从2023年起，不再发放《全国普通高等学校本专科毕业生就业报到证》和《全国毕业研究生就业报到证》，取消就业报到证补办、改派手续，不再将就业报到证作为办理高校毕业生招聘录用、落户、档案接收转递等手续的必需材料。（国办发〔2022〕13号 第（十）条）",
+          "source_refs": [
+            "src-gov-2022-13"
+          ]
+        },
+        {
+          "id": "b-6e9e48362229",
+          "kind": "text",
+          "heading": "旧证处理",
+          "text": "之前档案材料中的就业报到证应继续保存，缺失的无需补办。（2023 档案转递通知 第一条）",
+          "source_refs": [
+            "src-archive-2023"
+          ]
+        },
+        {
+          "id": "b-5af2bf2e9df6",
+          "kind": "counterexample",
+          "heading": "常见误解纠正",
+          "text": "「毕业必须办报到证」「报到证丢了要补办」在 2023 年起均已不成立；替代环节是毕业去向登记制度。",
+          "source_refs": [
+            "src-gov-2022-13",
+            "src-archive-2023"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-gov-2022-13",
+        "src-archive-2023"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "cg-archive-transfer",
+      "type": "mechanism",
+      "title": "毕业生档案转递规则",
+      "aliases": [
+        "档案转递",
+        "毕业生档案"
+      ],
+      "domain": "career.compliance",
+      "summary": "档案按毕业去向转递到对应机构，通过机要通信或邮政特快专递转出，严禁个人自带。",
+      "blocks": [
+        {
+          "id": "b-fddbf3732349",
+          "kind": "text",
+          "heading": "转递去向",
+          "text": "到机关、国有企事业单位就业或定向招生就业的，转递至就业单位或定向单位；到非公单位就业的，转递至就业地或户籍地公共就业人才服务机构；暂未就业的，转递至户籍地公共就业人才服务机构。（国办发〔2022〕13号 第（十二）条）",
+          "source_refs": [
+            "src-gov-2022-13"
+          ]
+        },
+        {
+          "id": "b-c36c81f2db5c",
+          "kind": "text",
+          "heading": "转递渠道（硬约束）",
+          "text": "高校填写《高等学校毕业生档案转递单》，明确就业单位名称、转递编号等信息，随档案材料密封后，按规定通过机要通信或邮政特快专递渠道转出档案。严禁个人自带档案。",
+          "source_refs": [
+            "src-archive-2023"
+          ]
+        },
+        {
+          "id": "b-681bfa7291c0",
+          "kind": "text",
+          "heading": "接收核验",
+          "text": "档案管理服务机构可根据毕业生姓名和转递编号，在全国高校毕业生毕业去向登记系统查询核验；缺少关键材料的按告知承诺制处理。",
+          "source_refs": [
+            "src-archive-2023"
+          ]
+        },
+        {
+          "id": "b-abf48660d936",
+          "kind": "counterexample",
+          "heading": "常见误解纠正",
+          "text": "「档案可以自己拿着去人才市场」是错的；个人自带档案违反转递规定，接收机构可拒收，且影响后续政审、职称、落户等手续。",
+          "source_refs": [
+            "src-archive-2023",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-gov-2022-13",
+        "src-archive-2023"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "cg-local-policy",
+      "type": "concept",
+      "title": "地方人才补贴与企业隐性要求",
+      "aliases": [],
+      "domain": "career.general",
+      "summary": "各地当年的人才补贴、落户细则与企业隐性筛选条件；时效性强、地区差异大，本轮未核验。",
+      "blocks": [
+        {
+          "id": "b-771ae0e4c15f",
+          "kind": "text",
+          "heading": "信息性质",
+          "text": "唐山（或任何目标城市）当年的生活补贴、租房补贴、落户条件以当地最新官方公告为准；企业隐性要求（如院校层次、实习时长偏好）多来自经验总结，不是公开规则。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-2ba29be09650",
+          "kind": "text",
+          "heading": "核验状态",
+          "text": "本节点全部内容为 model_synthesis + unverified，不得当作已确认事实；使用前检索「唐山市 人力资源和社会保障局 高校毕业生 补贴 公告」等关键词核对当年文件。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-096068b1e3f5",
+          "kind": "text",
+          "heading": "与法定规则的区别",
+          "text": "试用期上限、档案转递是全国统一的强制性规定，可核验；地方补贴是时效性政策，必须查当年原文。两类信息的证据强度不同。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "cg-interview-q",
+      "type": "question",
+      "title": "面试问题：请讲一段你推动事情落地的实习经历",
+      "aliases": [],
+      "domain": "career.expression",
+      "summary": "原始面试问题（虚构演示，非技术岗）：请举一个你在实习中通过沟通协调推动事情落地的例子。",
+      "blocks": [
+        {
+          "id": "b-16ed32a7ac11",
+          "kind": "text",
+          "heading": "原始问法",
+          "text": "「请举一个你在实习中通过沟通协调推动事情落地的例子，说说你具体做了什么、结果如何。」",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-5b64f6f820b3",
+          "kind": "text",
+          "heading": "考察点",
+          "text": "经历真实性、个人贡献边界、结构化表达与结果证据；不是技术知识。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-3ea737d69145",
+          "kind": "text",
+          "heading": "追问（虚构演示）",
+          "text": "HR 追问「你觉得试用期应该多久」，考察对劳动就业基本规定的了解。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "cg-cause-expr",
+      "type": "cause",
+      "title": "候选归因：经历罗列而无 STAR 结构",
+      "aliases": [],
+      "domain": "career.expression",
+      "summary": "原答只罗列职责，没有行动与结果，面试官无法判断真实贡献；属表达组织问题。",
+      "blocks": [
+        {
+          "id": "b-8ffa8e63c0dd",
+          "kind": "text",
+          "heading": "候选证据",
+          "text": "用户原答「负责公众号运营、写文章、组织活动」，被追问结果时答不出（见用户原话笔记）。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-840800f218cc",
+          "kind": "text",
+          "heading": "对应训练",
+          "text": "用 STAR 重写该段经历，未知结果标 evidence_gaps；属表达缺口，不补新知识。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-97c9483a1f45",
+          "kind": "text",
+          "heading": "状态",
+          "text": "归因候选，尚未经用户确认；不得直接写成结论。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "cg-cause-legal",
+      "type": "cause",
+      "title": "候选归因：不熟悉试用期法定上限",
+      "aliases": [],
+      "domain": "career.compliance",
+      "summary": "被问「试用期应该多久」时回答「6 个月很正常」，暴露对第十九条分档上限的知识缺口。",
+      "blocks": [
+        {
+          "id": "b-07fe29078f06",
+          "kind": "text",
+          "heading": "候选证据",
+          "text": "用户原话：HR 问试用期多久，我说 6 个月很正常（见卡点笔记）。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-985871ab8a60",
+          "kind": "text",
+          "heading": "缺口映射",
+          "text": "卡点映射到 cg-probation-law（试用期法定上限）；属知识缺口，需补法条原文与分档条件。",
+          "source_refs": [
+            "src-lcl-2012",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-8bd54699e1e9",
+          "kind": "text",
+          "heading": "状态",
+          "text": "归因候选，尚未经用户确认。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-lcl-2012",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "cg-external",
+      "type": "cause",
+      "title": "候选外部因素（与能力无关）",
+      "aliases": [],
+      "domain": "career.general",
+      "summary": "岗位竞争强度、招聘计划变化、面试官偏好等外部因素；本轮无证据，不得推断为失败原因。",
+      "blocks": [
+        {
+          "id": "b-5bcabe2ae67b",
+          "kind": "text",
+          "heading": "说明",
+          "text": "一次面试失利不能自动归因于能力不足；外部因素候选必须保留，结果归因默认 undetermined。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-b6d5a2838979",
+          "kind": "text",
+          "heading": "状态",
+          "text": "无证据，仅作为候选保留。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-cg01",
+      "from": "cg-star",
+      "to": "cg-evidence-gaps",
+      "type": "constrained_by",
+      "predicate": "STAR 的 R（结果）必须用可核验事实；结果未知标 evidence_gaps，不编数字",
+      "reason": "表达结构的证据约束",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg02",
+      "from": "cg-jd-decompose",
+      "to": "cg-star",
+      "type": "applies_to",
+      "predicate": "JD 的「沟通表达」要求拆解后，用 STAR 结构准备经历证据与答法",
+      "reason": "跨领域：通用求职 → 结构化表达",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg03",
+      "from": "cg-probation-law",
+      "to": "cg-probation-trap",
+      "type": "prerequisite_for",
+      "predicate": "第十九条分档上限是判定该约定违法的大前提",
+      "reason": "由法条原文直接推出：1 年期合同试用期不得超过二个月",
+      "status": "confirmed",
+      "source_refs": [
+        "src-lcl-2012"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg04",
+      "from": "cg-probation-law",
+      "to": "cg-interview-q",
+      "type": "prerequisite_for",
+      "predicate": "回答 HR 的试用期追问需要先掌握法定分档上限",
+      "reason": "缺口映射到问题",
+      "status": "confirmed",
+      "source_refs": [
+        "src-lcl-2012",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg05",
+      "from": "cg-cause-legal",
+      "to": "cg-interview-q",
+      "type": "explains",
+      "predicate": "候选归因：卡点源于不熟悉试用期法定上限",
+      "reason": "归因候选，未确认",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg06",
+      "from": "cg-cause-expr",
+      "to": "cg-interview-q",
+      "type": "explains",
+      "predicate": "候选归因：经历罗列而无 STAR 结构，结果证据缺失",
+      "reason": "归因候选，未确认",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg07",
+      "from": "cg-external",
+      "to": "cg-interview-q",
+      "type": "explains",
+      "predicate": "候选外部因素：岗位竞争与招聘计划变化，与能力无关，本轮无证据",
+      "reason": "外部候选必须保留",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg08",
+      "from": "cg-star",
+      "to": "cg-cause-expr",
+      "type": "resolves",
+      "predicate": "STAR 重写是对应表达缺口的训练方式",
+      "reason": "表达问题不补新知识",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg09",
+      "from": "cg-cause-expr",
+      "to": "cg-cause-legal",
+      "type": "contrasts_with",
+      "predicate": "前者是表达组织问题，后者是知识缺口，补强方式不同",
+      "reason": "两类缺口需分开处理",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg10",
+      "from": "cg-report-cert",
+      "to": "cg-archive-transfer",
+      "type": "causes",
+      "predicate": "取消报到证后，档案转递不再以它为必需材料，改凭转递单与去向登记核验",
+      "reason": "跨领域：政策 → 手续；两份原文直接衔接",
+      "status": "confirmed",
+      "source_refs": [
+        "src-gov-2022-13",
+        "src-archive-2023"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg11",
+      "from": "cg-local-policy",
+      "to": "cg-jd-decompose",
+      "type": "applies_to",
+      "predicate": "JD 映射时地方补贴与企业隐性要求属未核验信息，标 candidate 并提示查当年官方公告",
+      "reason": "证据强度约束映射",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg12",
+      "from": "cg-evidence-gaps",
+      "to": "cg-jd-decompose",
+      "type": "constrained_by",
+      "predicate": "只有自述的经历在 JD 映射中最多记 thin，不得升 covered",
+      "reason": "证据边界约束三态判定",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg13",
+      "from": "cg-star",
+      "to": "cg-interview-q",
+      "type": "prerequisite_for",
+      "predicate": "答好该题需要用 STAR 组织经历并给出结果证据",
+      "reason": "缺口映射到问题",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-cg14",
+      "from": "cg-local-policy",
+      "to": "cg-probation-law",
+      "type": "contrasts_with",
+      "predicate": "法定上限全国统一、可核验；地方补贴随地区与年份变化、本轮未核验——两类信息证据强度不同",
+      "reason": "跨领域：通用求职 → 就业合规",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-lcl-2012",
+      "title": "中华人民共和国劳动合同法（2012修正）· 第十九条、第二十条、第八十三条",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "第十九条（试用期上限与次数）、第二十条（试用期工资）、第八十三条（违法约定试用期的赔偿金）；江苏省国资委政府门户全文转载",
+      "url": "https://jsgzw.jiangsu.gov.cn/art/2017/12/29/art_61380_7706032.html",
+      "support": "第十九条 劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。同一用人单位与同一劳动者只能约定一次试用期。以完成一定工作任务为期限的劳动合同或者劳动合同期限不满三个月的，不得约定试用期。试用期包含在劳动合同期限内。劳动合同仅约定试用期的，试用期不成立，该期限为劳动合同期限。第二十条 劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。第八十三条 用人单位违反本法规定与劳动者约定试用期的，由劳动行政部门责令改正；违法约定的试用期已经履行的，由用人单位以劳动者试用期满月工资为标准，按已经履行的超过法定试用期的期间向劳动者支付赔偿金。",
+      "retrieved_at": "2026-12-05"
+    },
+    {
+      "id": "src-gov-2022-13",
+      "title": "国务院办公厅关于进一步做好高校毕业生等青年就业创业工作的通知（国办发〔2022〕13号）",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "（十）稳妥有序推动取消就业报到证；（十二）积极稳妥转递档案",
+      "url": "https://www.gov.cn/zhengce/content/2022-05/13/content_5690111.htm",
+      "support": "（十）从2023年起，不再发放《全国普通高等学校本专科毕业生就业报到证》和《全国毕业研究生就业报到证》（以下统称就业报到证），取消就业报到证补办、改派手续，不再将就业报到证作为办理高校毕业生招聘录用、落户、档案接收转递等手续的必需材料。（十二）到机关、国有企事业单位就业或定向招生就业的，转递至就业单位或定向单位；到非公单位就业的，转递至就业地或户籍地公共就业人才服务机构；暂未就业的，转递至户籍地公共就业人才服务机构。档案涉密的应通过机要通信或派专人转递。",
+      "retrieved_at": "2026-12-05"
+    },
+    {
+      "id": "src-archive-2023",
+      "title": "人力资源社会保障部办公厅 教育部办公厅关于积极稳妥做好高校毕业生档案转递接收工作的通知（2023-06-13）",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "二、规范档案转出手续；一、全面落实取消就业报到证政策要求",
+      "url": "https://app.www.gov.cn/govdata/gov/202306/16/504303/article.html",
+      "support": "根据毕业去向登记信息，认真填写《高等学校毕业生档案转递单》，明确就业单位名称、转递编号等信息，随档案材料密封后，按规定通过机要通信或邮政特快专递渠道转出档案。严禁个人自带档案。之前档案材料中的就业报到证应继续保存，缺失的无需补办。档案管理服务机构在办理档案接收手续时，可根据高校毕业生姓名和转递编号，在全国高校毕业生毕业去向登记系统查询核验毕业去向登记信息。",
+      "retrieved_at": "2026-12-05"
+    },
+    {
+      "id": "src-synthesis",
+      "title": "模型综合（本轮未核验）",
+      "kind": "model_synthesis",
+      "verification": "unverified",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "note": "由 Skill 在本轮构建中补充，没有可引用原文；使用前必须自行核验。",
+      "retrieved_at": "2026-12-05"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-cg-answer",
+      "title": "我的原答（虚构演示，用户原话）",
+      "text": "我说我负责公众号运营、写文章、组织活动，面试官问「具体拿到了什么结果」，我答不上来。",
+      "node_ids": [
+        "cg-interview-q",
+        "cg-cause-expr",
+        "cg-evidence-gaps"
+      ],
+      "scene": "interview",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "note-cg-stuck",
+      "title": "明确卡点（虚构演示，用户原话）",
+      "text": "HR 问「你觉得试用期应该多久」，我说 6 个月很正常，对方笑了笑没接话。",
+      "node_ids": [
+        "cg-probation-law",
+        "cg-cause-legal"
+      ],
+      "scene": "interview",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "note-cg-user-learning",
+      "title": "用户原话（虚构演示）",
+      "text": "我一直以为报到证是毕业必须办的，档案也可以自己拿着走，今天才知道都不对。",
+      "node_ids": [
+        "cg-report-cert",
+        "cg-archive-transfer"
+      ],
+      "scene": "learning",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "note-cg-open",
+      "title": "尚未解决的问题（虚构演示）",
+      "text": "唐山今年的人才补贴和落户细则具体是什么？我还没查最新官方公告，不敢写进简历材料。",
+      "node_ids": [
+        "cg-local-policy"
+      ],
+      "scene": "open_question",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-build",
+      "type": "learning",
+      "title": "构建教学演示网络",
+      "at": "2026-12-04T03:00:00Z",
+      "base_revision": 0
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-cg-probation-hr",
+      "title": "辨析 HR 口头承诺",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "cg-probation-trap"
+      ],
+      "dimension": "application",
+      "prompt": "HR 口头承诺「试用期 6 个月，但先签 1 年合同，转正后再重签长期合同」。请用《劳动合同法》逐条判断该安排是否合法，并给出你当场可以说的回应。",
+      "reference_answer": "① 1 年期合同属「一年以上不满三年」，试用期不得超过二个月，约定 6 个月违法（第十九条）；② 试用期包含在劳动合同期限内，「先签短合同再重签」不能规避上限；③ 同一用人单位与同一劳动者只能约定一次试用期，重签后再约定试用期也违法；④ 违法约定的试用期已经履行的，可按第八十三条以试用期满月工资为标准，就超过法定试用期的已履行期间主张赔偿金。当场回应：礼貌指出法定上限并要求书面更正。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出 1 年期合同试用期上限为二个月",
+        "说明试用期包含在合同期内且只能约定一次",
+        "给出第八十三条救济或当场回应"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先查第十九条：合同期限「一年以上不满三年」对应哪一档上限？"
+        },
+        {
+          "level": 2,
+          "text": "「先签 1 年再重签」能绕开上限吗？想想试用期与合同期限的包含关系和次数限制。"
+        },
+        {
+          "level": 3,
+          "text": "违法约定已经履行了怎么办？第八十三条给了什么救济？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-cg-star-rewrite",
+      "title": "用 STAR 重写非技术岗实习经历",
+      "kind": "transfer",
+      "node_ids": [
+        "cg-star"
+      ],
+      "dimension": "application",
+      "prompt": "简历原句（虚构演示）：「负责学生会公众号运营，写过文章，帮忙组织过活动。」请用 STAR 重写这段经历，并把无法核验的事实显式标为 evidence_gaps。",
+      "reference_answer": "S/T：交代学期背景与要解决的问题（如公众号阅读量停滞——若用户未提供则标 gap，不虚构背景）；A：只写用户本人做过的具体行动（选题、排版、宣传渠道等，以用户提供事实为准）；R：可核验结果（阅读量、粉丝数等）——没有数据就标 evidence_gaps，不编数字。重写示例必须附缺口清单：结果数据缺失、个人贡献边界待确认。",
+      "accepted_predicates": [],
+      "criteria": [
+        "S/T/A/R 四要素齐全",
+        "只使用已提供事实，未知结果标 evidence_gaps",
+        "不编造数据、不把模拟任务包装成工作成果"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先分清：这句话里哪些是职责罗列，哪些是你本人的具体行动？"
+        },
+        {
+          "level": 2,
+          "text": "结果（R）有可核验的数据吗？没有就该标 evidence_gaps，而不是写「效果很好」。"
+        },
+        {
+          "level": 3,
+          "text": "检查每一句：事实是用户提供的，还是你替他补的？补的必须标出来。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-cg-archive-judge",
+      "title": "档案与报到证常识辨析",
+      "kind": "node_occlusion",
+      "node_ids": [
+        "cg-archive-transfer"
+      ],
+      "dimension": "understanding",
+      "prompt": "同学说：「毕业后我自己把档案拿去就业地人才市场，顺便把报到证补办一下。」请指出这句话的两处错误，并给出正确流程。",
+      "reference_answer": "错误①：严禁个人自带档案，应由高校按毕业去向登记信息填写《高等学校毕业生档案转递单》，密封后通过机要通信或邮政特快专递渠道转出；错误②：2023 年起不再发放就业报到证，补办、改派手续已取消，它不再是档案转递的必需材料，档案中旧证继续保存、缺失无需补办。正确流程：毕业去向登记 → 高校填转递单密封转出 → 按就业情况转至对应机构 → 接收机构凭姓名与转递编号在全国登记系统核验。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出严禁个人自带档案",
+        "指出报到证已取消且不再补办",
+        "给出正确转递渠道或接收核验方式"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "档案转递的法定渠道是什么？个人能自己拿吗？"
+        },
+        {
+          "level": 2,
+          "text": "2023 年起报到证政策发生了什么变化？"
+        },
+        {
+          "level": 3,
+          "text": "接收机构靠什么核验档案归属？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "attempts": [],
+  "review_state": [],
+  "job_requirements": [
+    {
+      "id": "job-cg-operations",
+      "title": "运营管理培训生（虚构教学 JD，不对应真实公司）",
+      "quote": "具备良好的沟通表达与跨部门协调能力；能在结构化面试中清晰描述实习经历；了解劳动用工与高校毕业生就业基本政策。",
+      "node_ids": [
+        "cg-star",
+        "cg-evidence-gaps",
+        "cg-jd-decompose",
+        "cg-probation-law",
+        "cg-report-cert",
+        "cg-archive-transfer"
+      ],
+      "state": "thin",
+      "source_refs": [
+        "src-demo"
+      ],
+      "scope": "虚构教学 JD，不对应真实公司",
+      "practice_required": true
+    }
+  ],
+  "evidence": [],
+  "conflicts": [],
+  "focus_questions": [
+    {
+      "id": "focus-cg",
+      "question": "为了在非技术岗面试中讲清实习经历并正确回答试用期与档案政策问题，我需要补什么？",
+      "node_ids": [
+        "cg-star",
+        "cg-evidence-gaps",
+        "cg-probation-law",
+        "cg-probation-trap",
+        "cg-report-cert",
+        "cg-archive-transfer",
+        "cg-interview-q"
+      ],
+      "status": "active"
+    }
+  ],
+  "layout": {},
+  "request_log": {},
+  "demo": true
+}

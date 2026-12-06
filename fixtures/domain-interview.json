@@ -1,0 +1,861 @@
+{
+  "schema_version": 4,
+  "workspace_id": "starmap-domain-interview",
+  "title": "面试复盘：哈希索引与 B+ 树（多领域验收夹具）",
+  "revision": 1,
+  "created_at": "2026-12-04T03:00:00Z",
+  "updated_at": "2026-12-04T03:00:00Z",
+  "nodes": [
+    {
+      "id": "iv-question",
+      "type": "question",
+      "title": "面试问题：哈希索引和 B+ 树有什么区别？",
+      "aliases": [],
+      "domain": "career.interview",
+      "summary": "原始面试问题（虚构演示）：请说明哈希索引与 B+ 树的区别，以及各自适用场景。",
+      "blocks": [
+        {
+          "id": "b-d5cd2429f6f3",
+          "kind": "text",
+          "heading": "原始问法",
+          "text": "「说说 MySQL 里哈希索引和 B+ 树的区别，什么场景用哪个？」",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-fe441f5e4609",
+          "kind": "text",
+          "heading": "考察点",
+          "text": "是否理解索引结构与查询模式的关系，而非只背结论。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "iv-cause-impl",
+      "type": "cause",
+      "title": "候选归因：混淆「索引类型」与「存储引擎实现」",
+      "aliases": [],
+      "domain": "career.interview",
+      "summary": "把 MySQL 官方文档的 B-tree 措辞与社区 B+ 树说法当成两个不同结构，导致答错。",
+      "blocks": [
+        {
+          "id": "b-34a81a0bd822",
+          "kind": "text",
+          "heading": "候选证据",
+          "text": "用户原答中出现「B+ 树和 B 树是两种不同的索引」这类表述（见用户原话笔记）。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-d1ad51348135",
+          "kind": "text",
+          "heading": "事实核对",
+          "text": "MySQL 官方文档用词是 B-tree index；社区与教材普遍称 InnoDB 使用 B+ 树。这是措辞差异，不是两种并列的索引类型。",
+          "source_refs": [
+            "src-mysql-rowformat",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-97c9483a1f45",
+          "kind": "text",
+          "heading": "状态",
+          "text": "归因候选，尚未经用户确认；不得直接写成结论。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-mysql-rowformat",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "iv-cause-expr",
+      "type": "cause",
+      "title": "候选归因：表达结构缺失",
+      "aliases": [],
+      "domain": "career.interview",
+      "summary": "没有先给结论再给条件，答案停留在零散事实，面试官无法判断是否真正理解。",
+      "blocks": [
+        {
+          "id": "b-04c0d8047af8",
+          "kind": "text",
+          "heading": "表现",
+          "text": "先讲了一堆实现细节，没有回答「什么场景用哪个」。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-f93181f8d616",
+          "kind": "text",
+          "heading": "建议结构",
+          "text": "结论（按查询模式选）→ 依据（哈希只支持等值 / B 树支持范围与排序）→ 边界（实现细节待核验）。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-0ae94728e8bd",
+          "kind": "text",
+          "heading": "状态",
+          "text": "归因候选，需与用户确认。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "iv-external",
+      "type": "cause",
+      "title": "候选外部因素（与能力无关）",
+      "aliases": [],
+      "domain": "career.interview",
+      "summary": "岗位竞争强度、HC 变化、面试官偏好等外部因素；本轮无证据，不得推断为失败原因。",
+      "blocks": [
+        {
+          "id": "b-d79d8441b8b7",
+          "kind": "text",
+          "heading": "说明",
+          "text": "一次面试失败不能自动归因于能力不足；外部因素候选必须保留。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-26c6cb3ddb28",
+          "kind": "text",
+          "heading": "状态",
+          "text": "无证据，仅作为候选保留；结果归因默认 undetermined。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "iv-gap-node",
+      "type": "concept",
+      "title": "知识缺口：聚簇索引与二级索引",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "要答好该题需要掌握：聚簇索引节点含全部列值，二级索引节点只含索引列与主键列。",
+      "blocks": [
+        {
+          "id": "b-f089c67e3809",
+          "kind": "text",
+          "heading": "官方定义",
+          "text": "The B-tree index that represents an entire table is known as the clustered index... The nodes of a clustered index data structure contain the values of all columns in the row. The nodes of a secondary index structure contain the values of index columns and primary key columns.",
+          "source_refs": [
+            "src-mysql-rowformat"
+          ]
+        },
+        {
+          "id": "b-98f89e167080",
+          "kind": "text",
+          "heading": "为什么是缺口",
+          "text": "用户原答完全没有提到二级索引与回表，无法回答「为什么范围查询要回表」这类追问。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-mysql-rowformat",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "iv-gap-hash",
+      "type": "concept",
+      "title": "知识缺口：哈希索引的 lossy 与能力边界",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "哈希索引只支持 = 运算符、只存哈希值不存原值，因此扫描是 lossy 的。",
+      "blocks": [
+        {
+          "id": "b-d66fb0203776",
+          "kind": "text",
+          "heading": "官方依据",
+          "text": "Hash indexes support only the = operator, so WHERE clauses that specify range operations will not be able to take advantage of hash indexes. Each hash index tuple stores just the 4-byte hash value, not the actual column value. As a result, the absence of the column value also makes all hash index scans lossy.",
+          "source_refs": [
+            "src-pg-hash"
+          ]
+        },
+        {
+          "id": "b-e1b21944b8b9",
+          "kind": "text",
+          "heading": "为什么是缺口",
+          "text": "用户原答只说「哈希快」，没有说出「只支持等值」这一决定性限制。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-pg-hash",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "iv-bplus",
+      "type": "concept",
+      "title": "B+ 树",
+      "aliases": [],
+      "domain": "cs.datastructure",
+      "summary": "数据只在叶子、叶子按序链接的多路平衡搜索树；是理解索引结构的基础。",
+      "blocks": [
+        {
+          "id": "b-8e20d659b13a",
+          "kind": "text",
+          "heading": "结构",
+          "text": "内部节点只存键与子指针用于导航；全部记录在叶子层；叶子按序链接。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-e03da7d9847f",
+          "kind": "text",
+          "heading": "与索引的关系",
+          "text": "范围查询定位起点后顺序扫叶子即可，这是 B 树索引支持范围查询的结构原因。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-7dfadf160cdf",
+          "kind": "text",
+          "heading": "待核验",
+          "text": "叶子之间是单向还是双向链表取决于具体存储引擎，本轮未核验。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "iv-hash-table",
+      "type": "concept",
+      "title": "哈希表",
+      "aliases": [],
+      "domain": "cs.datastructure",
+      "summary": "通过哈希函数把键映射到槽位的表结构；是理解哈希索引的基础。",
+      "blocks": [
+        {
+          "id": "b-c6d38c96b974",
+          "kind": "text",
+          "heading": "核心",
+          "text": "hash(key) → 槽位；等值查找不需要逐个比较。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-e81ffa63d92a",
+          "kind": "text",
+          "heading": "在索引中的对应",
+          "text": "哈希索引的桶页对应哈希表的桶；桶满时追加溢出页。",
+          "source_refs": [
+            "src-pg-hash",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis",
+        "src-pg-hash"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "iv-followup",
+      "type": "question",
+      "title": "预测追问（基于岗位推断，非真题）",
+      "aliases": [],
+      "domain": "career.interview",
+      "summary": "基于 JD 与项目推断的可能追问；不是真实面试题。",
+      "blocks": [
+        {
+          "id": "b-43a525e6c7e3",
+          "kind": "text",
+          "heading": "推断追问 1",
+          "text": "为什么二级索引查询需要回表？什么情况下不需要？",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-c7ca7e54f8b1",
+          "kind": "text",
+          "heading": "推断追问 2",
+          "text": "哈希索引为什么不能用于 ORDER BY？",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-4cf95c1b01c7",
+          "kind": "text",
+          "heading": "推断追问 3",
+          "text": "如果字段是 UUID，哈希索引和 B 树索引哪个更省空间？",
+          "source_refs": [
+            "src-pg-hash",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-0062f7791283",
+          "kind": "text",
+          "heading": "状态",
+          "text": "以上均为基于岗位与项目的推断，非真题；不得表述为「面试官会问」。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-pg-hash",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-iv01",
+      "from": "iv-gap-node",
+      "to": "iv-question",
+      "type": "prerequisite_for",
+      "predicate": "要答好该题需要先掌握聚簇索引与二级索引",
+      "reason": "缺口映射到问题",
+      "status": "confirmed",
+      "source_refs": [
+        "src-mysql-rowformat",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-iv02",
+      "from": "iv-gap-hash",
+      "to": "iv-question",
+      "type": "prerequisite_for",
+      "predicate": "要答好该题需要先掌握哈希索引的能力边界",
+      "reason": "缺口映射到问题",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-hash",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-iv03",
+      "from": "iv-bplus",
+      "to": "iv-gap-node",
+      "type": "prerequisite_for",
+      "predicate": "理解 B+ 树结构是理解聚簇/二级索引的前提",
+      "reason": "跨领域：数据结构 → 数据库",
+      "status": "confirmed",
+      "source_refs": [
+        "src-mysql-rowformat",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-iv04",
+      "from": "iv-hash-table",
+      "to": "iv-gap-hash",
+      "type": "prerequisite_for",
+      "predicate": "理解哈希表是理解哈希索引 lossy 特性的前提",
+      "reason": "跨领域：数据结构 → 数据库",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-hash",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-iv05",
+      "from": "iv-cause-impl",
+      "to": "iv-question",
+      "type": "explains",
+      "predicate": "候选归因：把官方 B-tree 措辞与社区 B+ 树说法当成两种结构",
+      "reason": "归因候选，未确认",
+      "status": "candidate",
+      "source_refs": [
+        "src-mysql-rowformat",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-iv06",
+      "from": "iv-cause-expr",
+      "to": "iv-question",
+      "type": "explains",
+      "predicate": "候选归因：表达结构缺失，未先给结论再给条件",
+      "reason": "归因候选，未确认",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-iv07",
+      "from": "iv-external",
+      "to": "iv-question",
+      "type": "explains",
+      "predicate": "候选外部因素：岗位竞争与 HC 变化，与能力无关，本轮无证据",
+      "reason": "外部候选必须保留",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-iv08",
+      "from": "iv-cause-impl",
+      "to": "iv-cause-expr",
+      "type": "contrasts_with",
+      "predicate": "前者是知识缺口，后者是表达组织问题，补强方式不同",
+      "reason": "两类缺口需分开处理 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-iv09",
+      "from": "iv-cause-impl",
+      "to": "iv-external",
+      "type": "contrasts_with",
+      "predicate": "前者可补知识，后者不可通过学习改变",
+      "reason": "避免把外部因素当能力问题 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-iv10",
+      "from": "iv-followup",
+      "to": "iv-gap-node",
+      "type": "tests",
+      "predicate": "预测追问（非真题）：为什么二级索引要回表",
+      "reason": "追问检验缺口",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-iv11",
+      "from": "iv-followup",
+      "to": "iv-gap-hash",
+      "type": "tests",
+      "predicate": "预测追问（非真题）：哈希索引为什么不能用于 ORDER BY",
+      "reason": "追问检验缺口",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-iv12",
+      "from": "iv-gap-hash",
+      "to": "iv-gap-node",
+      "type": "contrasts_with",
+      "predicate": "一个讲哈希索引能力边界，一个讲聚簇/二级索引结构",
+      "reason": "两个缺口需分别补",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-hash",
+        "src-mysql-rowformat"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-pg-hash",
+      "title": "PostgreSQL 13 官方文档 · 68.1 Hash Indexes Overview",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "68.1 Overview",
+      "url": "https://www.postgresql.org/docs/13/hash-intro.html",
+      "support": "Hash indexes support only the = operator, so WHERE clauses that specify range operations will not be able to take advantage of hash indexes. Each hash index tuple stores just the 4-byte hash value, not the actual column value. As a result, the absence of the column value also makes all hash index scans lossy. Hash indexes may be much smaller than B-trees when indexing longer data items such as UUIDs, URLs, etc.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-pg-iso",
+      "title": "PostgreSQL 官方文档 · 13.2 Transaction Isolation",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "13.2 Transaction Isolation / Table 13.1",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "support": "Read Committed is the default isolation level in PostgreSQL. In PostgreSQL, you can request any of the four standard transaction isolation levels, but internally only three distinct isolation levels are implemented, i.e., PostgreSQL's Read Uncommitted mode behaves like Read Committed. Table 13.1: Read committed — Dirty Read: Not possible; Nonrepeatable Read: Possible; Phantom Read: Possible; Serialization Anomaly: Possible. Repeatable read — Nonrepeatable Read: Not possible; Phantom Read: Allowed, but not in PG; Serialization Anomaly: Possible.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-copy",
+      "title": "Python 官方文档 · copy — 浅层及深层拷贝操作",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "copy — Shallow and deep copy operations",
+      "url": "https://docs.python.org/zh-cn/3/library/copy.html",
+      "support": "Python 的赋值语句不复制对象，而是创建目标和对象的绑定关系。 浅层复制构造一个新的复合对象，然后（在尽可能的范围内）将原始对象中找到的对象的引用插入其中。 深层复制构造一个新的复合对象，然后，递归地将在原始对象里找到的对象的副本插入其中。 deepcopy() 通过保留已复制对象的 memo 字典避免递归循环。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-thread",
+      "title": "Python 官方文档 · threading — Thread-based parallelism",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "threading / CPython implementation detail / GIL and performance considerations",
+      "url": "https://docs.python.org/3/library/threading.html",
+      "support": "In CPython, due to the Global Interpreter Lock, only one thread can execute Python code at once (even though certain performance-oriented libraries might overcome this limitation). The GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time. As of Python 3.13, free-threaded builds can disable the GIL, enabling true parallel execution of threads, but this feature is not available by default (see PEP 703).",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-capi",
+      "title": "Python 官方文档 · C API — Thread states and the global interpreter lock",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Thread states and the global interpreter lock",
+      "url": "https://docs.python.org/3/c-api/threads.html",
+      "support": "There's a global lock, called the global interpreter lock or GIL, that must be held by a thread before accessing Python objects. Without the lock, even the simplest operations could cause problems in a multi-threaded program: for example, when two threads simultaneously increment the reference count of the same object, the reference count could end up being incremented only once instead of twice. Additionally, the global interpreter lock is released around blocking I/O operations.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-datamodel",
+      "title": "Python 官方文档 · 3. 数据模型（3.9 中文版）",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "3. 数据模型 / 映射 / 字典",
+      "url": "https://docs.python.org/zh-cn/3.9/reference/datamodel.html",
+      "support": "字典会保留插入顺序，这意味着键将以它们被添加的顺序在字典中依次产生。替换某个现有的键不会改变其顺序，但是移除某个键再重新插入则会将其添加到末尾而不会保留其原有位置。 在 3.7 版更改：在 Python 3.6 版之前字典不会保留插入顺序。在 CPython 3.6 中插入顺序会被保留，但这在当时被当作是一个实现细节而非确定的语言特性。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-rfc9110",
+      "title": "RFC 9110 · HTTP Semantics · 9.2.2 Idempotent Methods",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Section 9.2.2 Idempotent Methods",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+      "support": "A request method is considered \"idempotent\" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request. Like the definition of safe, the idempotent property only applies to what has been explicitly requested by the user; a server is free to log each request separately, retain a revision history for each modification, or implement other non-idempotent actions for each idempotent request. Of the request methods defined by this specification, PUT, DELETE, and safe request methods are idempotent. 本轮已直接核对原文：RFC 9110 全文未定义 Idempotency-Key 请求头。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-mysql-rowformat",
+      "title": "MySQL 官方文档 · 17.10 InnoDB Row Formats",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "17.10 InnoDB Row Formats / 开头段落",
+      "url": "https://dev.mysql.com/doc/en/innodb-row-format.html",
+      "support": "The pages that make up each table are arranged in a tree data structure called a B-tree index. Table data and secondary indexes both use this type of structure. The B-tree index that represents an entire table is known as the clustered index, which is organized according to the primary key columns. The nodes of a clustered index data structure contain the values of all columns in the row. The nodes of a secondary index structure contain the values of index columns and primary key columns.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-sd-lln",
+      "title": "ScienceDirect Topics · Limit Theorem（弱大数定律与切比雪夫证明）",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Limit Theorem / Theorem 3.5.2",
+      "url": "https://www.sciencedirect.com/topics/mathematics/limit-theorem",
+      "support": "By Chebyshev's theorem, for any ε > 0, P(|Sn/n − μ| ≥ ε) ≤ σ²/(nε²). Thus, for any fixed ε, P(|Sn/n − μ| ≥ ε) → 0 as n → ∞. Equivalently, P(|Sn/n − μ| < ε) → 1 as n → ∞. A stronger version of this result is called the strong law of large numbers in which convergence is with probability 1.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-lancs-clt",
+      "title": "Lancaster University MATH230 · 25 The Central Limit Theorem",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Theorem 25.1 (The Central Limit Theorem)",
+      "url": "https://www.maths.lancs.ac.uk/~titman/MATH230/clt.html",
+      "support": "Theorem 25.1 (The Central Limit Theorem) Suppose X1,X2,… is a sequence of iid random variables with expectation μ and finite variance σ², then for any number −∞<x<∞, Pr(√n(X̄n−μ)/σ ≤ x) → Φ(x), n→∞, where X̄n=(1/n)ΣXi and Φ is the cdf of N(0,1). Whereas the WLLN only tells us that X̄n converges to μ the CLT gives us the stronger information that the deviations of X̄n from μ scaled by √n follow a N(0,σ²) distribution in the limit.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-cauchy-qa",
+      "title": "Cross Validated / Math StackExchange · 柯西分布期望不存在与样本均值不收敛",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Why does the Cauchy distribution have no mean?（含 E[X⁺]=+∞ 的显式推导）",
+      "url": "https://stats.stackexchange.com/a/43306",
+      "support": "If you average n independent Cauchy random variables, the result does not converge to 0 as n→∞ with probability 1. It stays a Cauchy distribution of the same size. 显式推导：E[X⁺·1_(0,L]] = ∫₀ᴸ x/(π(1+x²))dx = log(1+L²)/(2π) → +∞，故 E[X⁺]=+∞、E[X⁻]=−∞，E[X] 无定义。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-synthesis",
+      "title": "模型综合（本轮未核验）",
+      "kind": "model_synthesis",
+      "verification": "unverified",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "note": "由 Skill 在本轮构建中补充，没有可引用原文；使用前必须自行核验。",
+      "retrieved_at": "2026-12-04"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-iv-question",
+      "title": "原始面试问题（虚构演示，用户原话）",
+      "text": "面试官问：说说 MySQL 里哈希索引和 B+ 树的区别，什么场景用哪个？",
+      "node_ids": [
+        "iv-question"
+      ],
+      "scene": "interview",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "note-iv-answer",
+      "title": "我的原答（虚构演示，用户原话）",
+      "text": "我说哈希索引快，是通过哈希函数直接定位，B+ 树要一层一层查，所以哈希索引更好。B+ 树和 B 树是两种不同的索引，MySQL 用的是 B+ 树。",
+      "node_ids": [
+        "iv-question",
+        "iv-cause-impl",
+        "iv-gap-hash"
+      ],
+      "scene": "interview",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "note-iv-stuck",
+      "title": "明确卡点（虚构演示，用户原话）",
+      "text": "被追问「那范围查询用什么」的时候我说不出来，面试官就没再问了。",
+      "node_ids": [
+        "iv-gap-hash",
+        "iv-cause-expr"
+      ],
+      "scene": "interview",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "note-iv-open",
+      "title": "尚未解决的问题（虚构演示）",
+      "text": "InnoDB 的 B+ 树叶子之间到底是双向链表还是单向链表？这个我还没确认。",
+      "node_ids": [
+        "iv-bplus"
+      ],
+      "scene": "open_question",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-build",
+      "type": "learning",
+      "title": "构建教学演示网络",
+      "at": "2026-12-04T03:00:00Z",
+      "base_revision": 0
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-iv-answer",
+      "title": "重答面试题",
+      "kind": "interview_probe",
+      "node_ids": [
+        "iv-question"
+      ],
+      "dimension": "application",
+      "prompt": "请重新回答「MySQL 里哈希索引和 B+ 树的区别，什么场景用哪个？」。要求：先给结论，再给依据，最后说明哪些细节需要核对具体实现。",
+      "reference_answer": "结论：按查询模式选。等值查询为主可用哈希索引；需要范围、排序、前缀匹配必须用 B 树索引。依据：哈希索引只支持 = 运算符，且只存 4 字节哈希值不存原值，扫描是 lossy 的；B 树索引可按顺序取回数据。待核对：InnoDB 叶子链表方向等实现细节。",
+      "accepted_predicates": [],
+      "criteria": [
+        "先给按查询模式选择的结论",
+        "说明哈希索引只支持 = 运算符",
+        "提到 lossy 特性或需回表核对",
+        "标注实现细节待核验"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先给一句结论：按什么选？"
+        },
+        {
+          "level": 2,
+          "text": "哈希索引支持哪些运算符？官方文档怎么说？"
+        },
+        {
+          "level": 3,
+          "text": "哪些细节属于实现相关、不能当通用结论？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-iv-followup",
+      "title": "应对追问",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "iv-gap-node"
+      ],
+      "dimension": "understanding",
+      "prompt": "追问：为什么二级索引查询需要回表？什么情况下不需要？请用官方文档对二级索引节点内容的描述来回答。",
+      "reference_answer": "二级索引节点只包含索引列值与主键列值，不含该行全部列；需要其他列时必须回到聚簇索引再查一次，这就是回表。当查询所需的列全部在二级索引节点中（索引列 + 主键列）时不需要回表，即覆盖索引。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出二级索引节点只含索引列与主键列",
+        "解释回表的必要性",
+        "说明覆盖索引可避免回表"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "二级索引节点里到底存了哪些列？"
+        },
+        {
+          "level": 2,
+          "text": "如果查询需要的列不在里面，会发生什么？"
+        },
+        {
+          "level": 3,
+          "text": "什么情况下所有需要的列都在索引里？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "attempts": [],
+  "review_state": [],
+  "job_requirements": [
+    {
+      "id": "job-iv-backend",
+      "title": "后端开发实习（虚构教学 JD，不对应真实公司）",
+      "quote": "熟悉 MySQL 索引原理，能解释聚簇索引、二级索引与回表，并说明哈希索引的适用边界。",
+      "node_ids": [
+        "iv-gap-node",
+        "iv-gap-hash",
+        "iv-bplus"
+      ],
+      "state": "thin",
+      "source_refs": [
+        "src-demo"
+      ],
+      "scope": "虚构教学 JD，不对应真实公司",
+      "practice_required": true
+    }
+  ],
+  "evidence": [],
+  "conflicts": [],
+  "focus_questions": [
+    {
+      "id": "focus-iv",
+      "question": "为了能在面试中清晰回答「哈希索引与 B+ 树差别」并应对追问，我需要补什么？",
+      "node_ids": [
+        "iv-question",
+        "iv-gap-hash",
+        "iv-gap-node",
+        "iv-bplus",
+        "iv-hash-table"
+      ],
+      "status": "active"
+    }
+  ],
+  "layout": {},
+  "request_log": {},
+  "demo": true
+}

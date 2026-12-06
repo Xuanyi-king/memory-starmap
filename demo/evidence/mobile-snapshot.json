@@ -1,0 +1,2114 @@
+{
+  "schema_version": 4,
+  "workspace_id": "demo-python-backend",
+  "title": "Python 后端实习 · 字典到索引（教学演示）",
+  "revision": 2,
+  "created_at": "2026-12-04T03:00:00Z",
+  "updated_at": "2026-12-05T05:46:54Z",
+  "nodes": [
+    {
+      "id": "n-dict",
+      "type": "concept",
+      "title": "Python 字典",
+      "aliases": [
+        "dict",
+        "dictionary"
+      ],
+      "domain": "cs.python",
+      "summary": "维护键值映射的集合类型；插入顺序是 Python 3.7+ 的语言保证，不按插入顺序排序。",
+      "blocks": [
+        {
+          "id": "b-29664a041a16",
+          "kind": "text",
+          "heading": "定义与用途",
+          "text": "字典把可哈希键映射到值。常见操作包括创建、按键读取、更新、删除、遍历和字典推导式。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-25d6f840feb6",
+          "kind": "text",
+          "heading": "键的契约",
+          "text": "键必须可哈希；列表、字典和按值比较的可变对象不能直接作键。元组只有所有元素可哈希时才可作键。",
+          "source_refs": [
+            "src-python-dict",
+            "src-python-hash"
+          ]
+        },
+        {
+          "id": "b-4239c96e15a6",
+          "kind": "code",
+          "heading": "最小示例",
+          "text": "counts = {}\nfor ch in 'banana':\n    counts[ch] = counts.get(ch, 0) + 1\n# {'b': 1, 'a': 3, 'n': 2}",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-33bda1510fa2",
+          "kind": "text",
+          "heading": "边界",
+          "text": "缺失键用 d[k] 会抛 KeyError；d.get(k, default) 可给默认值。修改大小后不要依赖旧迭代器继续遍历。",
+          "source_refs": [
+            "src-python-dict"
+          ]
+        },
+        {
+          "id": "b-283a4cfc84b8",
+          "kind": "counterexample",
+          "heading": "反例",
+          "text": "把字典当作“有序集合”使用：插入顺序不等于键的排序顺序，sorted(d) 才是排序结果。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-37c327a132a4",
+          "kind": "text",
+          "heading": "实现限定",
+          "text": "具体存储策略属于 CPython 实现细节；面试中应把语言契约与实现机制分开。不要断言所有 Python 实现都用同一策略。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo",
+        "src-python-dict",
+        "src-python-hash"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-hash-function",
+      "type": "mechanism",
+      "title": "哈希函数",
+      "aliases": [],
+      "domain": "cs.data-structures",
+      "summary": "把键映射为整数哈希值；同一相等键必须给出一致结果，分布质量影响冲突概率。",
+      "blocks": [
+        {
+          "id": "b-9d9c846ce022",
+          "kind": "text",
+          "heading": "输入输出",
+          "text": "输入：满足相等与哈希契约的对象。输出：整数。哈希值不是对象的永久身份，也不是跨进程稳定 ID。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-703251c0fd4e",
+          "kind": "text",
+          "heading": "关键条件",
+          "text": "若 a == b，则 hash(a) == hash(b)；反向不成立。碰撞是正常现象。",
+          "source_refs": [
+            "src-python-hash"
+          ]
+        },
+        {
+          "id": "b-958394f9a61f",
+          "kind": "text",
+          "heading": "边界",
+          "text": "对象参与哈希后又发生影响相等判断的修改，会破坏查找契约。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-hash-table",
+      "type": "algorithm",
+      "title": "哈希表",
+      "aliases": [
+        "hash table"
+      ],
+      "domain": "cs.data-structures",
+      "summary": "通过哈希值定位桶/槽位来支持映射的数据结构；成本依赖负载与冲突处理。",
+      "blocks": [
+        {
+          "id": "b-ac406bde8dee",
+          "kind": "diagram",
+          "heading": "过程",
+          "text": "计算键的哈希 → 定位桶/槽位 → 处理碰撞 → 比较键是否相等 → 返回或写入值。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-7d4a0f8a6836",
+          "kind": "text",
+          "heading": "成本条件",
+          "text": "在良好分布和受控负载下，查找、插入、删除平均可接近 O(1)；最坏情况取决于实现与碰撞模式，不能无条件宣称 O(1)。",
+          "source_refs": [
+            "src-clrs"
+          ]
+        },
+        {
+          "id": "b-8f3b8edaa9f3",
+          "kind": "text",
+          "heading": "不变量",
+          "text": "任何成功查找都基于哈希定位与相等比较；只哈希相同不够，还必须比较键。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-49d7bdad0171",
+          "kind": "counterexample",
+          "heading": "反例",
+          "text": "把“哈希表查找是 O(1)”当成无条件的结论：对手性碰撞或极差分布会让成本退化。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-collision",
+      "type": "concept",
+      "title": "哈希碰撞",
+      "aliases": [],
+      "domain": "cs.data-structures",
+      "summary": "不同键得到相同哈希值或映射到同一存储位置的情况；不是错误。",
+      "blocks": [
+        {
+          "id": "b-6b30417de4af",
+          "kind": "text",
+          "heading": "为什么发生",
+          "text": "有限哈希值空间映射到大量可能输入，碰撞不可避免。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-40464c6fa0cf",
+          "kind": "text",
+          "heading": "处理",
+          "text": "开放寻址在表中寻找另一个槽位；链地址把冲突条目存放在桶外的链/列表中。具体方案影响删除、聚集与负载。",
+          "source_refs": [
+            "src-clrs"
+          ]
+        },
+        {
+          "id": "b-b0926e4049cc",
+          "kind": "counterexample",
+          "heading": "反例",
+          "text": "碰撞不代表两个键相等；仍要靠相等比较区分。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-open-addressing",
+      "type": "mechanism",
+      "title": "开放寻址",
+      "aliases": [],
+      "domain": "cs.data-structures",
+      "summary": "把条目存在表内，碰撞后按探测序列寻找空槽。",
+      "blocks": [
+        {
+          "id": "b-01b92eaf5c50",
+          "kind": "text",
+          "heading": "步骤",
+          "text": "h(k), h(k)+1, …（探测步长因方案而异）。查找沿同一序列寻找键或空槽。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-3b862fcbc1e3",
+          "kind": "text",
+          "heading": "删除风险",
+          "text": "直接置空会截断后续探测；常见做法是保留删除标记或重新聚类。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-f97eef08c7a9",
+          "kind": "text",
+          "heading": "负载",
+          "text": "高负载增加探测长度，需要扩容或限制负载。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-chaining",
+      "type": "mechanism",
+      "title": "链地址",
+      "aliases": [],
+      "domain": "cs.data-structures",
+      "summary": "每个桶保存一个条目集合，冲突项进入同一桶。",
+      "blocks": [
+        {
+          "id": "b-02179aaea32c",
+          "kind": "text",
+          "heading": "结构",
+          "text": "桶数组 + 每桶链表/集合。键定位到桶后再在桶内查找。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-e98517c0fa70",
+          "kind": "text",
+          "heading": "对比",
+          "text": "减少表内聚集，但增加指针/桶结构成本；它不是 CPython dict 实现的已核实描述。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-load-factor",
+      "type": "math",
+      "title": "负载因子",
+      "aliases": [],
+      "domain": "cs.data-structures",
+      "summary": "已存储条目数与桶/槽位数量的比；用于描述空间使用与碰撞压力。",
+      "blocks": [
+        {
+          "id": "b-5c80179fbf9d",
+          "kind": "math",
+          "heading": "公式",
+          "text": "α = n / m，其中 n 为已存储条目数，m 为桶/槽位数。开放寻址要求 α ≤ 1。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-769bd47ad442",
+          "kind": "text",
+          "heading": "权衡",
+          "text": "更紧凑节省空间但增加探测；更稀疏增加空间但通常减少碰撞。扩容阈值是工程取舍。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-91225dd96eb9",
+          "kind": "counterexample",
+          "heading": "误用",
+          "text": "把 α 当作性能保证：α 只是压力指标，实际成本还取决于分布与探测策略。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-resize",
+      "type": "mechanism",
+      "title": "扩容与重哈希",
+      "aliases": [],
+      "domain": "cs.data-structures",
+      "summary": "容量不足时分配新表并把现有键值重新映射到新表。",
+      "blocks": [
+        {
+          "id": "b-508eb6547fff",
+          "kind": "text",
+          "heading": "过程",
+          "text": "分配新存储 → 对每个旧条目重新计算位置 → 更新引用。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-7ce8750ad9e8",
+          "kind": "text",
+          "heading": "成本",
+          "text": "单次插入可能触发昂贵的扩容；摊销分析把多次操作合并观察。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-complexity",
+      "type": "concept",
+      "title": "平均与最坏复杂度",
+      "aliases": [],
+      "domain": "cs.data-structures",
+      "summary": "同一算法在不同输入分布下可有不同的操作增长阶。",
+      "blocks": [
+        {
+          "id": "b-2dde31be99bd",
+          "kind": "text",
+          "heading": "区分",
+          "text": "平均期望依赖哈希分布和负载假设；最坏情形考虑对手性碰撞或不利输入。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-02bca7faa9e4",
+          "kind": "text",
+          "heading": "表达",
+          "text": "面试先说假设，再给结论；不要把平均 O(1) 说成所有情况 O(1)。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-hashable",
+      "type": "concept",
+      "title": "可哈希对象",
+      "aliases": [],
+      "domain": "cs.data-structures",
+      "summary": "能计算哈希并用于字典键或集合元素的对象；必须保持哈希稳定。",
+      "blocks": [
+        {
+          "id": "b-c9cd766184a3",
+          "kind": "text",
+          "heading": "必要条件",
+          "text": "提供稳定的哈希结果；相等对象哈希一致。可变性本身不是充分判据，关键是影响哈希的状态是否变化。",
+          "source_refs": [
+            "src-python-hash"
+          ]
+        },
+        {
+          "id": "b-cd5ebb9da144",
+          "kind": "example",
+          "heading": "例子",
+          "text": "str、int、含可哈希元素的 tuple 通常可哈希；list、dict、bytearray 不可哈希。",
+          "source_refs": [
+            "src-python-hash"
+          ]
+        },
+        {
+          "id": "b-9256e3dc3475",
+          "kind": "text",
+          "heading": "错误预测",
+          "text": "d[[1,2]] 会因列表不可哈希而抛 TypeError，而不是 KeyError。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-equality",
+      "type": "concept",
+      "title": "相等性与哈希契约",
+      "aliases": [],
+      "domain": "cs.data-structures",
+      "summary": "相等比较与哈希函数必须一致，否则键查找会失效。",
+      "blocks": [
+        {
+          "id": "b-16f9de853ec0",
+          "kind": "text",
+          "heading": "契约",
+          "text": "a == b ⇒ hash(a) == hash(b)。自定义 __eq__ 而未正确实现 __hash__ 会破坏映射。",
+          "source_refs": [
+            "src-python-hash"
+          ]
+        },
+        {
+          "id": "b-35bc7faf0388",
+          "kind": "text",
+          "heading": "数值细节",
+          "text": "数值相等规则下 1 与 1.0 可互换索引同一条目；bool 与 int 的关系也需注意。",
+          "source_refs": [
+            "src-python-hash"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-list",
+      "type": "concept",
+      "title": "列表",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "有序的可变序列，按下标访问；按键查找需要扫描。",
+      "blocks": [
+        {
+          "id": "b-007b0ca3250d",
+          "kind": "text",
+          "heading": "对比",
+          "text": "列表保持重复与顺序，但不提供按任意键 O(1) 定位。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-98d8d7373d45",
+          "kind": "text",
+          "heading": "选择",
+          "text": "需要顺序、重复、追加或数值索引时选列表；需要键值映射时选字典。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-tuple",
+      "type": "concept",
+      "title": "元组",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "不可变序列；可作为字典键当且仅当其元素均可哈希。",
+      "blocks": [
+        {
+          "id": "b-cdf68df11c9d",
+          "kind": "example",
+          "heading": "例子",
+          "text": "('user', 42) 可作键；('user', [42]) 不可哈希。",
+          "source_refs": [
+            "src-python-dict"
+          ]
+        },
+        {
+          "id": "b-e30559c55b76",
+          "kind": "text",
+          "heading": "边界",
+          "text": "元组不可变不保证深层元素不可变，也不自动保证可哈希。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-set",
+      "type": "concept",
+      "title": "集合",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "存储不重复可哈希元素，优化成员判断；不保存键值对。",
+      "blocks": [
+        {
+          "id": "b-8815233de1a2",
+          "kind": "text",
+          "heading": "机制",
+          "text": "集合同样依赖哈希与相等比较；去重不是按对象身份，而是按集合的相等语义。",
+          "source_refs": [
+            "src-python-dict"
+          ]
+        },
+        {
+          "id": "b-c7440de21d4c",
+          "kind": "text",
+          "heading": "选择",
+          "text": "只需要成员判断或去重时用 set；需要关联值时用 dict。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-word-count",
+      "type": "algorithm",
+      "title": "词频统计",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "用字典累计每个词出现次数，是映射、遍历与更新的组合。",
+      "blocks": [
+        {
+          "id": "b-bfcf3b350645",
+          "kind": "text",
+          "heading": "算法",
+          "text": "初始化空字典 → 对每个词执行 get+1 或默认值计数 → 返回结果。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-5664bcf6f044",
+          "kind": "text",
+          "heading": "正确性",
+          "text": "循环结束后每个出现过的词恰好被累计其出现次数。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-74b25edb9b35",
+          "kind": "text",
+          "heading": "变式",
+          "text": "用 collections.Counter 简化实现；但仍需理解其计数语义。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-two-sum",
+      "type": "algorithm",
+      "title": "两数之和",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "在数组中寻找和为 target 的两个数；哈希表可保存已见数到索引的映射。",
+      "blocks": [
+        {
+          "id": "b-846f518d2962",
+          "kind": "text",
+          "heading": "过程",
+          "text": "遍历 x → 查 target-x 是否已见 → 找到则返回两个索引，否则保存 x→i。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-63742787a942",
+          "kind": "text",
+          "heading": "边界",
+          "text": "重复值、同一元素不能用两次、无解、整数溢出（依语言）需分别处理。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-091390a16a6f",
+          "kind": "text",
+          "heading": "成本",
+          "text": "时间 O(n) 期望，额外空间 O(n)；不是唯一解法。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-key-error",
+      "type": "concept",
+      "title": "KeyError 与安全访问",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "缺失键的读取失败与提供默认值是不同接口语义。",
+      "blocks": [
+        {
+          "id": "b-43f1c7e406cf",
+          "kind": "text",
+          "heading": "规则",
+          "text": "d[k] 表示键必须存在；d.get(k) 在缺失时返回 None 或指定默认值。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-70ec33b478e1",
+          "kind": "text",
+          "heading": "选择",
+          "text": "用 get 的默认值不能掩盖“键必须存在”的业务约束。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-cache",
+      "type": "engineering",
+      "title": "缓存",
+      "aliases": [],
+      "domain": "cs.systems",
+      "summary": "保存昂贵计算结果以避免重复计算；正确性取决于失效策略。",
+      "blocks": [
+        {
+          "id": "b-d6970ce075f8",
+          "kind": "text",
+          "heading": "组件",
+          "text": "键设计、值、容量、淘汰、失效、命中观测。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-88e290aa8be4",
+          "kind": "text",
+          "heading": "与字典",
+          "text": "内存缓存可用字典实现索引，但缓存语义还包括 TTL、容量和一致性。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-d92aa387190c",
+          "kind": "counterexample",
+          "heading": "反例",
+          "text": "把缓存当永久真相源会导致脏数据；缓存未命中必须能回源。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-cache-key",
+      "type": "engineering",
+      "title": "缓存键设计",
+      "aliases": [],
+      "domain": "cs.systems",
+      "summary": "缓存键必须唯一识别一次计算所依赖的输入与上下文。",
+      "blocks": [
+        {
+          "id": "b-61e58988d0bf",
+          "kind": "text",
+          "heading": "约束",
+          "text": "遗漏用户、租户、版本或参数可能返回错误结果；碰撞需靠相等比较解决。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-e208d36bc662",
+          "kind": "text",
+          "heading": "练习",
+          "text": "为分页商品查询设计键，说明过滤条件为何必须进入键。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-lru",
+      "type": "algorithm",
+      "title": "LRU 淘汰",
+      "aliases": [],
+      "domain": "cs.systems",
+      "summary": "最近最少使用的条目在容量满时先被淘汰。",
+      "blocks": [
+        {
+          "id": "b-aac0e602568a",
+          "kind": "text",
+          "heading": "结构",
+          "text": "哈希表 + 双向链表：哈希表 O(1) 定位，链表维护使用顺序。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-a1eee476baca",
+          "kind": "text",
+          "heading": "边界",
+          "text": "LRU 只近似时间局部性，不等于全局最优；需要容量和并发约束。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-hash-index",
+      "type": "engineering",
+      "title": "哈希索引",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "以哈希值定位行的索引；PostgreSQL 哈希索引只支持简单等值比较。",
+      "blocks": [
+        {
+          "id": "b-8764cd174f12",
+          "kind": "text",
+          "heading": "能力边界",
+          "text": "Hash indexes store a 32-bit hash code ... can only handle simple equality comparisons.",
+          "source_refs": [
+            "src-pg-index"
+          ]
+        },
+        {
+          "id": "b-cefe31704890",
+          "kind": "text",
+          "heading": "不适用",
+          "text": "不能据此支持高效范围查询或排序；具体优化器选择仍需看执行计划。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-0fcb52dfee6a",
+          "kind": "counterexample",
+          "heading": "反例",
+          "text": "“有哈希索引所以范围查询也快”：哈希索引不保留可用于范围遍历的键顺序。",
+          "source_refs": [
+            "src-pg-index"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-btree",
+      "type": "engineering",
+      "title": "B+ 树索引",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "有序树索引；PostgreSQL B-tree 支持等值、范围及有序检索。",
+      "blocks": [
+        {
+          "id": "b-a029cf56b1c0",
+          "kind": "text",
+          "heading": "能力",
+          "text": "B-trees can handle equality and range queries on data that can be sorted into some ordering.",
+          "source_refs": [
+            "src-pg-index"
+          ]
+        },
+        {
+          "id": "b-c77c1ef17572",
+          "kind": "text",
+          "heading": "工程意义",
+          "text": "多级节点扩大扇出，叶子有序；范围与排序能力来自顺序结构。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-c9fe6ae8d9d9",
+          "kind": "text",
+          "heading": "边界",
+          "text": "有索引不代表必然被使用；选择性、统计信息和查询条件影响计划。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-range-query",
+      "type": "concept",
+      "title": "范围查询",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "例如 WHERE created_at >= ? AND created_at < ?；需要定位有序区间。",
+      "blocks": [
+        {
+          "id": "b-ff9bd9f4b5a5",
+          "kind": "text",
+          "heading": "对比",
+          "text": "等值定位与范围遍历是不同访问模式；哈希索引不保留可用于范围遍历的键顺序。",
+          "source_refs": [
+            "src-pg-index"
+          ]
+        },
+        {
+          "id": "b-b870d06110e7",
+          "kind": "example",
+          "heading": "实例",
+          "text": "统计某日期区间订单数，通常需要范围扫描与过滤。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-sort-support",
+      "type": "concept",
+      "title": "排序支持",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "索引能否提供查询所需顺序，影响是否仍需额外排序。",
+      "blocks": [
+        {
+          "id": "b-ba7be03d7083",
+          "kind": "text",
+          "heading": "依据",
+          "text": "PostgreSQL B-tree 索引可用于按排序顺序取回数据，但不保证总比扫描+排序快。",
+          "source_refs": [
+            "src-pg-index"
+          ]
+        },
+        {
+          "id": "b-9083d2d38ed1",
+          "kind": "text",
+          "heading": "验证",
+          "text": "用 EXPLAIN 检查实际计划，不用“应该有索引”代替证据。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-sql-explain",
+      "type": "algorithm",
+      "title": "EXPLAIN 执行计划",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "查看优化器选择的扫描、连接与排序方式，用于验证索引假设。",
+      "blocks": [
+        {
+          "id": "b-043ed444b57e",
+          "kind": "text",
+          "heading": "方法",
+          "text": "对代表性查询执行 EXPLAIN，关注索引选择、估计行数与实际行数。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-b86a44eda9e6",
+          "kind": "text",
+          "heading": "边界",
+          "text": "开发机小数据量计划不一定代表生产；需要代表性数据与统计信息。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-index-compare",
+      "type": "comparison",
+      "title": "索引选型对比",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "按访问模式而不是“哪个更快”来选择索引结构。",
+      "blocks": [
+        {
+          "id": "b-9dd8e80f124f",
+          "kind": "table",
+          "heading": "逐维对比",
+          "text": "| 维度 | 哈希索引 | B-tree |\n|---|---|---|\n| 等值查询 | 支持 | 支持 |\n| 范围查询 | 不支持高效范围 | 支持 |\n| 排序输出 | 不提供顺序 | 可提供顺序 |\n| 典型代价 | 哈希计算与冲突 | 树高与页读取 |",
+          "source_refs": [
+            "src-pg-index"
+          ]
+        },
+        {
+          "id": "b-1c94182b553f",
+          "kind": "text",
+          "heading": "选择条件",
+          "text": "先确定查询是等值还是范围、是否需要有序输出，再用执行计划验证。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-89b9d1f2c9ca",
+          "kind": "counterexample",
+          "heading": "误用",
+          "text": "把“B-tree 更通用”说成“任何场景都更快”：写入成本、空间与选择性都会改变结论。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-interview-question",
+      "type": "question",
+      "title": "面试问题：哈希索引为何不适合范围查询",
+      "aliases": [],
+      "domain": "career.backend",
+      "summary": "基于岗位常见能力点构造的模拟题，不是真实题库或真题。",
+      "blocks": [
+        {
+          "id": "b-a0c4d25536f0",
+          "kind": "text",
+          "heading": "原始模拟题",
+          "text": "“数据库索引为什么有的用哈希，有的用 B+ 树？按日期范围查订单怎么选？”",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-5f33336d1fa5",
+          "kind": "text",
+          "heading": "卡点记录",
+          "text": "演示：用户能把哈希表用于查找，但把“查找快”推广成“所有查询都快”。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-1e00d812fb2b",
+          "kind": "text",
+          "heading": "归因边界",
+          "text": "仅一次模拟作答不足推断整体能力；表达、紧张与知识理解都可能是候选。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-job-index",
+      "type": "skill",
+      "title": "岗位要求：数据库索引与查询优化",
+      "aliases": [],
+      "domain": "career.backend",
+      "summary": "由虚构 JD 原句拆出的可学习、可验证目标。",
+      "blocks": [
+        {
+          "id": "b-fbefab5e96e6",
+          "kind": "text",
+          "heading": "虚构 JD 原句",
+          "text": "“理解常见数据库索引，能根据查询模式分析等值与范围查询。”（本句为演示，不对应真实招聘）",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-e73fd9bd01b6",
+          "kind": "text",
+          "heading": "验证",
+          "text": "用两个新查询解释选型，并检查执行计划；结果仅覆盖该任务。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "n-query-pattern",
+      "type": "concept",
+      "title": "查询模式",
+      "domain": "cs.database",
+      "summary": "等值、范围、排序、连接和聚合是不同的访问模式；索引选型首先由查询模式决定。",
+      "blocks": [
+        {
+          "id": "b-query-pattern-definition",
+          "kind": "text",
+          "heading": "定义",
+          "text": "查询模式描述谓词、访问路径、返回顺序和数据量特征，而不是只描述表名。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-query-pattern-example",
+          "kind": "example",
+          "heading": "两个不同模式",
+          "text": "WHERE id = ? 是键等值定位；WHERE created_at >= ? AND created_at < ? 是有序区间遍历。",
+          "source_refs": [
+            "src-pg-index"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo",
+        "src-pg-index"
+      ],
+      "status": "active",
+      "created_at": "2026-12-05T05:46:54Z",
+      "updated_at": "2026-12-05T05:46:54Z"
+    },
+    {
+      "id": "n-explain-compare",
+      "type": "algorithm",
+      "title": "索引假设验证",
+      "domain": "cs.database",
+      "summary": "提出选型假设，用执行计划与代表性数据验证；不能仅凭索引名称推断性能。",
+      "blocks": [
+        {
+          "id": "b-explain-steps",
+          "kind": "text",
+          "heading": "验证步骤",
+          "text": "固定查询与参数分布 → 查看执行计划 → 比较估计行数和实际行数 → 在代表性数据量复测。",
+          "source_refs": [
+            "src-demo"
+          ]
+        },
+        {
+          "id": "b-explain-boundary",
+          "kind": "counterexample",
+          "heading": "反例",
+          "text": "空表上的顺序扫描并不证明生产环境不会使用索引；开发库计划不能直接外推。",
+          "source_refs": [
+            "src-demo"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-demo"
+      ],
+      "status": "active",
+      "created_at": "2026-12-05T05:46:54Z",
+      "updated_at": "2026-12-05T05:46:54Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-01",
+      "from": "n-hash-function",
+      "to": "n-hash-table",
+      "type": "prerequisite_for",
+      "predicate": "为…提供键到位置的映射",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-02",
+      "from": "n-collision",
+      "to": "n-hash-table",
+      "type": "prerequisite_for",
+      "predicate": "是…必须处理的正常现象",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-03",
+      "from": "n-open-addressing",
+      "to": "n-collision",
+      "type": "prerequisite_for",
+      "predicate": "用于处理…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-04",
+      "from": "n-chaining",
+      "to": "n-collision",
+      "type": "prerequisite_for",
+      "predicate": "用于处理…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-05",
+      "from": "n-load-factor",
+      "to": "n-collision",
+      "type": "prerequisite_for",
+      "predicate": "影响…发生压力",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-06",
+      "from": "n-load-factor",
+      "to": "n-resize",
+      "type": "prerequisite_for",
+      "predicate": "触发…的判断因素",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-07",
+      "from": "n-resize",
+      "to": "n-hash-table",
+      "type": "prerequisite_for",
+      "predicate": "维护…的容量",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-08",
+      "from": "n-complexity",
+      "to": "n-hash-table",
+      "type": "prerequisite_for",
+      "predicate": "描述…的操作成本",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-09",
+      "from": "n-hashable",
+      "to": "n-dict",
+      "type": "explains",
+      "predicate": "约束…的键",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-10",
+      "from": "n-equality",
+      "to": "n-hashable",
+      "type": "explains",
+      "predicate": "是…正确性的基础",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-11",
+      "from": "n-hash-table",
+      "to": "n-dict",
+      "type": "explains",
+      "predicate": "是…的一种常见实现机制（实现限定）",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-12",
+      "from": "n-dict",
+      "to": "n-word-count",
+      "type": "explains",
+      "predicate": "通过映射操作支持…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-13",
+      "from": "n-dict",
+      "to": "n-two-sum",
+      "type": "explains",
+      "predicate": "通过已见值映射支持…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-14",
+      "from": "n-dict",
+      "to": "n-set",
+      "type": "explains",
+      "predicate": "都以哈希与相等契约为运行基础（具体实现依语言）",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-15",
+      "from": "n-dict",
+      "to": "n-list",
+      "type": "contrasts_with",
+      "predicate": "在访问方式上区别于…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-16",
+      "from": "n-tuple",
+      "to": "n-hashable",
+      "type": "explains",
+      "predicate": "在元素均可哈希时属于…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-17",
+      "from": "n-key-error",
+      "to": "n-dict",
+      "type": "explains",
+      "predicate": "是缺失键访问的异常行为",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-18",
+      "from": "n-cache-key",
+      "to": "n-cache",
+      "type": "explains",
+      "predicate": "决定…能否正确复用结果",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-19",
+      "from": "n-lru",
+      "to": "n-cache",
+      "type": "explains",
+      "predicate": "为…提供容量淘汰策略",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-20",
+      "from": "n-dict",
+      "to": "n-lru",
+      "type": "explains",
+      "predicate": "可作为…索引结构的基础",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-21",
+      "from": "n-hash-table",
+      "to": "n-cache",
+      "type": "explains",
+      "predicate": "解释…键定位的机制",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-22",
+      "from": "n-hash-index",
+      "to": "n-hash-table",
+      "type": "contrasts_with",
+      "predicate": "在键定位层面借鉴…思路（实现与语义不同）",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-23",
+      "from": "n-btree",
+      "to": "n-range-query",
+      "type": "explains",
+      "predicate": "支持…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-24",
+      "from": "n-btree",
+      "to": "n-sort-support",
+      "type": "explains",
+      "predicate": "可提供…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-25",
+      "from": "n-hash-index",
+      "to": "n-range-query",
+      "type": "explains",
+      "predicate": "不能提供高效…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-26",
+      "from": "n-range-query",
+      "to": "n-sql-explain",
+      "type": "explains",
+      "predicate": "应通过…验证访问路径",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-27",
+      "from": "n-btree",
+      "to": "n-sql-explain",
+      "type": "explains",
+      "predicate": "应通过…验证是否被选择",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-28",
+      "from": "n-hash-index",
+      "to": "n-btree",
+      "type": "contrasts_with",
+      "predicate": "在范围与排序能力上对比…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-29",
+      "from": "n-cache",
+      "to": "n-btree",
+      "type": "explains",
+      "predicate": "在减少回表/计算场景中与…协作",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-30",
+      "from": "n-hash-table",
+      "to": "n-btree",
+      "type": "contrasts_with",
+      "predicate": "在键定位与有序访问上对比…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-31",
+      "from": "n-interview-question",
+      "to": "n-hash-index",
+      "type": "explains",
+      "predicate": "要求解释…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-32",
+      "from": "n-interview-question",
+      "to": "n-btree",
+      "type": "explains",
+      "predicate": "要求解释…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-33",
+      "from": "n-job-index",
+      "to": "n-interview-question",
+      "type": "applies_to",
+      "predicate": "通过模拟追问检验…",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-34",
+      "from": "n-job-index",
+      "to": "n-sql-explain",
+      "type": "applies_to",
+      "predicate": "要求用…形成验证证据",
+      "reason": "该命题把两端概念与限定条件相连；演示解释需人工复核。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-36",
+      "from": "n-index-compare",
+      "to": "n-hash-index",
+      "type": "explains",
+      "predicate": "逐维列出…的能力边界",
+      "reason": "对比表把哈希索引的能力写成可核对条目。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-37",
+      "from": "n-index-compare",
+      "to": "n-btree",
+      "type": "explains",
+      "predicate": "逐维列出…的能力边界",
+      "reason": "对比表把 B-tree 的能力写成可核对条目。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-38",
+      "from": "n-index-compare",
+      "to": "n-range-query",
+      "type": "applies_to",
+      "predicate": "给出…的选型判断",
+      "reason": "选型结论必须落到具体访问模式。",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-candidate",
+      "from": "n-cache",
+      "to": "n-btree",
+      "type": "contributes_to",
+      "predicate": "可能减少…的访问压力",
+      "reason": "缓存是否减少数据库访问取决于命中率和失效策略，属于场景候选。",
+      "status": "candidate",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-pattern-hash",
+      "from": "n-query-pattern",
+      "to": "n-hash-index",
+      "type": "applies_to",
+      "predicate": "为…选型提供输入",
+      "reason": "等值模式可考虑哈希索引，范围模式不能据此假设支持",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-05T05:46:54Z",
+      "updated_at": "2026-12-05T05:46:54Z"
+    },
+    {
+      "id": "e-pattern-btree",
+      "from": "n-query-pattern",
+      "to": "n-btree",
+      "type": "applies_to",
+      "predicate": "为…选型提供输入",
+      "reason": "有序范围与排序模式可考虑 B-tree",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-index"
+      ],
+      "created_at": "2026-12-05T05:46:54Z",
+      "updated_at": "2026-12-05T05:46:54Z"
+    },
+    {
+      "id": "e-verify-explain",
+      "from": "n-explain-compare",
+      "to": "n-sql-explain",
+      "type": "implements",
+      "predicate": "通过…落地",
+      "reason": "执行计划是验证索引假设的一种手段",
+      "status": "confirmed",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-05T05:46:54Z",
+      "updated_at": "2026-12-05T05:46:54Z"
+    },
+    {
+      "id": "e-pattern-cache",
+      "from": "n-query-pattern",
+      "to": "n-cache",
+      "type": "contributes_to",
+      "predicate": "决定…的命中策略",
+      "reason": "重复等值查询可能适合缓存，但必须考虑失效与一致性",
+      "status": "candidate",
+      "source_refs": [
+        "src-demo"
+      ],
+      "created_at": "2026-12-05T05:46:54Z",
+      "updated_at": "2026-12-05T05:46:54Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-python-dict",
+      "title": "Python 3 标准类型：Mapping Types — dict",
+      "kind": "primary_source",
+      "verification": "reachable_only",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Mapping Types — dict / Dictionary view objects",
+      "url": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict",
+      "note": "页面已访问；本轮自动抓取截断，未完成逐条原文定位",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-python-hash",
+      "title": "Python 3 数据模型：object.__hash__",
+      "kind": "primary_source",
+      "verification": "reachable_only",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "object.__hash__ / 键的哈希稳定性",
+      "url": "https://docs.python.org/3/reference/datamodel.html#object.__hash__",
+      "note": "页面已访问；__hash__ 专节抓取截断",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-pg-index",
+      "title": "PostgreSQL 当前文档 11.2 Index Types",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "11.2.1 B-Tree; 11.2.2 Hash",
+      "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+      "support": "B-trees can handle equality and range queries on data that can be sorted into some ordering. / Hash indexes ... can only handle simple equality comparisons.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-clrs",
+      "title": "Cormen 等《算法导论》第 11 章 哈希表",
+      "kind": "secondary_source",
+      "verification": "unverified",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "第 11 章（教材名称定位；本轮未核对具体页码)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-demo",
+      "title": "忆星图教学演示综合解释",
+      "kind": "model_synthesis",
+      "verification": "unverified",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "由开发阶段生成，供功能演示",
+      "retrieved_at": "2026-12-04"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-demo-input",
+      "title": "演示输入：今天学了字典但面试讲不清",
+      "text": "用户原话（虚构演示）：今天学了 Python 字典，感觉会用但面试讲不清原理。",
+      "node_ids": [
+        "n-dict"
+      ],
+      "scene": "learning",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-build",
+      "type": "learning",
+      "title": "构建教学演示网络",
+      "at": "2026-12-04T03:00:00Z",
+      "base_revision": 0
+    },
+    {
+      "id": "req-demo-index-increment",
+      "type": "learning",
+      "title": "增量融合：数据库索引与查询验证（教学演示）",
+      "at": "2026-12-05T05:46:54Z",
+      "base_revision": 1,
+      "node_ids": [
+        "e-pattern-btree",
+        "e-pattern-cache",
+        "e-pattern-hash",
+        "e-verify-explain",
+        "n-explain-compare",
+        "n-query-pattern"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-hashable",
+      "title": "预测异常",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "n-hashable"
+      ],
+      "dimension": "memory",
+      "prompt": "不运行代码：d[[1,2]] = 'x' 会抛出什么异常？为什么？",
+      "reference_answer": "TypeError；list 不可哈希，不能作为字典键。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出 TypeError",
+        "解释 list 不可哈希"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先判断列表是否满足字典键的契约。"
+        },
+        {
+          "level": 2,
+          "text": "区分 KeyError（键不存在）与 TypeError（键类型非法）。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-collision",
+      "title": "碰撞后的相等判断",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "n-collision"
+      ],
+      "dimension": "understanding",
+      "prompt": "两个不同键哈希值相同，字典能否只凭哈希值返回值？说明完整查找过程。",
+      "reference_answer": "不能。哈希定位后还必须用相等比较确认键；不同键即使碰撞也不能合并。",
+      "accepted_predicates": [],
+      "criteria": [
+        "说明不能只比较哈希",
+        "解释相等比较作用"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "哈希值相同只说明落在同一位置，不说明键相等。"
+        },
+        {
+          "level": 2,
+          "text": "把查找过程补全到最后一步：比较键是否相等。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-index",
+      "title": "关系重建：索引选型",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "n-hash-index"
+      ],
+      "dimension": "understanding",
+      "prompt": "补全并解释：哈希索引 ____（支持/不支持）高效日期范围查询；B-tree ____。",
+      "reference_answer": "哈希索引不支持高效范围查询，因为只支持等值且不按键顺序遍历；B-tree 支持等值和范围及排序。",
+      "accepted_predicates": [],
+      "criteria": [
+        "哈希索引边界正确",
+        "B-tree 能力正确",
+        "解释顺序原因"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先问范围查询需要什么能力：按键顺序遍历。"
+        },
+        {
+          "level": 2,
+          "text": "哈希索引保留键顺序吗？据此判断范围能力。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-transfer",
+      "title": "迁移挑战：新查询",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "n-range-query"
+      ],
+      "dimension": "application",
+      "prompt": "新场景：按用户 ID 精确查询与按 created_at 区间查询分别适合什么索引？给出验证步骤。",
+      "reference_answer": "等值查询可考虑哈希索引；范围查询考虑 B-tree。用 EXPLAIN 在代表性数据上验证，而非只看索引存在。",
+      "accepted_predicates": [],
+      "criteria": [
+        "区分两种访问模式",
+        "提出执行计划验证",
+        "不绝对化结论"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "把两个查询拆成访问模式：等值 vs 区间。"
+        },
+        {
+          "level": 2,
+          "text": "结论需要证据：用什么命令确认优化器真的用了索引？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-lru",
+      "title": "独立实现：LRU",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "n-lru"
+      ],
+      "dimension": "application",
+      "prompt": "设计支持 get/put 且平均 O(1) 的 LRU，说明数据结构和删除/更新顺序。",
+      "reference_answer": "哈希表 + 双向链表；get 命中移到头部，put 更新/插入并淘汰尾部。",
+      "accepted_predicates": [],
+      "criteria": [
+        "选择正确结构",
+        "说明复杂度条件",
+        "说明更新与淘汰顺序"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "需要 O(1) 定位，同时需要维护使用顺序。"
+        },
+        {
+          "level": 2,
+          "text": "命中后必须更新顺序；容量满时淘汰哪一端？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-interview",
+      "title": "换问法复盘",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "n-interview-question"
+      ],
+      "dimension": "understanding",
+      "prompt": "面试官追问：“哈希查找平均 O(1)，为什么不用哈希索引做报表范围统计？”用 60 秒回答。",
+      "reference_answer": "平均 O(1) 针对键定位且有分布假设；范围统计需要有序区间访问，哈希索引只有等值能力。再提出 B-tree 与执行计划验证。",
+      "accepted_predicates": [],
+      "criteria": [
+        "不无条件宣称 O(1)",
+        "区分等值与范围",
+        "给出验证路径"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先拆掉“平均 O(1)”的适用范围。"
+        },
+        {
+          "level": 2,
+          "text": "报表统计的访问模式是区间还是单点？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "attempts": [],
+  "review_state": [],
+  "job_requirements": [
+    {
+      "id": "job-demo-index",
+      "title": "Python 后端实习（虚构演示 JD）",
+      "quote": "理解常见数据库索引，能根据查询模式分析等值与范围查询。",
+      "node_ids": [
+        "n-job-index",
+        "n-hash-index",
+        "n-btree",
+        "n-sql-explain"
+      ],
+      "state": "thin",
+      "source_refs": [
+        "src-demo"
+      ],
+      "scope": "虚构教学 JD，不对应真实公司",
+      "practice_required": true
+    }
+  ],
+  "evidence": [],
+  "conflicts": [],
+  "focus_questions": [
+    {
+      "id": "focus-dict",
+      "question": "为了在技术面试中解释并使用 Python 字典，我需要掌握什么？",
+      "node_ids": [
+        "n-dict",
+        "n-hash-table",
+        "n-job-index"
+      ],
+      "status": "active"
+    }
+  ],
+  "layout": {},
+  "request_log": {},
+  "demo": true
+}

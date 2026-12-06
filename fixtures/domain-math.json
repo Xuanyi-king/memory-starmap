@@ -1,0 +1,1059 @@
+{
+  "schema_version": 4,
+  "workspace_id": "starmap-domain-math",
+  "title": "概率与统计核心（多领域验收夹具）",
+  "revision": 1,
+  "created_at": "2026-12-04T03:00:00Z",
+  "updated_at": "2026-12-04T03:00:00Z",
+  "nodes": [
+    {
+      "id": "m-expectation",
+      "type": "concept",
+      "title": "期望（数学期望）",
+      "aliases": [
+        "数学期望",
+        "均值"
+      ],
+      "domain": "math.probability",
+      "summary": "随机变量按概率加权的平均值；只有当该加权平均绝对收敛（期望存在且有限）时才有定义。",
+      "blocks": [
+        {
+          "id": "b-186f8231fd12",
+          "kind": "math",
+          "heading": "定义",
+          "text": "E[X] = Σ_x x·P(X=x)（离散）；E[X] = ∫ x·f(x) dx（连续）",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-861b206f8b5d",
+          "kind": "text",
+          "heading": "线性性",
+          "text": "对任意有限个可积随机变量与常数：E[aX+bY] = a·E[X] + b·E[Y]。线性性不要求 X 与 Y 独立，这是它最常被用到的性质。",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-476fd683caa7",
+          "kind": "counterexample",
+          "heading": "反例：期望可以不存在",
+          "text": "柯西分布的 E|X| = ∫|x|·f(x)dx 发散，因此不能谈 E[X]，更不能对它套用大数定律。「期望」不是自动存在的。",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-4ac0f5a79bcd",
+          "kind": "text",
+          "heading": "常见误用",
+          "text": "「E[X] 是最可能出现的值」是错的。期望是加权平均，不一定是取值，甚至可能不是任何可能取值（例如两点分布的期望 0.5）。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-sd-lln",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "m-variance",
+      "type": "concept",
+      "title": "方差",
+      "aliases": [],
+      "domain": "math.probability",
+      "summary": "衡量随机变量围绕其期望的离散程度；Var(X)=E[(X−μ)²]。",
+      "blocks": [
+        {
+          "id": "b-e34561ec7724",
+          "kind": "math",
+          "heading": "定义与性质",
+          "text": "Var(X) = E[(X−μ)²] = E[X²] − (E[X])²；Var(aX+b) = a²·Var(X)；Var(X+Y) = Var(X)+Var(Y)+2·Cov(X,Y)",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-0b34724c8fb8",
+          "kind": "text",
+          "heading": "要点",
+          "text": "平移 b 不改变方差（离散程度不变），缩放 a 要平方。独立时 Cov=0，所以独立可加；不独立时必须保留协方差项。",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-dcf483dbfc03",
+          "kind": "counterexample",
+          "heading": "误用",
+          "text": "「方差越大分布越分散」只在同一量纲下成立；比较单位不同的量（如身高与体重）必须先标准化。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-sd-lln",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "m-sample-mean",
+      "type": "concept",
+      "title": "样本均值",
+      "aliases": [],
+      "domain": "math.probability",
+      "summary": "n 个样本的算术平均；它的期望等于总体均值，方差是总体方差的 1/n。",
+      "blocks": [
+        {
+          "id": "b-8551f0e14c1e",
+          "kind": "math",
+          "heading": "定义与性质",
+          "text": "x̄ = (1/n)·Σ_{i=1..n} x_i；E[x̄] = μ；Var[x̄] = σ²/n",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-d2425055aeba",
+          "kind": "text",
+          "heading": "直观",
+          "text": "样本量越大，x̄ 的波动越小（标准差按 1/√n 缩小），但 x̄ 始终是随机变量，它不是 μ。",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-10ac8297c9df",
+          "kind": "example",
+          "heading": "例子",
+          "text": "抛硬币 n 次，正面比例 x̄ 的期望是 0.5，标准差是 0.5/√n；n=100 时约 0.05。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-sd-lln",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "m-chebyshev",
+      "type": "math",
+      "title": "切比雪夫不等式",
+      "aliases": [],
+      "domain": "math.probability",
+      "summary": "对任意有限方差的随机变量，偏离期望超过 ε 的概率被 σ²/ε² 限制；不需要知道分布形状。",
+      "blocks": [
+        {
+          "id": "b-11982032fe02",
+          "kind": "math",
+          "heading": "不等式",
+          "text": "P(|X−μ| ≥ ε) ≤ Var(X)/ε²",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-c3ad2922e145",
+          "kind": "text",
+          "heading": "意义与代价",
+          "text": "它对任何分布都成立，代价是界很松：ε=2σ 时只给出 ≤25%，而正态实际约 4.6%。",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-1e89f8c888df",
+          "kind": "text",
+          "heading": "与大数定律的关系",
+          "text": "把 X 换成样本均值 x̄（Var=σ²/n），得到 P(|x̄−μ|≥ε) ≤ σ²/(nε²) → 0，这就是弱大数定律的证明骨架。",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-sd-lln"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "m-wlln",
+      "type": "math",
+      "title": "弱大数定律",
+      "aliases": [],
+      "domain": "math.probability",
+      "summary": "独立同分布且期望有限时，样本均值依概率收敛于期望。",
+      "blocks": [
+        {
+          "id": "b-2994e2800412",
+          "kind": "math",
+          "heading": "定理陈述",
+          "text": "设 X₁,X₂,… 独立同分布，E[Xᵢ]=μ<∞。则对任意 ε>0：lim_{n→∞} P(|x̄ₙ−μ| > ε) = 0",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-76048e65664f",
+          "kind": "math",
+          "heading": "证明骨架",
+          "text": "由 E[x̄]=μ、Var[x̄]=σ²/n 与切比雪夫不等式：P(|x̄−μ|>ε) ≤ σ²/(nε²) → 0。（此证明需要有限方差；更一般版本用截断法去掉方差条件，本轮未核验该推广。）",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-eeb40a42989b",
+          "kind": "text",
+          "heading": "适用条件清单",
+          "text": "① 独立同分布（或更弱的独立 + 相同均值方差条件）；② 期望有限；③ 若用切比雪夫证明，还需方差有限。用之前逐条检查。",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-bf0a9d998fb0",
+          "kind": "counterexample",
+          "heading": "反例：条件不满足时失效",
+          "text": "柯西分布期望不存在，样本均值不收敛，n 越大波动并不变小。「样本越多越准」这句话有前提。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-sd-lln",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "m-slln",
+      "type": "math",
+      "title": "强大数定律",
+      "aliases": [],
+      "domain": "math.probability",
+      "summary": "样本均值以概率 1 收敛于期望；结论比弱大数定律更强。",
+      "blocks": [
+        {
+          "id": "b-a1eec16cfdbd",
+          "kind": "math",
+          "heading": "定理陈述",
+          "text": "P( lim_{n→∞} x̄ₙ = μ ) = 1",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-be6636d2fd96",
+          "kind": "text",
+          "heading": "与弱大数定律的区别",
+          "text": "弱大数定律说「偏离超过 ε 的概率趋于 0」（依概率收敛）；强大数定律说「几乎必然最终一直贴住 μ」（几乎必然收敛）。强 ⇒ 弱，反之不成立。",
+          "source_refs": [
+            "src-sd-lln"
+          ]
+        },
+        {
+          "id": "b-b3124274f535",
+          "kind": "text",
+          "heading": "实践含义",
+          "text": "两者都只保证 n→∞ 的长期行为，不对任何有限 n 的具体偏差给出保证。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-sd-lln",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "m-clt",
+      "type": "math",
+      "title": "中心极限定理",
+      "aliases": [],
+      "domain": "math.probability",
+      "summary": "独立同分布且方差有限时，标准化后的样本均值依分布收敛于标准正态。",
+      "blocks": [
+        {
+          "id": "b-5e2de0271f11",
+          "kind": "math",
+          "heading": "定理陈述",
+          "text": "设 Xᵢ i.i.d.，E=μ，Var=σ²（0<σ²<∞）。则 (x̄ₙ−μ)/(σ/√n) →d N(0,1)",
+          "source_refs": [
+            "src-lancs-clt"
+          ]
+        },
+        {
+          "id": "b-a186b3da6bcc",
+          "kind": "text",
+          "heading": "用途",
+          "text": "它解释了为什么大量统计量近似正态，并给出 x̄ 的近似置信区间：x̄ ± 1.96·σ/√n。",
+          "source_refs": [
+            "src-lancs-clt"
+          ]
+        },
+        {
+          "id": "b-07de1d9d3615",
+          "kind": "counterexample",
+          "heading": "失效情形",
+          "text": "方差无限时不成立（柯西）；n 不够大时近似可能很差，尤其当总体分布严重偏斜或有重尾时。",
+          "source_refs": [
+            "src-cauchy-qa",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-45e9417058e8",
+          "kind": "text",
+          "heading": "与大数定律的分工",
+          "text": "Lancaster 讲义原文：Whereas the WLLN only tells us that X̄n converges to μ the CLT gives us the stronger information that the deviations of X̄n from μ scaled by √n follow a N(0,σ²) distribution in the limit. 两者回答不同问题，不可互相替代。",
+          "source_refs": [
+            "src-lancs-clt"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-lancs-clt",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "m-cauchy",
+      "type": "comparison",
+      "title": "柯西分布（标准反例）",
+      "aliases": [],
+      "domain": "math.probability",
+      "summary": "期望与方差都不存在的连续分布；是检验大数定律适用条件的标准反例。",
+      "blocks": [
+        {
+          "id": "b-e067c323f487",
+          "kind": "math",
+          "heading": "密度与发散",
+          "text": "f(x) = 1/(π(1+x²))；E[X⁺·1_(0,L]] = log(1+L²)/(2π) → +∞，故 E[X⁺]=+∞、E[X⁻]=−∞，E[X] 无定义。",
+          "source_refs": [
+            "src-cauchy-qa"
+          ]
+        },
+        {
+          "id": "b-6d19477ff345",
+          "kind": "text",
+          "heading": "后果",
+          "text": "If you average n independent Cauchy random variables, the result does not converge to 0 as n→∞ with probability 1. It stays a Cauchy distribution of the same size. 即 x̄ₙ 与单个柯西样本同分布，波动不会随 n 减小。",
+          "source_refs": [
+            "src-cauchy-qa"
+          ]
+        },
+        {
+          "id": "b-944096683706",
+          "kind": "text",
+          "heading": "教学价值",
+          "text": "它是提醒你「先检查前提」的反例，而不是一个可以忽略的边角情形。注意：本条来源为数学问答站点的高赞回答（含显式推导），非教材；正式引用建议再以教材核对。",
+          "source_refs": [
+            "src-cauchy-qa",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-cauchy-qa",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "m-gambler-fallacy",
+      "type": "cause",
+      "title": "赌徒谬误（大数定律误用）",
+      "aliases": [],
+      "domain": "math.probability",
+      "summary": "把「长期收敛」误读成「短期自动补偿」，从而认为连续失败之后成功概率上升。",
+      "blocks": [
+        {
+          "id": "b-715e78f75224",
+          "kind": "text",
+          "heading": "错误说法",
+          "text": "「已经连输 5 次了，下一次赢的概率更高，因为长期看会回到 50%。」",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-56af62abef8e",
+          "kind": "text",
+          "heading": "为什么错",
+          "text": "大数定律说的是样本均值在 n→∞ 时趋于 μ，它完全不约束第 n+1 次的结果。独立事件没有记忆；所谓「补偿」是通过后续大量样本把总体比例稀释回去实现的，不是通过「下一次更可能反向」实现的。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-e51f6cd37e30",
+          "kind": "example",
+          "heading": "正确理解举例",
+          "text": "n=1000 后比例 0.52，n=10000 后比例 0.5002——差别来自后面 9000 次的稀释，而不是前面 1000 次被「补偿」。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-dc83e6fcb36a",
+          "kind": "counterexample",
+          "heading": "前提提醒",
+          "text": "若事件不独立（例如抽牌不放回），结论会变；所以判断前必须先确认独立性。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "m-mle",
+      "type": "math",
+      "title": "最大似然估计",
+      "aliases": [],
+      "domain": "cs.ml",
+      "summary": "选择使观测数据出现概率最大的参数值作为估计；其目标函数与期望紧密相关。",
+      "blocks": [
+        {
+          "id": "b-7306f0511527",
+          "kind": "math",
+          "heading": "定义",
+          "text": "θ̂ = argmax_θ L(θ; x) = argmax_θ Σ log p(xᵢ|θ)",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-d336a54f52c3",
+          "kind": "text",
+          "heading": "与期望的关系",
+          "text": "对数似然的梯度（score）在真实参数处的期望为 0，这把「最大似然」与「期望」联系起来，是面试常问的一条。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-d2c4ad426ceb",
+          "kind": "text",
+          "heading": "待核验",
+          "text": "MLE 的渐近正态性依赖正则条件（可微、支撑集不依赖参数等），具体条件需核对教材；本轮未核验，不得当作已确认事实。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-m01",
+      "from": "m-expectation",
+      "to": "m-variance",
+      "type": "prerequisite_for",
+      "predicate": "是方差的定义基础",
+      "reason": "方差定义为 E[(X−μ)²]，必须先有期望",
+      "status": "confirmed",
+      "source_refs": [
+        "src-sd-lln"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m02",
+      "from": "m-expectation",
+      "to": "m-sample-mean",
+      "type": "prerequisite_for",
+      "predicate": "用于推导 E[x̄]=μ",
+      "reason": "线性性使 E[x̄]=(1/n)ΣE[xᵢ]=μ",
+      "status": "confirmed",
+      "source_refs": [
+        "src-sd-lln"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m03",
+      "from": "m-variance",
+      "to": "m-sample-mean",
+      "type": "prerequisite_for",
+      "predicate": "用于推导 Var[x̄]=σ²/n",
+      "reason": "独立可加性给出 Var[x̄]=σ²/n",
+      "status": "confirmed",
+      "source_refs": [
+        "src-sd-lln"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m04",
+      "from": "m-variance",
+      "to": "m-chebyshev",
+      "type": "prerequisite_for",
+      "predicate": "不等式右端就是方差",
+      "reason": "切比雪夫不等式的界由方差给出",
+      "status": "confirmed",
+      "source_refs": [
+        "src-sd-lln"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m05",
+      "from": "m-sample-mean",
+      "to": "m-wlln",
+      "type": "prerequisite_for",
+      "predicate": "是定理的研究对象",
+      "reason": "弱大数定律陈述的是样本均值的收敛",
+      "status": "confirmed",
+      "source_refs": [
+        "src-sd-lln"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m06",
+      "from": "m-chebyshev",
+      "to": "m-wlln",
+      "type": "prerequisite_for",
+      "predicate": "提供概率上界",
+      "reason": "用 σ²/(nε²)→0 证明依概率收敛",
+      "status": "confirmed",
+      "source_refs": [
+        "src-sd-lln"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m07",
+      "from": "m-chebyshev",
+      "to": "m-wlln",
+      "type": "explains",
+      "predicate": "给出无需分布假设的概率上界，是弱大数定律的证明工具",
+      "reason": "把 x̄ 代入不等式即得定理",
+      "status": "confirmed",
+      "source_refs": [
+        "src-sd-lln"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m08",
+      "from": "m-sample-mean",
+      "to": "m-slln",
+      "type": "prerequisite_for",
+      "predicate": "是定理的研究对象",
+      "reason": "强大数定律同样陈述样本均值",
+      "status": "confirmed",
+      "source_refs": [
+        "src-sd-lln"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m09",
+      "from": "m-sample-mean",
+      "to": "m-clt",
+      "type": "prerequisite_for",
+      "predicate": "是标准化对象",
+      "reason": "中心极限定理研究 (x̄−μ)/(σ/√n)",
+      "status": "confirmed",
+      "source_refs": [
+        "src-lancs-clt"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m10",
+      "from": "m-variance",
+      "to": "m-clt",
+      "type": "prerequisite_for",
+      "predicate": "标准化分母用到 σ",
+      "reason": "定理要求 0<σ²<∞",
+      "status": "confirmed",
+      "source_refs": [
+        "src-lancs-clt"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m11",
+      "from": "m-wlln",
+      "to": "m-slln",
+      "type": "contrasts_with",
+      "predicate": "依概率收敛 vs 几乎必然收敛，后者更强",
+      "reason": "强弱之分是常见考点",
+      "status": "confirmed",
+      "source_refs": [
+        "src-sd-lln"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m12",
+      "from": "m-wlln",
+      "to": "m-clt",
+      "type": "contrasts_with",
+      "predicate": "一个说收敛到哪个值，一个说误差的分布形状",
+      "reason": "讲义原文直接对照",
+      "status": "confirmed",
+      "source_refs": [
+        "src-lancs-clt"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m13",
+      "from": "m-wlln",
+      "to": "m-cauchy",
+      "type": "constrained_by",
+      "predicate": "期望有限是前提；柯西分布无期望，故定理不适用",
+      "reason": "前提不满足即失效",
+      "status": "confirmed",
+      "source_refs": [
+        "src-cauchy-qa"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m14",
+      "from": "m-cauchy",
+      "to": "m-expectation",
+      "type": "contrasts_with",
+      "predicate": "存在分布合法但期望不存在的情形，说明期望不是自动存在的",
+      "reason": "提醒先检查可积性",
+      "status": "confirmed",
+      "source_refs": [
+        "src-cauchy-qa"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m15",
+      "from": "m-gambler-fallacy",
+      "to": "m-wlln",
+      "type": "contrasts_with",
+      "predicate": "把长期收敛误读为短期补偿；大数定律不约束下一次结果",
+      "reason": "典型误用 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m16",
+      "from": "m-mle",
+      "to": "m-expectation",
+      "type": "applies_to",
+      "predicate": "score 在真参数处期望为 0，把最大似然与期望联系起来",
+      "reason": "模型推断的跨域连接，未经原文核验",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-m17",
+      "from": "m-mle",
+      "to": "m-clt",
+      "type": "applies_to",
+      "predicate": "MLE 的渐近正态性依赖中心极限定理一类工具；具体正则条件未核验",
+      "reason": "模型推断的跨域连接",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-pg-hash",
+      "title": "PostgreSQL 13 官方文档 · 68.1 Hash Indexes Overview",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "68.1 Overview",
+      "url": "https://www.postgresql.org/docs/13/hash-intro.html",
+      "support": "Hash indexes support only the = operator, so WHERE clauses that specify range operations will not be able to take advantage of hash indexes. Each hash index tuple stores just the 4-byte hash value, not the actual column value. As a result, the absence of the column value also makes all hash index scans lossy. Hash indexes may be much smaller than B-trees when indexing longer data items such as UUIDs, URLs, etc.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-pg-iso",
+      "title": "PostgreSQL 官方文档 · 13.2 Transaction Isolation",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "13.2 Transaction Isolation / Table 13.1",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "support": "Read Committed is the default isolation level in PostgreSQL. In PostgreSQL, you can request any of the four standard transaction isolation levels, but internally only three distinct isolation levels are implemented, i.e., PostgreSQL's Read Uncommitted mode behaves like Read Committed. Table 13.1: Read committed — Dirty Read: Not possible; Nonrepeatable Read: Possible; Phantom Read: Possible; Serialization Anomaly: Possible. Repeatable read — Nonrepeatable Read: Not possible; Phantom Read: Allowed, but not in PG; Serialization Anomaly: Possible.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-copy",
+      "title": "Python 官方文档 · copy — 浅层及深层拷贝操作",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "copy — Shallow and deep copy operations",
+      "url": "https://docs.python.org/zh-cn/3/library/copy.html",
+      "support": "Python 的赋值语句不复制对象，而是创建目标和对象的绑定关系。 浅层复制构造一个新的复合对象，然后（在尽可能的范围内）将原始对象中找到的对象的引用插入其中。 深层复制构造一个新的复合对象，然后，递归地将在原始对象里找到的对象的副本插入其中。 deepcopy() 通过保留已复制对象的 memo 字典避免递归循环。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-thread",
+      "title": "Python 官方文档 · threading — Thread-based parallelism",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "threading / CPython implementation detail / GIL and performance considerations",
+      "url": "https://docs.python.org/3/library/threading.html",
+      "support": "In CPython, due to the Global Interpreter Lock, only one thread can execute Python code at once (even though certain performance-oriented libraries might overcome this limitation). The GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time. As of Python 3.13, free-threaded builds can disable the GIL, enabling true parallel execution of threads, but this feature is not available by default (see PEP 703).",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-capi",
+      "title": "Python 官方文档 · C API — Thread states and the global interpreter lock",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Thread states and the global interpreter lock",
+      "url": "https://docs.python.org/3/c-api/threads.html",
+      "support": "There's a global lock, called the global interpreter lock or GIL, that must be held by a thread before accessing Python objects. Without the lock, even the simplest operations could cause problems in a multi-threaded program: for example, when two threads simultaneously increment the reference count of the same object, the reference count could end up being incremented only once instead of twice. Additionally, the global interpreter lock is released around blocking I/O operations.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-datamodel",
+      "title": "Python 官方文档 · 3. 数据模型（3.9 中文版）",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "3. 数据模型 / 映射 / 字典",
+      "url": "https://docs.python.org/zh-cn/3.9/reference/datamodel.html",
+      "support": "字典会保留插入顺序，这意味着键将以它们被添加的顺序在字典中依次产生。替换某个现有的键不会改变其顺序，但是移除某个键再重新插入则会将其添加到末尾而不会保留其原有位置。 在 3.7 版更改：在 Python 3.6 版之前字典不会保留插入顺序。在 CPython 3.6 中插入顺序会被保留，但这在当时被当作是一个实现细节而非确定的语言特性。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-rfc9110",
+      "title": "RFC 9110 · HTTP Semantics · 9.2.2 Idempotent Methods",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Section 9.2.2 Idempotent Methods",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+      "support": "A request method is considered \"idempotent\" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request. Like the definition of safe, the idempotent property only applies to what has been explicitly requested by the user; a server is free to log each request separately, retain a revision history for each modification, or implement other non-idempotent actions for each idempotent request. Of the request methods defined by this specification, PUT, DELETE, and safe request methods are idempotent. 本轮已直接核对原文：RFC 9110 全文未定义 Idempotency-Key 请求头。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-mysql-rowformat",
+      "title": "MySQL 官方文档 · 17.10 InnoDB Row Formats",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "17.10 InnoDB Row Formats / 开头段落",
+      "url": "https://dev.mysql.com/doc/en/innodb-row-format.html",
+      "support": "The pages that make up each table are arranged in a tree data structure called a B-tree index. Table data and secondary indexes both use this type of structure. The B-tree index that represents an entire table is known as the clustered index, which is organized according to the primary key columns. The nodes of a clustered index data structure contain the values of all columns in the row. The nodes of a secondary index structure contain the values of index columns and primary key columns.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-sd-lln",
+      "title": "ScienceDirect Topics · Limit Theorem（弱大数定律与切比雪夫证明）",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Limit Theorem / Theorem 3.5.2",
+      "url": "https://www.sciencedirect.com/topics/mathematics/limit-theorem",
+      "support": "By Chebyshev's theorem, for any ε > 0, P(|Sn/n − μ| ≥ ε) ≤ σ²/(nε²). Thus, for any fixed ε, P(|Sn/n − μ| ≥ ε) → 0 as n → ∞. Equivalently, P(|Sn/n − μ| < ε) → 1 as n → ∞. A stronger version of this result is called the strong law of large numbers in which convergence is with probability 1.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-lancs-clt",
+      "title": "Lancaster University MATH230 · 25 The Central Limit Theorem",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Theorem 25.1 (The Central Limit Theorem)",
+      "url": "https://www.maths.lancs.ac.uk/~titman/MATH230/clt.html",
+      "support": "Theorem 25.1 (The Central Limit Theorem) Suppose X1,X2,… is a sequence of iid random variables with expectation μ and finite variance σ², then for any number −∞<x<∞, Pr(√n(X̄n−μ)/σ ≤ x) → Φ(x), n→∞, where X̄n=(1/n)ΣXi and Φ is the cdf of N(0,1). Whereas the WLLN only tells us that X̄n converges to μ the CLT gives us the stronger information that the deviations of X̄n from μ scaled by √n follow a N(0,σ²) distribution in the limit.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-cauchy-qa",
+      "title": "Cross Validated / Math StackExchange · 柯西分布期望不存在与样本均值不收敛",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Why does the Cauchy distribution have no mean?（含 E[X⁺]=+∞ 的显式推导）",
+      "url": "https://stats.stackexchange.com/a/43306",
+      "support": "If you average n independent Cauchy random variables, the result does not converge to 0 as n→∞ with probability 1. It stays a Cauchy distribution of the same size. 显式推导：E[X⁺·1_(0,L]] = ∫₀ᴸ x/(π(1+x²))dx = log(1+L²)/(2π) → +∞，故 E[X⁺]=+∞、E[X⁻]=−∞，E[X] 无定义。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-synthesis",
+      "title": "模型综合（本轮未核验）",
+      "kind": "model_synthesis",
+      "verification": "unverified",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "note": "由 Skill 在本轮构建中补充，没有可引用原文；使用前必须自行核验。",
+      "retrieved_at": "2026-12-04"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-m-user-misread",
+      "title": "用户原话（虚构演示）：我对大数定律的误解",
+      "text": "我之前一直以为大数定律的意思是「输多了总会赢回来」，所以连输的时候就想加注。",
+      "node_ids": [
+        "m-gambler-fallacy",
+        "m-wlln"
+      ],
+      "scene": "learning",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "note-m-open",
+      "title": "尚未解决的问题（虚构演示）",
+      "text": "弱大数定律的证明里用到了方差有限，但课本说只需要期望有限。截断法到底怎么去掉方差条件的？",
+      "node_ids": [
+        "m-wlln",
+        "m-chebyshev"
+      ],
+      "scene": "open_question",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-build",
+      "type": "learning",
+      "title": "构建教学演示网络",
+      "at": "2026-12-04T03:00:00Z",
+      "base_revision": 0
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-wlln-conditions",
+      "title": "样本量与结论强度",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "m-wlln"
+      ],
+      "dimension": "understanding",
+      "prompt": "有人用 n=10000 次抛硬币得到正面比例 0.48，就断言「这枚硬币不公平」。请指出这个结论缺少哪些前提判断，并说明大数定律在这里能说明什么、不能说明什么。",
+      "reference_answer": "需检查：①是否独立同分布；②0.48 与 0.5 的差距是否在 σ/√n 量级内（0.5/√10000=0.005，差距 0.02 约 4 个标准差，偏大）；③大数定律只保证 n→∞ 收敛，不对有限 n 的偏差给出判定。结论：不能仅凭 0.48 断言不公平，需要做假设检验。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出独立性/同分布前提",
+        "用 σ/√n 量级评估偏差大小",
+        "说明大数定律不判定有限样本偏差"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先把大数定律的三个适用条件列出来，再看这个实验满足哪些。"
+        },
+        {
+          "level": 2,
+          "text": "算一下 x̄ 的标准差：σ/√n，σ≈0.5，n=10000。"
+        },
+        {
+          "level": 3,
+          "text": "关键在于：定理保证的是 n→∞ 的极限行为，不是「n=10000 时偏差一定小于某值」。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-cauchy-counter",
+      "title": "找出失效前提",
+      "kind": "node_occlusion",
+      "node_ids": [
+        "m-cauchy"
+      ],
+      "dimension": "understanding",
+      "prompt": "有人对柯西分布样本说「样本量足够大时样本均值就会稳定下来」。请判断这句话对不对，并给出理由。",
+      "reference_answer": "不对。柯西分布的 E|X| 发散，期望不存在，弱/强大数定律的前提不满足；n 个柯西样本的均值与单个柯西样本同分布，波动不会随 n 减小。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出期望不存在",
+        "说明定理前提不满足",
+        "给出「均值同分布」这一后果"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先问：这条定理的前提是什么？其中哪一条和期望有关？"
+        },
+        {
+          "level": 2,
+          "text": "柯西分布的 E|X] 是收敛还是发散？"
+        },
+        {
+          "level": 3,
+          "text": "结论是：前提不满足时，n 增大并不会让均值稳定。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-gambler-transfer",
+      "title": "迁移到新情境",
+      "kind": "transfer",
+      "node_ids": [
+        "m-gambler-fallacy"
+      ],
+      "dimension": "application",
+      "prompt": "某抽奖活动声称中奖率 50%，一位用户连续 10 次未中奖后认为「下一次中奖概率一定更高」。请说明这个判断是否成立，并给出一个用数字说明的正确解释。",
+      "reference_answer": "不成立（前提是每次独立）。独立事件没有记忆，第 11 次的中奖率仍是 50%。长期比例回到 50% 是靠后续大量样本稀释实现的，不是靠下一次反向。若抽奖不放回或奖池动态变化，则需重新分析。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出独立性前提",
+        "说明下一次概率不变",
+        "给出稀释式解释"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先确认：每次抽奖是否独立？"
+        },
+        {
+          "level": 2,
+          "text": "如果独立，第 11 次的概率和第 1 次有区别吗？"
+        },
+        {
+          "level": 3,
+          "text": "长期比例回到 50% 是靠什么机制？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "attempts": [],
+  "review_state": [],
+  "job_requirements": [
+    {
+      "id": "job-m-analyst",
+      "title": "数据分析实习（虚构教学 JD，不对应真实公司）",
+      "quote": "理解期望、方差、大数定律与中心极限定理，能解释样本量与估计精度的关系。",
+      "node_ids": [
+        "m-expectation",
+        "m-variance",
+        "m-sample-mean",
+        "m-wlln",
+        "m-clt"
+      ],
+      "state": "thin",
+      "source_refs": [
+        "src-demo"
+      ],
+      "scope": "虚构教学 JD，不对应真实公司",
+      "practice_required": true
+    }
+  ],
+  "evidence": [],
+  "conflicts": [],
+  "focus_questions": [
+    {
+      "id": "focus-m",
+      "question": "为了能解释「样本越多越准」成立的前提与失效情形，我需要掌握什么？",
+      "node_ids": [
+        "m-expectation",
+        "m-variance",
+        "m-sample-mean",
+        "m-wlln",
+        "m-clt",
+        "m-cauchy"
+      ],
+      "status": "active"
+    }
+  ],
+  "layout": {},
+  "request_log": {},
+  "demo": true
+}

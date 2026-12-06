@@ -1,0 +1,27 @@
+{
+  "request_id": "8a3d0fdb-5d73-46dd-bebb-c31df8b7d550",
+  "base_revision": 2,
+  "event": {
+    "type": "practice",
+    "title": "离线主动提取自评"
+  },
+  "operations": [
+    {
+      "op": "record_attempt",
+      "value": {
+        "request_id": "8a3d0fdb-5d73-46dd-bebb-c31df8b7d550",
+        "exercise_id": "ex-index",
+        "node_id": "n-hash-index",
+        "dimension": "understanding",
+        "response": "哈希索引只支持等值，范围查询需要 B-tree 的有序访问。",
+        "outcome": "partial",
+        "hint_level": 1,
+        "evidence_type": "self_report",
+        "assessor": "user_self_report",
+        "criterion_results": [],
+        "feedback": "离线自评；需返回智能体复核",
+        "title": "关系重建：索引选型"
+      }
+    }
+  ]
+}

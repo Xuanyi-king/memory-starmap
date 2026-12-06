@@ -1,0 +1,941 @@
+{
+  "schema_version": 4,
+  "workspace_id": "starmap-domain-eng",
+  "title": "订单系统可靠性设计（多领域验收夹具）",
+  "revision": 1,
+  "created_at": "2026-12-04T03:00:00Z",
+  "updated_at": "2026-12-04T03:00:00Z",
+  "nodes": [
+    {
+      "id": "eng-idempotency",
+      "type": "concept",
+      "title": "接口幂等",
+      "aliases": [],
+      "domain": "se.system",
+      "summary": "多次相同请求对服务端产生的「预期效果」与单次相同；它只约束用户请求的那件事。",
+      "blocks": [
+        {
+          "id": "b-5969633f1dba",
+          "kind": "text",
+          "heading": "RFC 定义",
+          "text": "A request method is considered \"idempotent\" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request.",
+          "source_refs": [
+            "src-rfc9110"
+          ]
+        },
+        {
+          "id": "b-463be45a5924",
+          "kind": "text",
+          "heading": "重要边界",
+          "text": "Like the definition of safe, the idempotent property only applies to what has been explicitly requested by the user; a server is free to log each request separately, retain a revision history for each modification, or implement other non-idempotent actions for each idempotent request.",
+          "source_refs": [
+            "src-rfc9110"
+          ]
+        },
+        {
+          "id": "b-b2ae78d917b8",
+          "kind": "text",
+          "heading": "哪些方法幂等",
+          "text": "Of the request methods defined by this specification, PUT, DELETE, and safe request methods are idempotent.（safe 方法为 GET、HEAD、OPTIONS、TRACE）POST 不在其列。",
+          "source_refs": [
+            "src-rfc9110"
+          ]
+        },
+        {
+          "id": "b-b53164bf5f40",
+          "kind": "counterexample",
+          "heading": "常见误解纠正",
+          "text": "「幂等 = 只执行一次」是错的。服务端完全可以执行多次、多写日志、多存版本，只要用户请求的预期效果相同。",
+          "source_refs": [
+            "src-rfc9110"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-rfc9110"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "eng-idempotency-key",
+      "type": "concept",
+      "title": "幂等键（Idempotency-Key）",
+      "aliases": [],
+      "domain": "se.system",
+      "summary": "应用层用于识别重复请求的键；它不是 RFC 9110 定义的请求头。",
+      "blocks": [
+        {
+          "id": "b-e9e869b7f045",
+          "kind": "text",
+          "heading": "已核对事实",
+          "text": "本轮直接核对 RFC 9110 全文：该文档没有定义 Idempotency-Key 请求头。",
+          "source_refs": [
+            "src-rfc9110"
+          ]
+        },
+        {
+          "id": "b-1e298a5a209b",
+          "kind": "text",
+          "heading": "来源状态",
+          "text": "该头来自 IETF 草案；草案当前状态与各 API 的具体规则本轮未核验，使用前必须查目标 API 的官方文档。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-c3c20b39186d",
+          "kind": "text",
+          "heading": "作用",
+          "text": "客户端为一次预期变更生成唯一值，服务端记录该键与结果；同键再次到达时返回已存结果而不重复执行。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-ed7239c9f4b0",
+          "kind": "counterexample",
+          "heading": "易错点",
+          "text": "「RFC 定义了 Idempotency-Key 头」是错误说法；「加了 UUID 就自动幂等」也不成立——服务端必须真的实现去重。",
+          "source_refs": [
+            "src-rfc9110",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-rfc9110",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "eng-timeout",
+      "type": "concept",
+      "title": "超时",
+      "aliases": [],
+      "domain": "se.system",
+      "summary": "调用方在限定时间内未收到响应而放弃等待；此时服务端可能已提交也可能未提交。",
+      "blocks": [
+        {
+          "id": "b-c88cc462dd0c",
+          "kind": "text",
+          "heading": "核心不确定性",
+          "text": "超时只说明「没等到响应」，不能推出「服务端没执行」。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-c44b70da6de9",
+          "kind": "text",
+          "heading": "后果",
+          "text": "调用方面对二义状态：请求到底落没落地？是否应该重试？",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "eng-retry",
+      "type": "concept",
+      "title": "重试",
+      "aliases": [],
+      "domain": "se.system",
+      "summary": "在不确定结果时重新发起请求；无幂等保证的重试会产生重复副作用。",
+      "blocks": [
+        {
+          "id": "b-82cdc56c46ef",
+          "kind": "text",
+          "heading": "与超时的关系",
+          "text": "超时造成二义状态，重试是常见的应对方式。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-9faf2ed4f0ea",
+          "kind": "text",
+          "heading": "风险",
+          "text": "对 POST 这类非幂等方法盲目重试，可能创建重复订单、重复扣款。",
+          "source_refs": [
+            "src-rfc9110",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-979638799499",
+          "kind": "text",
+          "heading": "约束",
+          "text": "重试次数、退避策略与是否允许自动重试必须显式设计，不能依赖默认行为。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-rfc9110",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "eng-backoff",
+      "type": "concept",
+      "title": "退避与抖动",
+      "aliases": [],
+      "domain": "se.system",
+      "summary": "重试之间拉长等待并加入随机抖动，避免大量客户端同时重试造成二次冲击。",
+      "blocks": [
+        {
+          "id": "b-31d57ee13bfb",
+          "kind": "text",
+          "heading": "为什么需要",
+          "text": "固定间隔重试会让失败后的大量请求在同一时刻再次到达，放大故障。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-41b8fc1cb434",
+          "kind": "text",
+          "heading": "抖动的作用",
+          "text": "随机化等待时间，把重试时刻打散，降低峰值。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-158aec66bcd2",
+          "kind": "text",
+          "heading": "核验状态",
+          "text": "具体退避公式与抖动实现属工程约定，本轮未核验特定来源；应结合所用 SDK 文档确认。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "eng-order-dedup",
+      "type": "engineering",
+      "title": "订单去重",
+      "aliases": [],
+      "domain": "se.system",
+      "summary": "防止同一笔业务意图产生多条订单记录；是幂等设计的具体落地。",
+      "blocks": [
+        {
+          "id": "b-3a71f102014e",
+          "kind": "text",
+          "heading": "目标",
+          "text": "同一业务意图（同一用户 + 同一商品 + 同一业务单号）只生成一条订单。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-782b2ac8c448",
+          "kind": "text",
+          "heading": "实现要点",
+          "text": "去重记录与订单写入必须在同一事务内；否则并发下两个请求都可能通过检查。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-e7ed84016bca",
+          "kind": "text",
+          "heading": "唯一约束",
+          "text": "数据库唯一索引是最终兜底；仅靠应用层「先查后插」在并发下不可靠。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "eng-cache-aside",
+      "type": "mechanism",
+      "title": "旁路缓存",
+      "aliases": [],
+      "domain": "se.system",
+      "summary": "读时先查缓存，未命中则回源并写入缓存；写时直接写库并使缓存失效。",
+      "blocks": [
+        {
+          "id": "b-c9b0b1965c1d",
+          "kind": "text",
+          "heading": "读路径",
+          "text": "cache → miss → DB → 写回 cache → 返回。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-68ec39c9d3f7",
+          "kind": "text",
+          "heading": "写路径",
+          "text": "先更新数据库，再删除缓存条目（而非更新缓存），避免并发写入顺序问题。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-e7579b0d6475",
+          "kind": "text",
+          "heading": "权衡",
+          "text": "缓存与数据库之间存在不一致窗口；窗口长度取决于失效策略与并发时序。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "eng-cache-stampede",
+      "type": "cause",
+      "title": "缓存击穿与雪崩",
+      "aliases": [],
+      "domain": "se.system",
+      "summary": "热点键失效瞬间大量请求同时回源，或大量键同时失效，导致数据库被打满。",
+      "blocks": [
+        {
+          "id": "b-37669321de95",
+          "kind": "text",
+          "heading": "成因",
+          "text": "旁路缓存的读路径在 miss 时会回源；同一热点键失效会让并发请求同时回源。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-2e4e9da67acc",
+          "kind": "text",
+          "heading": "常见对策",
+          "text": "互斥锁/单飞、逻辑过期、随机 TTL 打散失效时刻、限流与熔断。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-2cc2237e21ef",
+          "kind": "text",
+          "heading": "核验状态",
+          "text": "各项对策的适用场景与副作用需结合具体系统核验；本条为模型综合。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "eng-tx",
+      "type": "concept",
+      "title": "事务边界",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "一组要么全部生效要么全部回滚的数据库操作；它决定并发下的原子性保证。",
+      "blocks": [
+        {
+          "id": "b-27c532cb8b0d",
+          "kind": "text",
+          "heading": "作用",
+          "text": "把多个写操作绑定为原子单元，避免部分成功。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-3484e28ee19c",
+          "kind": "text",
+          "heading": "边界要明确",
+          "text": "事务内不应包含长时间外部调用（RPC、发消息），否则持锁时间过长。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-8381c7e05399",
+          "kind": "text",
+          "heading": "与并发",
+          "text": "事务范围决定并发冲突窗口；范围过大则锁竞争与回滚代价上升。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "eng-outbox",
+      "type": "engineering",
+      "title": "事务发件箱",
+      "aliases": [],
+      "domain": "se.system",
+      "summary": "把「写业务数据」与「记录待发消息」放进同一事务，再由独立进程投递消息。",
+      "blocks": [
+        {
+          "id": "b-2f3c6de8fb8f",
+          "kind": "text",
+          "heading": "解决的问题",
+          "text": "「写库成功但消息没发出去」或「消息发出去了但库回滚了」的不一致。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-5e4f610c708e",
+          "kind": "text",
+          "heading": "做法",
+          "text": "业务写入与消息记录同一事务提交；投递进程读发件箱表并标记已投递。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-c2b084e1187c",
+          "kind": "text",
+          "heading": "代价",
+          "text": "投递是至少一次语义，接收方需要幂等；发件箱表需要清理策略。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-en01",
+      "from": "eng-timeout",
+      "to": "eng-retry",
+      "type": "causes",
+      "predicate": "超时造成二义状态，触发重试",
+      "reason": "因果链起点 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-en02",
+      "from": "eng-retry",
+      "to": "eng-order-dedup",
+      "type": "causes",
+      "predicate": "无幂等保证的重试会产生重复订单",
+      "reason": "风险落地",
+      "status": "confirmed",
+      "source_refs": [
+        "src-rfc9110",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-en03",
+      "from": "eng-idempotency",
+      "to": "eng-order-dedup",
+      "type": "resolves",
+      "predicate": "幂等使多次相同请求的预期效果等于一次",
+      "reason": "设计目标",
+      "status": "confirmed",
+      "source_refs": [
+        "src-rfc9110"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-en04",
+      "from": "eng-idempotency",
+      "to": "eng-idempotency-key",
+      "type": "constrained_by",
+      "predicate": "POST 本身不幂等，需要应用层提供幂等键等机制；RFC 9110 未定义该请求头",
+      "reason": "边界说明",
+      "status": "confirmed",
+      "source_refs": [
+        "src-rfc9110"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-en05",
+      "from": "eng-idempotency-key",
+      "to": "eng-idempotency",
+      "type": "implements",
+      "predicate": "服务端按幂等键返回已存结果，是实现幂等的一种方式",
+      "reason": "实现手段 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-en06",
+      "from": "eng-backoff",
+      "to": "eng-retry",
+      "type": "applies_to",
+      "predicate": "退避与抖动降低重试洪峰",
+      "reason": "工程实践 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-en07",
+      "from": "eng-cache-aside",
+      "to": "eng-cache-stampede",
+      "type": "causes",
+      "predicate": "缓存失效瞬间大量请求同时回源",
+      "reason": "机制导致问题 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-en08",
+      "from": "eng-tx",
+      "to": "eng-order-dedup",
+      "type": "prerequisite_for",
+      "predicate": "去重记录与订单写入必须在同一事务内，否则并发下仍会重复",
+      "reason": "跨领域：数据库 → 系统设计 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-en09",
+      "from": "eng-tx",
+      "to": "eng-outbox",
+      "type": "prerequisite_for",
+      "predicate": "发件箱依赖事务把业务写入与消息记录绑定为原子单元",
+      "reason": "跨领域：数据库 → 系统设计 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-en10",
+      "from": "eng-outbox",
+      "to": "eng-tx",
+      "type": "implements",
+      "predicate": "把消息记录与业务写库放进同一事务，保证原子性",
+      "reason": "实现手段 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-en11",
+      "from": "eng-outbox",
+      "to": "eng-idempotency",
+      "type": "required_by",
+      "predicate": "发件箱投递是至少一次语义，接收方必须幂等",
+      "reason": "语义约束 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-en12",
+      "from": "eng-idempotency-key",
+      "to": "eng-retry",
+      "type": "resolves",
+      "predicate": "幂等键让重试不会重复执行写入",
+      "reason": "风险缓解 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-pg-hash",
+      "title": "PostgreSQL 13 官方文档 · 68.1 Hash Indexes Overview",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "68.1 Overview",
+      "url": "https://www.postgresql.org/docs/13/hash-intro.html",
+      "support": "Hash indexes support only the = operator, so WHERE clauses that specify range operations will not be able to take advantage of hash indexes. Each hash index tuple stores just the 4-byte hash value, not the actual column value. As a result, the absence of the column value also makes all hash index scans lossy. Hash indexes may be much smaller than B-trees when indexing longer data items such as UUIDs, URLs, etc.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-pg-iso",
+      "title": "PostgreSQL 官方文档 · 13.2 Transaction Isolation",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "13.2 Transaction Isolation / Table 13.1",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "support": "Read Committed is the default isolation level in PostgreSQL. In PostgreSQL, you can request any of the four standard transaction isolation levels, but internally only three distinct isolation levels are implemented, i.e., PostgreSQL's Read Uncommitted mode behaves like Read Committed. Table 13.1: Read committed — Dirty Read: Not possible; Nonrepeatable Read: Possible; Phantom Read: Possible; Serialization Anomaly: Possible. Repeatable read — Nonrepeatable Read: Not possible; Phantom Read: Allowed, but not in PG; Serialization Anomaly: Possible.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-copy",
+      "title": "Python 官方文档 · copy — 浅层及深层拷贝操作",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "copy — Shallow and deep copy operations",
+      "url": "https://docs.python.org/zh-cn/3/library/copy.html",
+      "support": "Python 的赋值语句不复制对象，而是创建目标和对象的绑定关系。 浅层复制构造一个新的复合对象，然后（在尽可能的范围内）将原始对象中找到的对象的引用插入其中。 深层复制构造一个新的复合对象，然后，递归地将在原始对象里找到的对象的副本插入其中。 deepcopy() 通过保留已复制对象的 memo 字典避免递归循环。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-thread",
+      "title": "Python 官方文档 · threading — Thread-based parallelism",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "threading / CPython implementation detail / GIL and performance considerations",
+      "url": "https://docs.python.org/3/library/threading.html",
+      "support": "In CPython, due to the Global Interpreter Lock, only one thread can execute Python code at once (even though certain performance-oriented libraries might overcome this limitation). The GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time. As of Python 3.13, free-threaded builds can disable the GIL, enabling true parallel execution of threads, but this feature is not available by default (see PEP 703).",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-capi",
+      "title": "Python 官方文档 · C API — Thread states and the global interpreter lock",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Thread states and the global interpreter lock",
+      "url": "https://docs.python.org/3/c-api/threads.html",
+      "support": "There's a global lock, called the global interpreter lock or GIL, that must be held by a thread before accessing Python objects. Without the lock, even the simplest operations could cause problems in a multi-threaded program: for example, when two threads simultaneously increment the reference count of the same object, the reference count could end up being incremented only once instead of twice. Additionally, the global interpreter lock is released around blocking I/O operations.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-datamodel",
+      "title": "Python 官方文档 · 3. 数据模型（3.9 中文版）",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "3. 数据模型 / 映射 / 字典",
+      "url": "https://docs.python.org/zh-cn/3.9/reference/datamodel.html",
+      "support": "字典会保留插入顺序，这意味着键将以它们被添加的顺序在字典中依次产生。替换某个现有的键不会改变其顺序，但是移除某个键再重新插入则会将其添加到末尾而不会保留其原有位置。 在 3.7 版更改：在 Python 3.6 版之前字典不会保留插入顺序。在 CPython 3.6 中插入顺序会被保留，但这在当时被当作是一个实现细节而非确定的语言特性。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-rfc9110",
+      "title": "RFC 9110 · HTTP Semantics · 9.2.2 Idempotent Methods",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Section 9.2.2 Idempotent Methods",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+      "support": "A request method is considered \"idempotent\" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request. Like the definition of safe, the idempotent property only applies to what has been explicitly requested by the user; a server is free to log each request separately, retain a revision history for each modification, or implement other non-idempotent actions for each idempotent request. Of the request methods defined by this specification, PUT, DELETE, and safe request methods are idempotent. 本轮已直接核对原文：RFC 9110 全文未定义 Idempotency-Key 请求头。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-mysql-rowformat",
+      "title": "MySQL 官方文档 · 17.10 InnoDB Row Formats",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "17.10 InnoDB Row Formats / 开头段落",
+      "url": "https://dev.mysql.com/doc/en/innodb-row-format.html",
+      "support": "The pages that make up each table are arranged in a tree data structure called a B-tree index. Table data and secondary indexes both use this type of structure. The B-tree index that represents an entire table is known as the clustered index, which is organized according to the primary key columns. The nodes of a clustered index data structure contain the values of all columns in the row. The nodes of a secondary index structure contain the values of index columns and primary key columns.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-sd-lln",
+      "title": "ScienceDirect Topics · Limit Theorem（弱大数定律与切比雪夫证明）",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Limit Theorem / Theorem 3.5.2",
+      "url": "https://www.sciencedirect.com/topics/mathematics/limit-theorem",
+      "support": "By Chebyshev's theorem, for any ε > 0, P(|Sn/n − μ| ≥ ε) ≤ σ²/(nε²). Thus, for any fixed ε, P(|Sn/n − μ| ≥ ε) → 0 as n → ∞. Equivalently, P(|Sn/n − μ| < ε) → 1 as n → ∞. A stronger version of this result is called the strong law of large numbers in which convergence is with probability 1.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-lancs-clt",
+      "title": "Lancaster University MATH230 · 25 The Central Limit Theorem",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Theorem 25.1 (The Central Limit Theorem)",
+      "url": "https://www.maths.lancs.ac.uk/~titman/MATH230/clt.html",
+      "support": "Theorem 25.1 (The Central Limit Theorem) Suppose X1,X2,… is a sequence of iid random variables with expectation μ and finite variance σ², then for any number −∞<x<∞, Pr(√n(X̄n−μ)/σ ≤ x) → Φ(x), n→∞, where X̄n=(1/n)ΣXi and Φ is the cdf of N(0,1). Whereas the WLLN only tells us that X̄n converges to μ the CLT gives us the stronger information that the deviations of X̄n from μ scaled by √n follow a N(0,σ²) distribution in the limit.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-cauchy-qa",
+      "title": "Cross Validated / Math StackExchange · 柯西分布期望不存在与样本均值不收敛",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Why does the Cauchy distribution have no mean?（含 E[X⁺]=+∞ 的显式推导）",
+      "url": "https://stats.stackexchange.com/a/43306",
+      "support": "If you average n independent Cauchy random variables, the result does not converge to 0 as n→∞ with probability 1. It stays a Cauchy distribution of the same size. 显式推导：E[X⁺·1_(0,L]] = ∫₀ᴸ x/(π(1+x²))dx = log(1+L²)/(2π) → +∞，故 E[X⁺]=+∞、E[X⁻]=−∞，E[X] 无定义。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-synthesis",
+      "title": "模型综合（本轮未核验）",
+      "kind": "model_synthesis",
+      "verification": "unverified",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "note": "由 Skill 在本轮构建中补充，没有可引用原文；使用前必须自行核验。",
+      "retrieved_at": "2026-12-04"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-en-user",
+      "title": "用户原话（虚构演示）",
+      "text": "我一直以为幂等就是「同一个请求只会执行一次」，所以觉得记日志会破坏幂等。",
+      "node_ids": [
+        "eng-idempotency"
+      ],
+      "scene": "learning",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-build",
+      "type": "learning",
+      "title": "构建教学演示网络",
+      "at": "2026-12-04T03:00:00Z",
+      "base_revision": 0
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-eng-idempotent-scope",
+      "title": "判断幂等范围",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "eng-idempotency"
+      ],
+      "dimension": "understanding",
+      "prompt": "一个 PUT 接口更新订单备注。服务端每次都写一条审计日志、保留修订历史。请判断这个接口是否幂等，并说明理由与依据。",
+      "reference_answer": "幂等。RFC 9110 明确规定：幂等属性只适用于用户显式请求的内容，服务端可以为每个幂等请求单独记日志、保留修订历史或实现其他非幂等动作。只要用户请求的预期效果（备注内容）相同即可。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出幂等只约束用户请求的预期效果",
+        "说明日志与修订历史不破坏幂等",
+        "引用 RFC 的限定条款"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先问：幂等比较的是「什么」和「什么」？"
+        },
+        {
+          "level": 2,
+          "text": "RFC 里对日志、修订历史这类副作用是怎么说的？"
+        },
+        {
+          "level": 3,
+          "text": "结论：只要用户请求的预期效果相同就幂等。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-eng-dedup-race",
+      "title": "找出并发漏洞",
+      "kind": "transfer",
+      "node_ids": [
+        "eng-order-dedup"
+      ],
+      "dimension": "application",
+      "prompt": "下单接口先 SELECT 检查 business_no 是否已存在，不存在则 INSERT。两个相同 business_no 的请求几乎同时到达。请说明会发生什么，并给出修复方向。",
+      "reference_answer": "两个请求都可能通过 SELECT 检查，然后各自 INSERT，产生两条订单（先查后插在并发下不可靠）。修复方向：去重记录与订单写入放进同一事务，并加数据库唯一索引作为兜底；或先写入去重表并依靠唯一约束冲突来拒绝重复。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出先查后插的竞态",
+        "给出同事务 + 唯一索引方案",
+        "说明为什么应用层检查不够"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "两个请求的 SELECT 会不会互相看到对方还没提交的数据？"
+        },
+        {
+          "level": 2,
+          "text": "如果都通过了检查，接下来会发生什么？"
+        },
+        {
+          "level": 3,
+          "text": "数据库层面有什么机制能兜底？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-eng-key-header",
+      "title": "纠正错误认知",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "eng-idempotency-key"
+      ],
+      "dimension": "understanding",
+      "prompt": "同事说「Idempotency-Key 是 RFC 9110 定义的标准请求头，加上它接口就自动幂等了」。请指出这句话里的两处问题。",
+      "reference_answer": "① RFC 9110 全文没有定义 Idempotency-Key 请求头（本轮已直接核对原文）；② 加请求头本身不产生幂等，服务端必须真的实现按键去重与结果复用。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出 RFC 9110 未定义该请求头",
+        "指出加头不等于幂等，需服务端实现"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "RFC 9110 的 9.2.2 节定义了哪些方法幂等？有没有提到这个头？"
+        },
+        {
+          "level": 2,
+          "text": "如果服务端忽略这个头，客户端发它有用吗？"
+        },
+        {
+          "level": 3,
+          "text": "结论：头只是约定，去重逻辑必须服务端实现。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "attempts": [],
+  "review_state": [],
+  "job_requirements": [
+    {
+      "id": "job-eng-backend",
+      "title": "后端开发实习（虚构教学 JD，不对应真实公司）",
+      "quote": "理解接口幂等、重试与退避、缓存一致性与事务边界，能设计防重复下单方案。",
+      "node_ids": [
+        "eng-idempotency",
+        "eng-retry",
+        "eng-order-dedup",
+        "eng-cache-aside",
+        "eng-tx"
+      ],
+      "state": "thin",
+      "source_refs": [
+        "src-demo"
+      ],
+      "scope": "虚构教学 JD，不对应真实公司",
+      "practice_required": true
+    }
+  ],
+  "evidence": [],
+  "conflicts": [],
+  "focus_questions": [
+    {
+      "id": "focus-eng",
+      "question": "为了能设计一个「超时重试也不会重复下单」的接口，我需要掌握什么？",
+      "node_ids": [
+        "eng-timeout",
+        "eng-retry",
+        "eng-idempotency",
+        "eng-idempotency-key",
+        "eng-order-dedup",
+        "eng-tx"
+      ],
+      "status": "active"
+    }
+  ],
+  "layout": {},
+  "request_log": {},
+  "demo": true
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Starmap Design Tokens",
+  "version": "2.0.0",
+  "mode": "light",
+  "runtimeSource": "assets/viewer.css :root",
+  "color": {
+    "bg": "#fafaf7",
+    "canvas": "#f0f3ef",
+    "surface": "#ffffff",
+    "surfaceRaised": "#ffffff",
+    "surfaceSubtle": "#f6f7f3",
+    "ink": "#263b38",
+    "inkSecondary": "#4a5f5b",
+    "muted": "#7b8c88",
+    "border": "#dfe5df",
+    "borderStrong": "#c5d0c9",
+    "accent": "#26796e",
+    "accentHover": "#1d6359",
+    "accentSoft": "#e4f0ec",
+    "focus": "#b7791f",
+    "danger": "#a8483e",
+    "dangerSoft": "#f8e9e6",
+    "warning": "#976221",
+    "warningSoft": "#f7efdf",
+    "domain1": "#26796e",
+    "domain2": "#3f6f8f",
+    "domain3": "#a9773f",
+    "domain4": "#5f7d5a",
+    "domain5": "#7c6f8c",
+    "domain6": "#5a7a80"
+  },
+  "font": {
+    "sans": ["Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei", "PingFang SC", "system-ui", "sans-serif"],
+    "mono": ["Cascadia Code", "Consolas", "SFMono-Regular", "monospace"]
+  },
+  "fontSize": { "xs": "11px", "sm": "12px", "md": "13px", "lg": "16px" },
+  "space": { "1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "20px", "6": "24px", "8": "32px" },
+  "radius": { "sm": "7px", "md": "10px", "lg": "14px", "xl": "20px", "pill": "999px" },
+  "shadow": {
+    "sm": "0 1px 2px rgb(38 59 56 / 5%), 0 2px 8px rgb(38 59 56 / 4%)",
+    "md": "0 8px 24px rgb(38 59 56 / 8%), 0 2px 6px rgb(38 59 56 / 4%)",
+    "lg": "0 24px 64px rgb(30 50 46 / 18%)"
+  },
+  "motion": {
+    "fast": "140ms",
+    "normal": "220ms",
+    "easing": "cubic-bezier(.2, .8, .2, 1)"
+  },
+  "layout": { "topbarHeight": "72px", "sidebarWidth": "252px", "drawerWidth": "460px", "mobileTopbarHeight": "60px" },
+  "breakpoint": { "compact": "900px", "wideCompact": "1180px", "narrow": "380px" },
+  "zIndex": { "canvasHeader": 3, "topbar": 4, "drawerScrim": 5, "drawer": 6, "sidebar": 7, "modal": 20, "toast": 40 },
+  "semanticZoom": { "structure": 0.42, "concepts": 0.8, "rich": 1.3 }
+}

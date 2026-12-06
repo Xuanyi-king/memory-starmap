@@ -1,0 +1,2584 @@
+{
+  "checks": [
+    {
+      "name": "math:drawer_collapsed_by_default",
+      "passed": true,
+      "detail": {
+        "open": 0,
+        "aria": "true"
+      },
+      "domain": "math"
+    },
+    {
+      "name": "math:topic_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 10
+      },
+      "domain": "math"
+    },
+    {
+      "name": "math:topic_cards_carry_content",
+      "passed": true,
+      "detail": {
+        "cards": 10,
+        "summaries": 10,
+        "level": "语义层级 · 概念"
+      },
+      "domain": "math"
+    },
+    {
+      "name": "math:global_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 10
+      },
+      "domain": "math"
+    },
+    {
+      "name": "math:global_labels_avoid_collision",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "shown": 10,
+        "hidden": 0
+      },
+      "domain": "math"
+    },
+    {
+      "name": "math:global_clusters",
+      "passed": true,
+      "detail": {
+        "clusters": 3,
+        "minGap": 192,
+        "multiDomainClusters": 1
+      },
+      "domain": "math"
+    },
+    {
+      "name": "math:cross_domain_edges_visible",
+      "passed": true,
+      "detail": 2,
+      "domain": "math"
+    },
+    {
+      "name": "math:all_nodes_reachable",
+      "passed": true,
+      "detail": {
+        "rendered": 10,
+        "expected": 10,
+        "missing": []
+      },
+      "domain": "math"
+    },
+    {
+      "name": "math:search_reaches_nodes",
+      "passed": true,
+      "detail": {
+        "probe": "期望（数",
+        "hits": 1
+      },
+      "domain": "math"
+    },
+    {
+      "name": "math:semantic_zoom_reveals_rich_blocks",
+      "passed": true,
+      "detail": {
+        "level": "语义层级 · 详情",
+        "blocks": 34,
+        "actions": 10
+      },
+      "domain": "math"
+    },
+    {
+      "name": "math:prompts_are_node_specific",
+      "passed": true,
+      "detail": {
+        "nodes_sampled": 10,
+        "distinct_title_sets": 10,
+        "distinct_texts": 10,
+        "title_sets": {
+          "m-expectation": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "原文精读与核验",
+            "公式推导"
+          ],
+          "m-variance": [
+            "系统讲解",
+            "概念辨析",
+            "面试专项",
+            "原文精读与核验",
+            "公式推导"
+          ],
+          "m-sample-mean": [
+            "系统讲解",
+            "面试专项",
+            "原文精读与核验",
+            "知识迁移",
+            "公式推导"
+          ],
+          "m-chebyshev": [
+            "公式推导",
+            "答疑（我的问题）",
+            "系统讲解",
+            "知识迁移"
+          ],
+          "m-wlln": [
+            "公式推导",
+            "答疑（我的问题）",
+            "概念辨析",
+            "系统讲解",
+            "原文精读与核验"
+          ],
+          "m-slln": [
+            "公式推导",
+            "系统讲解",
+            "原文精读与核验",
+            "概念辨析"
+          ],
+          "m-clt": [
+            "公式推导",
+            "概念辨析",
+            "系统讲解",
+            "原文精读与核验",
+            "面试专项"
+          ],
+          "m-cauchy": [
+            "概念辨析",
+            "原文精读与核验",
+            "公式推导",
+            "知识迁移",
+            "实践训练"
+          ],
+          "m-gambler-fallacy": [
+            "概念辨析",
+            "底层原理",
+            "原文精读与核验",
+            "答疑（我的问题）",
+            "面试专项"
+          ],
+          "m-mle": [
+            "公式推导",
+            "原文精读与核验",
+            "系统讲解"
+          ]
+        },
+        "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+      },
+      "domain": "math"
+    },
+    {
+      "name": "math:prompts_carry_real_context",
+      "passed": true,
+      "detail": {
+        "thin": [],
+        "min_len": 514
+      },
+      "domain": "math"
+    },
+    {
+      "name": "ds:drawer_collapsed_by_default",
+      "passed": true,
+      "detail": {
+        "open": 0,
+        "aria": "true"
+      },
+      "domain": "ds"
+    },
+    {
+      "name": "ds:topic_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 8
+      },
+      "domain": "ds"
+    },
+    {
+      "name": "ds:topic_cards_carry_content",
+      "passed": true,
+      "detail": {
+        "cards": 8,
+        "summaries": 8,
+        "level": "语义层级 · 概念"
+      },
+      "domain": "ds"
+    },
+    {
+      "name": "ds:global_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 10
+      },
+      "domain": "ds"
+    },
+    {
+      "name": "ds:global_labels_avoid_collision",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "shown": 10,
+        "hidden": 0
+      },
+      "domain": "ds"
+    },
+    {
+      "name": "ds:global_clusters",
+      "passed": true,
+      "detail": {
+        "clusters": 4,
+        "minGap": 243,
+        "multiDomainClusters": 1
+      },
+      "domain": "ds"
+    },
+    {
+      "name": "ds:cross_domain_edges_visible",
+      "passed": true,
+      "detail": 4,
+      "domain": "ds"
+    },
+    {
+      "name": "ds:all_nodes_reachable",
+      "passed": true,
+      "detail": {
+        "rendered": 10,
+        "expected": 10,
+        "missing": []
+      },
+      "domain": "ds"
+    },
+    {
+      "name": "ds:search_reaches_nodes",
+      "passed": true,
+      "detail": {
+        "probe": "哈希表",
+        "hits": 1
+      },
+      "domain": "ds"
+    },
+    {
+      "name": "ds:semantic_zoom_reveals_rich_blocks",
+      "passed": true,
+      "detail": {
+        "level": "语义层级 · 详情",
+        "blocks": 29,
+        "actions": 10
+      },
+      "domain": "ds"
+    },
+    {
+      "name": "ds:prompts_are_node_specific",
+      "passed": true,
+      "detail": {
+        "nodes_sampled": 10,
+        "distinct_title_sets": 8,
+        "distinct_texts": 10,
+        "title_sets": {
+          "d-hash-table": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "原文精读与核验"
+          ],
+          "d-load-factor": [
+            "系统讲解",
+            "原文精读与核验",
+            "公式推导",
+            "概念辨析",
+            "面试专项"
+          ],
+          "d-collision": [
+            "底层原理",
+            "原文精读与核验",
+            "系统讲解"
+          ],
+          "d-btree": [
+            "系统讲解",
+            "原文精读与核验",
+            "答疑（我的问题）",
+            "概念辨析",
+            "知识迁移"
+          ],
+          "d-bplus": [
+            "系统讲解",
+            "概念辨析",
+            "面试专项",
+            "原文精读与核验",
+            "答疑（我的问题）"
+          ],
+          "d-clustered-index": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "原文精读与核验"
+          ],
+          "d-secondary-index": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "原文精读与核验"
+          ],
+          "d-bookmark-lookup": [
+            "底层原理",
+            "原文精读与核验",
+            "面试专项",
+            "系统讲解"
+          ],
+          "d-cover-index": [
+            "概念辨析",
+            "系统讲解",
+            "原文精读与核验",
+            "实践训练",
+            "面试专项"
+          ],
+          "d-hash-vs-btree": [
+            "概念辨析",
+            "原文精读与核验",
+            "知识迁移",
+            "实践训练"
+          ]
+        },
+        "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+      },
+      "domain": "ds"
+    },
+    {
+      "name": "ds:prompts_carry_real_context",
+      "passed": true,
+      "detail": {
+        "thin": [],
+        "min_len": 475
+      },
+      "domain": "ds"
+    },
+    {
+      "name": "pl:drawer_collapsed_by_default",
+      "passed": true,
+      "detail": {
+        "open": 0,
+        "aria": "true"
+      },
+      "domain": "pl"
+    },
+    {
+      "name": "pl:topic_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 9
+      },
+      "domain": "pl"
+    },
+    {
+      "name": "pl:topic_cards_carry_content",
+      "passed": true,
+      "detail": {
+        "cards": 9,
+        "summaries": 9,
+        "level": "语义层级 · 概念"
+      },
+      "domain": "pl"
+    },
+    {
+      "name": "pl:global_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 12
+      },
+      "domain": "pl"
+    },
+    {
+      "name": "pl:global_labels_avoid_collision",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "shown": 12,
+        "hidden": 0
+      },
+      "domain": "pl"
+    },
+    {
+      "name": "pl:global_clusters",
+      "passed": true,
+      "detail": {
+        "clusters": 3,
+        "minGap": 479,
+        "multiDomainClusters": 1
+      },
+      "domain": "pl"
+    },
+    {
+      "name": "pl:cross_domain_edges_visible",
+      "passed": true,
+      "detail": 1,
+      "domain": "pl"
+    },
+    {
+      "name": "pl:all_nodes_reachable",
+      "passed": true,
+      "detail": {
+        "rendered": 12,
+        "expected": 12,
+        "missing": []
+      },
+      "domain": "pl"
+    },
+    {
+      "name": "pl:search_reaches_nodes",
+      "passed": true,
+      "detail": {
+        "probe": "Pyth",
+        "hits": 7
+      },
+      "domain": "pl"
+    },
+    {
+      "name": "pl:semantic_zoom_reveals_rich_blocks",
+      "passed": true,
+      "detail": {
+        "level": "语义层级 · 详情",
+        "blocks": 37,
+        "actions": 12
+      },
+      "domain": "pl"
+    },
+    {
+      "name": "pl:prompts_are_node_specific",
+      "passed": true,
+      "detail": {
+        "nodes_sampled": 12,
+        "distinct_title_sets": 10,
+        "distinct_texts": 12,
+        "title_sets": {
+          "p-dict": [
+            "系统讲解",
+            "概念辨析",
+            "面试专项"
+          ],
+          "p-dict-impl": [
+            "系统讲解",
+            "底层原理",
+            "原文精读与核验"
+          ],
+          "p-hashable": [
+            "系统讲解",
+            "原文精读与核验",
+            "概念辨析",
+            "知识迁移",
+            "面试专项"
+          ],
+          "p-assign": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "答疑（我的问题）",
+            "知识迁移"
+          ],
+          "p-shallow-copy": [
+            "系统讲解",
+            "概念辨析",
+            "面试专项",
+            "答疑（我的问题）",
+            "实践训练"
+          ],
+          "p-deep-copy": [
+            "系统讲解",
+            "概念辨析",
+            "面试专项"
+          ],
+          "p-mutable-default": [
+            "底层原理",
+            "原文精读与核验",
+            "编程实践",
+            "面试专项",
+            "实践训练"
+          ],
+          "p-refcount": [
+            "系统讲解",
+            "概念辨析",
+            "面试专项"
+          ],
+          "p-gil": [
+            "底层原理",
+            "面试专项",
+            "系统讲解"
+          ],
+          "p-cpu-bound": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "实践训练"
+          ],
+          "p-thread-io": [
+            "概念辨析",
+            "系统讲解",
+            "面试专项"
+          ],
+          "p-free-threaded": [
+            "答疑（我的问题）",
+            "系统讲解",
+            "概念辨析",
+            "面试专项"
+          ]
+        },
+        "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+      },
+      "domain": "pl"
+    },
+    {
+      "name": "pl:prompts_carry_real_context",
+      "passed": true,
+      "detail": {
+        "thin": [],
+        "min_len": 510
+      },
+      "domain": "pl"
+    },
+    {
+      "name": "db:drawer_collapsed_by_default",
+      "passed": true,
+      "detail": {
+        "open": 0,
+        "aria": "true"
+      },
+      "domain": "db"
+    },
+    {
+      "name": "db:topic_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 11
+      },
+      "domain": "db"
+    },
+    {
+      "name": "db:topic_cards_carry_content",
+      "passed": true,
+      "detail": {
+        "cards": 11,
+        "summaries": 11,
+        "level": "语义层级 · 概念"
+      },
+      "domain": "db"
+    },
+    {
+      "name": "db:global_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 11
+      },
+      "domain": "db"
+    },
+    {
+      "name": "db:global_labels_avoid_collision",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "shown": 11,
+        "hidden": 0
+      },
+      "domain": "db"
+    },
+    {
+      "name": "db:global_clusters",
+      "passed": true,
+      "detail": {
+        "clusters": 3,
+        "minGap": 212,
+        "multiDomainClusters": 1
+      },
+      "domain": "db"
+    },
+    {
+      "name": "db:cross_domain_edges_visible",
+      "passed": true,
+      "detail": 1,
+      "domain": "db"
+    },
+    {
+      "name": "db:all_nodes_reachable",
+      "passed": true,
+      "detail": {
+        "rendered": 11,
+        "expected": 11,
+        "missing": []
+      },
+      "domain": "db"
+    },
+    {
+      "name": "db:search_reaches_nodes",
+      "passed": true,
+      "detail": {
+        "probe": "哈希表",
+        "hits": 1
+      },
+      "domain": "db"
+    },
+    {
+      "name": "db:semantic_zoom_reveals_rich_blocks",
+      "passed": true,
+      "detail": {
+        "level": "语义层级 · 详情",
+        "blocks": 30,
+        "actions": 11
+      },
+      "domain": "db"
+    },
+    {
+      "name": "db:prompts_are_node_specific",
+      "passed": true,
+      "detail": {
+        "nodes_sampled": 11,
+        "distinct_title_sets": 10,
+        "distinct_texts": 11,
+        "title_sets": {
+          "db-hash-table": [
+            "系统讲解",
+            "原文精读与核验",
+            "概念辨析",
+            "面试专项"
+          ],
+          "db-hash-index": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "底层原理",
+            "实践训练"
+          ],
+          "db-btree-index": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "原文精读与核验"
+          ],
+          "db-range-query": [
+            "系统讲解",
+            "原文精读与核验",
+            "概念辨析",
+            "面试专项"
+          ],
+          "db-isolation": [
+            "面试专项",
+            "系统讲解",
+            "概念辨析"
+          ],
+          "db-read-committed": [
+            "面试专项",
+            "系统讲解",
+            "概念辨析",
+            "实践训练"
+          ],
+          "db-repeatable-read": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "答疑（我的问题）"
+          ],
+          "db-nonrepeatable": [
+            "概念辨析",
+            "系统讲解",
+            "面试专项"
+          ],
+          "db-phantom": [
+            "概念辨析",
+            "系统讲解",
+            "答疑（我的问题）",
+            "面试专项"
+          ],
+          "db-mvcc": [
+            "底层原理",
+            "原文精读与核验",
+            "面试专项",
+            "系统讲解"
+          ],
+          "db-lost-update": [
+            "底层原理",
+            "原文精读与核验",
+            "面试专项"
+          ]
+        },
+        "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+      },
+      "domain": "db"
+    },
+    {
+      "name": "db:prompts_carry_real_context",
+      "passed": true,
+      "detail": {
+        "thin": [],
+        "min_len": 523
+      },
+      "domain": "db"
+    },
+    {
+      "name": "eng:drawer_collapsed_by_default",
+      "passed": true,
+      "detail": {
+        "open": 0,
+        "aria": "true"
+      },
+      "domain": "eng"
+    },
+    {
+      "name": "eng:topic_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 10
+      },
+      "domain": "eng"
+    },
+    {
+      "name": "eng:topic_cards_carry_content",
+      "passed": true,
+      "detail": {
+        "cards": 10,
+        "summaries": 10,
+        "level": "语义层级 · 概念"
+      },
+      "domain": "eng"
+    },
+    {
+      "name": "eng:global_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 10
+      },
+      "domain": "eng"
+    },
+    {
+      "name": "eng:global_labels_avoid_collision",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "shown": 10,
+        "hidden": 0
+      },
+      "domain": "eng"
+    },
+    {
+      "name": "eng:global_clusters",
+      "passed": true,
+      "detail": {
+        "clusters": 4,
+        "minGap": 259,
+        "multiDomainClusters": 1
+      },
+      "domain": "eng"
+    },
+    {
+      "name": "eng:cross_domain_edges_visible",
+      "passed": true,
+      "detail": 3,
+      "domain": "eng"
+    },
+    {
+      "name": "eng:all_nodes_reachable",
+      "passed": true,
+      "detail": {
+        "rendered": 10,
+        "expected": 10,
+        "missing": []
+      },
+      "domain": "eng"
+    },
+    {
+      "name": "eng:search_reaches_nodes",
+      "passed": true,
+      "detail": {
+        "probe": "接口幂等",
+        "hits": 1
+      },
+      "domain": "eng"
+    },
+    {
+      "name": "eng:semantic_zoom_reveals_rich_blocks",
+      "passed": true,
+      "detail": {
+        "level": "语义层级 · 详情",
+        "blocks": 31,
+        "actions": 10
+      },
+      "domain": "eng"
+    },
+    {
+      "name": "eng:prompts_are_node_specific",
+      "passed": true,
+      "detail": {
+        "nodes_sampled": 10,
+        "distinct_title_sets": 9,
+        "distinct_texts": 10,
+        "title_sets": {
+          "eng-idempotency": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "答疑（我的问题）",
+            "底层原理"
+          ],
+          "eng-idempotency-key": [
+            "概念辨析",
+            "系统讲解",
+            "原文精读与核验",
+            "实践训练",
+            "面试专项"
+          ],
+          "eng-timeout": [
+            "系统讲解",
+            "原文精读与核验",
+            "概念辨析",
+            "面试专项"
+          ],
+          "eng-retry": [
+            "面试专项",
+            "系统讲解",
+            "原文精读与核验",
+            "概念辨析"
+          ],
+          "eng-backoff": [
+            "系统讲解",
+            "原文精读与核验",
+            "概念辨析",
+            "面试专项"
+          ],
+          "eng-order-dedup": [
+            "面试专项",
+            "原文精读与核验",
+            "编程实践",
+            "知识迁移",
+            "实践训练"
+          ],
+          "eng-cache-aside": [
+            "底层原理",
+            "原文精读与核验",
+            "面试专项",
+            "系统讲解"
+          ],
+          "eng-cache-stampede": [
+            "底层原理",
+            "原文精读与核验",
+            "面试专项"
+          ],
+          "eng-tx": [
+            "面试专项",
+            "系统讲解",
+            "原文精读与核验",
+            "概念辨析",
+            "知识迁移"
+          ],
+          "eng-outbox": [
+            "原文精读与核验",
+            "编程实践",
+            "知识迁移",
+            "系统讲解",
+            "面试专项"
+          ]
+        },
+        "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+      },
+      "domain": "eng"
+    },
+    {
+      "name": "eng:prompts_carry_real_context",
+      "passed": true,
+      "detail": {
+        "thin": [],
+        "min_len": 440
+      },
+      "domain": "eng"
+    },
+    {
+      "name": "interview:drawer_collapsed_by_default",
+      "passed": true,
+      "detail": {
+        "open": 0,
+        "aria": "true"
+      },
+      "domain": "interview"
+    },
+    {
+      "name": "interview:topic_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 7
+      },
+      "domain": "interview"
+    },
+    {
+      "name": "interview:topic_cards_carry_content",
+      "passed": true,
+      "detail": {
+        "cards": 7,
+        "summaries": 7,
+        "level": "语义层级 · 概念"
+      },
+      "domain": "interview"
+    },
+    {
+      "name": "interview:global_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 9
+      },
+      "domain": "interview"
+    },
+    {
+      "name": "interview:global_labels_avoid_collision",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "shown": 9,
+        "hidden": 0
+      },
+      "domain": "interview"
+    },
+    {
+      "name": "interview:global_clusters",
+      "passed": true,
+      "detail": {
+        "clusters": 3,
+        "minGap": 258,
+        "multiDomainClusters": 2
+      },
+      "domain": "interview"
+    },
+    {
+      "name": "interview:cross_domain_edges_visible",
+      "passed": true,
+      "detail": 6,
+      "domain": "interview"
+    },
+    {
+      "name": "interview:all_nodes_reachable",
+      "passed": true,
+      "detail": {
+        "rendered": 9,
+        "expected": 9,
+        "missing": []
+      },
+      "domain": "interview"
+    },
+    {
+      "name": "interview:search_reaches_nodes",
+      "passed": true,
+      "detail": {
+        "probe": "面试问题",
+        "hits": 1
+      },
+      "domain": "interview"
+    },
+    {
+      "name": "interview:semantic_zoom_reveals_rich_blocks",
+      "passed": true,
+      "detail": {
+        "level": "语义层级 · 详情",
+        "blocks": 23,
+        "actions": 9
+      },
+      "domain": "interview"
+    },
+    {
+      "name": "interview:prompts_are_node_specific",
+      "passed": true,
+      "detail": {
+        "nodes_sampled": 9,
+        "distinct_title_sets": 8,
+        "distinct_texts": 9,
+        "title_sets": {
+          "iv-question": [
+            "原文精读与核验",
+            "面试专项",
+            "答疑（我的问题）",
+            "概念辨析",
+            "实践训练"
+          ],
+          "iv-cause-impl": [
+            "底层原理",
+            "原文精读与核验",
+            "答疑（我的问题）",
+            "概念辨析",
+            "面试专项"
+          ],
+          "iv-cause-expr": [
+            "底层原理",
+            "原文精读与核验",
+            "答疑（我的问题）",
+            "概念辨析",
+            "面试专项"
+          ],
+          "iv-external": [
+            "底层原理",
+            "原文精读与核验",
+            "概念辨析",
+            "面试专项"
+          ],
+          "iv-gap-node": [
+            "系统讲解",
+            "概念辨析",
+            "面试专项",
+            "原文精读与核验",
+            "知识迁移"
+          ],
+          "iv-gap-hash": [
+            "系统讲解",
+            "概念辨析",
+            "面试专项",
+            "原文精读与核验",
+            "答疑（我的问题）"
+          ],
+          "iv-bplus": [
+            "答疑（我的问题）",
+            "面试专项",
+            "系统讲解",
+            "原文精读与核验",
+            "概念辨析"
+          ],
+          "iv-hash-table": [
+            "系统讲解",
+            "原文精读与核验",
+            "概念辨析",
+            "知识迁移",
+            "面试专项"
+          ],
+          "iv-followup": [
+            "原文精读与核验",
+            "面试专项",
+            "概念辨析"
+          ]
+        },
+        "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+      },
+      "domain": "interview"
+    },
+    {
+      "name": "interview:prompts_carry_real_context",
+      "passed": true,
+      "detail": {
+        "thin": [],
+        "min_len": 544
+      },
+      "domain": "interview"
+    },
+    {
+      "name": "career_general:drawer_collapsed_by_default",
+      "passed": true,
+      "detail": {
+        "open": 0,
+        "aria": "true"
+      },
+      "domain": "career_general"
+    },
+    {
+      "name": "career_general:topic_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 8
+      },
+      "domain": "career_general"
+    },
+    {
+      "name": "career_general:topic_cards_carry_content",
+      "passed": true,
+      "detail": {
+        "cards": 8,
+        "summaries": 8,
+        "level": "语义层级 · 概念"
+      },
+      "domain": "career_general"
+    },
+    {
+      "name": "career_general:global_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 12
+      },
+      "domain": "career_general"
+    },
+    {
+      "name": "career_general:global_labels_avoid_collision",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "shown": 12,
+        "hidden": 0
+      },
+      "domain": "career_general"
+    },
+    {
+      "name": "career_general:global_clusters",
+      "passed": true,
+      "detail": {
+        "clusters": 4,
+        "minGap": 352,
+        "multiDomainClusters": 3
+      },
+      "domain": "career_general"
+    },
+    {
+      "name": "career_general:cross_domain_edges_visible",
+      "passed": true,
+      "detail": 7,
+      "domain": "career_general"
+    },
+    {
+      "name": "career_general:all_nodes_reachable",
+      "passed": true,
+      "detail": {
+        "rendered": 12,
+        "expected": 12,
+        "missing": []
+      },
+      "domain": "career_general"
+    },
+    {
+      "name": "career_general:search_reaches_nodes",
+      "passed": true,
+      "detail": {
+        "probe": "JD 要",
+        "hits": 1
+      },
+      "domain": "career_general"
+    },
+    {
+      "name": "career_general:semantic_zoom_reveals_rich_blocks",
+      "passed": true,
+      "detail": {
+        "level": "语义层级 · 详情",
+        "blocks": 40,
+        "actions": 12
+      },
+      "domain": "career_general"
+    },
+    {
+      "name": "career_general:prompts_are_node_specific",
+      "passed": true,
+      "detail": {
+        "nodes_sampled": 12,
+        "distinct_title_sets": 11,
+        "distinct_texts": 12,
+        "title_sets": {
+          "cg-jd-decompose": [
+            "底层原理",
+            "原文精读与核验",
+            "面试专项",
+            "系统讲解",
+            "概念辨析"
+          ],
+          "cg-star": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "原文精读与核验",
+            "底层原理"
+          ],
+          "cg-evidence-gaps": [
+            "面试专项",
+            "系统讲解",
+            "原文精读与核验",
+            "答疑（我的问题）",
+            "底层原理"
+          ],
+          "cg-probation-law": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "答疑（我的问题）",
+            "知识迁移"
+          ],
+          "cg-probation-trap": [
+            "底层原理",
+            "原文精读与核验",
+            "面试专项",
+            "实践训练",
+            "系统讲解"
+          ],
+          "cg-report-cert": [
+            "概念辨析",
+            "面试专项",
+            "系统讲解",
+            "答疑（我的问题）"
+          ],
+          "cg-archive-transfer": [
+            "底层原理",
+            "面试专项",
+            "答疑（我的问题）",
+            "系统讲解",
+            "概念辨析"
+          ],
+          "cg-local-policy": [
+            "答疑（我的问题）",
+            "概念辨析",
+            "系统讲解",
+            "原文精读与核验",
+            "面试专项"
+          ],
+          "cg-interview-q": [
+            "原文精读与核验",
+            "面试专项",
+            "答疑（我的问题）",
+            "概念辨析",
+            "系统讲解"
+          ],
+          "cg-cause-expr": [
+            "底层原理",
+            "原文精读与核验",
+            "答疑（我的问题）",
+            "概念辨析",
+            "面试专项"
+          ],
+          "cg-cause-legal": [
+            "底层原理",
+            "原文精读与核验",
+            "答疑（我的问题）",
+            "概念辨析",
+            "面试专项"
+          ],
+          "cg-external": [
+            "底层原理",
+            "原文精读与核验",
+            "面试专项"
+          ]
+        },
+        "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+      },
+      "domain": "career_general"
+    },
+    {
+      "name": "career_general:prompts_carry_real_context",
+      "passed": true,
+      "detail": {
+        "thin": [],
+        "min_len": 494
+      },
+      "domain": "career_general"
+    }
+  ],
+  "console_errors": [],
+  "external_requests": [],
+  "per_domain": {
+    "math": [
+      {
+        "name": "math:drawer_collapsed_by_default",
+        "passed": true,
+        "detail": {
+          "open": 0,
+          "aria": "true"
+        },
+        "domain": "math"
+      },
+      {
+        "name": "math:topic_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 10
+        },
+        "domain": "math"
+      },
+      {
+        "name": "math:topic_cards_carry_content",
+        "passed": true,
+        "detail": {
+          "cards": 10,
+          "summaries": 10,
+          "level": "语义层级 · 概念"
+        },
+        "domain": "math"
+      },
+      {
+        "name": "math:global_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 10
+        },
+        "domain": "math"
+      },
+      {
+        "name": "math:global_labels_avoid_collision",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "shown": 10,
+          "hidden": 0
+        },
+        "domain": "math"
+      },
+      {
+        "name": "math:global_clusters",
+        "passed": true,
+        "detail": {
+          "clusters": 3,
+          "minGap": 192,
+          "multiDomainClusters": 1
+        },
+        "domain": "math"
+      },
+      {
+        "name": "math:cross_domain_edges_visible",
+        "passed": true,
+        "detail": 2,
+        "domain": "math"
+      },
+      {
+        "name": "math:all_nodes_reachable",
+        "passed": true,
+        "detail": {
+          "rendered": 10,
+          "expected": 10,
+          "missing": []
+        },
+        "domain": "math"
+      },
+      {
+        "name": "math:search_reaches_nodes",
+        "passed": true,
+        "detail": {
+          "probe": "期望（数",
+          "hits": 1
+        },
+        "domain": "math"
+      },
+      {
+        "name": "math:semantic_zoom_reveals_rich_blocks",
+        "passed": true,
+        "detail": {
+          "level": "语义层级 · 详情",
+          "blocks": 34,
+          "actions": 10
+        },
+        "domain": "math"
+      },
+      {
+        "name": "math:prompts_are_node_specific",
+        "passed": true,
+        "detail": {
+          "nodes_sampled": 10,
+          "distinct_title_sets": 10,
+          "distinct_texts": 10,
+          "title_sets": {
+            "m-expectation": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "原文精读与核验",
+              "公式推导"
+            ],
+            "m-variance": [
+              "系统讲解",
+              "概念辨析",
+              "面试专项",
+              "原文精读与核验",
+              "公式推导"
+            ],
+            "m-sample-mean": [
+              "系统讲解",
+              "面试专项",
+              "原文精读与核验",
+              "知识迁移",
+              "公式推导"
+            ],
+            "m-chebyshev": [
+              "公式推导",
+              "答疑（我的问题）",
+              "系统讲解",
+              "知识迁移"
+            ],
+            "m-wlln": [
+              "公式推导",
+              "答疑（我的问题）",
+              "概念辨析",
+              "系统讲解",
+              "原文精读与核验"
+            ],
+            "m-slln": [
+              "公式推导",
+              "系统讲解",
+              "原文精读与核验",
+              "概念辨析"
+            ],
+            "m-clt": [
+              "公式推导",
+              "概念辨析",
+              "系统讲解",
+              "原文精读与核验",
+              "面试专项"
+            ],
+            "m-cauchy": [
+              "概念辨析",
+              "原文精读与核验",
+              "公式推导",
+              "知识迁移",
+              "实践训练"
+            ],
+            "m-gambler-fallacy": [
+              "概念辨析",
+              "底层原理",
+              "原文精读与核验",
+              "答疑（我的问题）",
+              "面试专项"
+            ],
+            "m-mle": [
+              "公式推导",
+              "原文精读与核验",
+              "系统讲解"
+            ]
+          },
+          "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+        },
+        "domain": "math"
+      },
+      {
+        "name": "math:prompts_carry_real_context",
+        "passed": true,
+        "detail": {
+          "thin": [],
+          "min_len": 514
+        },
+        "domain": "math"
+      }
+    ],
+    "ds": [
+      {
+        "name": "ds:drawer_collapsed_by_default",
+        "passed": true,
+        "detail": {
+          "open": 0,
+          "aria": "true"
+        },
+        "domain": "ds"
+      },
+      {
+        "name": "ds:topic_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 8
+        },
+        "domain": "ds"
+      },
+      {
+        "name": "ds:topic_cards_carry_content",
+        "passed": true,
+        "detail": {
+          "cards": 8,
+          "summaries": 8,
+          "level": "语义层级 · 概念"
+        },
+        "domain": "ds"
+      },
+      {
+        "name": "ds:global_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 10
+        },
+        "domain": "ds"
+      },
+      {
+        "name": "ds:global_labels_avoid_collision",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "shown": 10,
+          "hidden": 0
+        },
+        "domain": "ds"
+      },
+      {
+        "name": "ds:global_clusters",
+        "passed": true,
+        "detail": {
+          "clusters": 4,
+          "minGap": 243,
+          "multiDomainClusters": 1
+        },
+        "domain": "ds"
+      },
+      {
+        "name": "ds:cross_domain_edges_visible",
+        "passed": true,
+        "detail": 4,
+        "domain": "ds"
+      },
+      {
+        "name": "ds:all_nodes_reachable",
+        "passed": true,
+        "detail": {
+          "rendered": 10,
+          "expected": 10,
+          "missing": []
+        },
+        "domain": "ds"
+      },
+      {
+        "name": "ds:search_reaches_nodes",
+        "passed": true,
+        "detail": {
+          "probe": "哈希表",
+          "hits": 1
+        },
+        "domain": "ds"
+      },
+      {
+        "name": "ds:semantic_zoom_reveals_rich_blocks",
+        "passed": true,
+        "detail": {
+          "level": "语义层级 · 详情",
+          "blocks": 29,
+          "actions": 10
+        },
+        "domain": "ds"
+      },
+      {
+        "name": "ds:prompts_are_node_specific",
+        "passed": true,
+        "detail": {
+          "nodes_sampled": 10,
+          "distinct_title_sets": 8,
+          "distinct_texts": 10,
+          "title_sets": {
+            "d-hash-table": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "原文精读与核验"
+            ],
+            "d-load-factor": [
+              "系统讲解",
+              "原文精读与核验",
+              "公式推导",
+              "概念辨析",
+              "面试专项"
+            ],
+            "d-collision": [
+              "底层原理",
+              "原文精读与核验",
+              "系统讲解"
+            ],
+            "d-btree": [
+              "系统讲解",
+              "原文精读与核验",
+              "答疑（我的问题）",
+              "概念辨析",
+              "知识迁移"
+            ],
+            "d-bplus": [
+              "系统讲解",
+              "概念辨析",
+              "面试专项",
+              "原文精读与核验",
+              "答疑（我的问题）"
+            ],
+            "d-clustered-index": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "原文精读与核验"
+            ],
+            "d-secondary-index": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "原文精读与核验"
+            ],
+            "d-bookmark-lookup": [
+              "底层原理",
+              "原文精读与核验",
+              "面试专项",
+              "系统讲解"
+            ],
+            "d-cover-index": [
+              "概念辨析",
+              "系统讲解",
+              "原文精读与核验",
+              "实践训练",
+              "面试专项"
+            ],
+            "d-hash-vs-btree": [
+              "概念辨析",
+              "原文精读与核验",
+              "知识迁移",
+              "实践训练"
+            ]
+          },
+          "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+        },
+        "domain": "ds"
+      },
+      {
+        "name": "ds:prompts_carry_real_context",
+        "passed": true,
+        "detail": {
+          "thin": [],
+          "min_len": 475
+        },
+        "domain": "ds"
+      }
+    ],
+    "pl": [
+      {
+        "name": "pl:drawer_collapsed_by_default",
+        "passed": true,
+        "detail": {
+          "open": 0,
+          "aria": "true"
+        },
+        "domain": "pl"
+      },
+      {
+        "name": "pl:topic_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 9
+        },
+        "domain": "pl"
+      },
+      {
+        "name": "pl:topic_cards_carry_content",
+        "passed": true,
+        "detail": {
+          "cards": 9,
+          "summaries": 9,
+          "level": "语义层级 · 概念"
+        },
+        "domain": "pl"
+      },
+      {
+        "name": "pl:global_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 12
+        },
+        "domain": "pl"
+      },
+      {
+        "name": "pl:global_labels_avoid_collision",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "shown": 12,
+          "hidden": 0
+        },
+        "domain": "pl"
+      },
+      {
+        "name": "pl:global_clusters",
+        "passed": true,
+        "detail": {
+          "clusters": 3,
+          "minGap": 479,
+          "multiDomainClusters": 1
+        },
+        "domain": "pl"
+      },
+      {
+        "name": "pl:cross_domain_edges_visible",
+        "passed": true,
+        "detail": 1,
+        "domain": "pl"
+      },
+      {
+        "name": "pl:all_nodes_reachable",
+        "passed": true,
+        "detail": {
+          "rendered": 12,
+          "expected": 12,
+          "missing": []
+        },
+        "domain": "pl"
+      },
+      {
+        "name": "pl:search_reaches_nodes",
+        "passed": true,
+        "detail": {
+          "probe": "Pyth",
+          "hits": 7
+        },
+        "domain": "pl"
+      },
+      {
+        "name": "pl:semantic_zoom_reveals_rich_blocks",
+        "passed": true,
+        "detail": {
+          "level": "语义层级 · 详情",
+          "blocks": 37,
+          "actions": 12
+        },
+        "domain": "pl"
+      },
+      {
+        "name": "pl:prompts_are_node_specific",
+        "passed": true,
+        "detail": {
+          "nodes_sampled": 12,
+          "distinct_title_sets": 10,
+          "distinct_texts": 12,
+          "title_sets": {
+            "p-dict": [
+              "系统讲解",
+              "概念辨析",
+              "面试专项"
+            ],
+            "p-dict-impl": [
+              "系统讲解",
+              "底层原理",
+              "原文精读与核验"
+            ],
+            "p-hashable": [
+              "系统讲解",
+              "原文精读与核验",
+              "概念辨析",
+              "知识迁移",
+              "面试专项"
+            ],
+            "p-assign": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "答疑（我的问题）",
+              "知识迁移"
+            ],
+            "p-shallow-copy": [
+              "系统讲解",
+              "概念辨析",
+              "面试专项",
+              "答疑（我的问题）",
+              "实践训练"
+            ],
+            "p-deep-copy": [
+              "系统讲解",
+              "概念辨析",
+              "面试专项"
+            ],
+            "p-mutable-default": [
+              "底层原理",
+              "原文精读与核验",
+              "编程实践",
+              "面试专项",
+              "实践训练"
+            ],
+            "p-refcount": [
+              "系统讲解",
+              "概念辨析",
+              "面试专项"
+            ],
+            "p-gil": [
+              "底层原理",
+              "面试专项",
+              "系统讲解"
+            ],
+            "p-cpu-bound": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "实践训练"
+            ],
+            "p-thread-io": [
+              "概念辨析",
+              "系统讲解",
+              "面试专项"
+            ],
+            "p-free-threaded": [
+              "答疑（我的问题）",
+              "系统讲解",
+              "概念辨析",
+              "面试专项"
+            ]
+          },
+          "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+        },
+        "domain": "pl"
+      },
+      {
+        "name": "pl:prompts_carry_real_context",
+        "passed": true,
+        "detail": {
+          "thin": [],
+          "min_len": 510
+        },
+        "domain": "pl"
+      }
+    ],
+    "db": [
+      {
+        "name": "db:drawer_collapsed_by_default",
+        "passed": true,
+        "detail": {
+          "open": 0,
+          "aria": "true"
+        },
+        "domain": "db"
+      },
+      {
+        "name": "db:topic_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 11
+        },
+        "domain": "db"
+      },
+      {
+        "name": "db:topic_cards_carry_content",
+        "passed": true,
+        "detail": {
+          "cards": 11,
+          "summaries": 11,
+          "level": "语义层级 · 概念"
+        },
+        "domain": "db"
+      },
+      {
+        "name": "db:global_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 11
+        },
+        "domain": "db"
+      },
+      {
+        "name": "db:global_labels_avoid_collision",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "shown": 11,
+          "hidden": 0
+        },
+        "domain": "db"
+      },
+      {
+        "name": "db:global_clusters",
+        "passed": true,
+        "detail": {
+          "clusters": 3,
+          "minGap": 212,
+          "multiDomainClusters": 1
+        },
+        "domain": "db"
+      },
+      {
+        "name": "db:cross_domain_edges_visible",
+        "passed": true,
+        "detail": 1,
+        "domain": "db"
+      },
+      {
+        "name": "db:all_nodes_reachable",
+        "passed": true,
+        "detail": {
+          "rendered": 11,
+          "expected": 11,
+          "missing": []
+        },
+        "domain": "db"
+      },
+      {
+        "name": "db:search_reaches_nodes",
+        "passed": true,
+        "detail": {
+          "probe": "哈希表",
+          "hits": 1
+        },
+        "domain": "db"
+      },
+      {
+        "name": "db:semantic_zoom_reveals_rich_blocks",
+        "passed": true,
+        "detail": {
+          "level": "语义层级 · 详情",
+          "blocks": 30,
+          "actions": 11
+        },
+        "domain": "db"
+      },
+      {
+        "name": "db:prompts_are_node_specific",
+        "passed": true,
+        "detail": {
+          "nodes_sampled": 11,
+          "distinct_title_sets": 10,
+          "distinct_texts": 11,
+          "title_sets": {
+            "db-hash-table": [
+              "系统讲解",
+              "原文精读与核验",
+              "概念辨析",
+              "面试专项"
+            ],
+            "db-hash-index": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "底层原理",
+              "实践训练"
+            ],
+            "db-btree-index": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "原文精读与核验"
+            ],
+            "db-range-query": [
+              "系统讲解",
+              "原文精读与核验",
+              "概念辨析",
+              "面试专项"
+            ],
+            "db-isolation": [
+              "面试专项",
+              "系统讲解",
+              "概念辨析"
+            ],
+            "db-read-committed": [
+              "面试专项",
+              "系统讲解",
+              "概念辨析",
+              "实践训练"
+            ],
+            "db-repeatable-read": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "答疑（我的问题）"
+            ],
+            "db-nonrepeatable": [
+              "概念辨析",
+              "系统讲解",
+              "面试专项"
+            ],
+            "db-phantom": [
+              "概念辨析",
+              "系统讲解",
+              "答疑（我的问题）",
+              "面试专项"
+            ],
+            "db-mvcc": [
+              "底层原理",
+              "原文精读与核验",
+              "面试专项",
+              "系统讲解"
+            ],
+            "db-lost-update": [
+              "底层原理",
+              "原文精读与核验",
+              "面试专项"
+            ]
+          },
+          "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+        },
+        "domain": "db"
+      },
+      {
+        "name": "db:prompts_carry_real_context",
+        "passed": true,
+        "detail": {
+          "thin": [],
+          "min_len": 523
+        },
+        "domain": "db"
+      }
+    ],
+    "eng": [
+      {
+        "name": "eng:drawer_collapsed_by_default",
+        "passed": true,
+        "detail": {
+          "open": 0,
+          "aria": "true"
+        },
+        "domain": "eng"
+      },
+      {
+        "name": "eng:topic_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 10
+        },
+        "domain": "eng"
+      },
+      {
+        "name": "eng:topic_cards_carry_content",
+        "passed": true,
+        "detail": {
+          "cards": 10,
+          "summaries": 10,
+          "level": "语义层级 · 概念"
+        },
+        "domain": "eng"
+      },
+      {
+        "name": "eng:global_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 10
+        },
+        "domain": "eng"
+      },
+      {
+        "name": "eng:global_labels_avoid_collision",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "shown": 10,
+          "hidden": 0
+        },
+        "domain": "eng"
+      },
+      {
+        "name": "eng:global_clusters",
+        "passed": true,
+        "detail": {
+          "clusters": 4,
+          "minGap": 259,
+          "multiDomainClusters": 1
+        },
+        "domain": "eng"
+      },
+      {
+        "name": "eng:cross_domain_edges_visible",
+        "passed": true,
+        "detail": 3,
+        "domain": "eng"
+      },
+      {
+        "name": "eng:all_nodes_reachable",
+        "passed": true,
+        "detail": {
+          "rendered": 10,
+          "expected": 10,
+          "missing": []
+        },
+        "domain": "eng"
+      },
+      {
+        "name": "eng:search_reaches_nodes",
+        "passed": true,
+        "detail": {
+          "probe": "接口幂等",
+          "hits": 1
+        },
+        "domain": "eng"
+      },
+      {
+        "name": "eng:semantic_zoom_reveals_rich_blocks",
+        "passed": true,
+        "detail": {
+          "level": "语义层级 · 详情",
+          "blocks": 31,
+          "actions": 10
+        },
+        "domain": "eng"
+      },
+      {
+        "name": "eng:prompts_are_node_specific",
+        "passed": true,
+        "detail": {
+          "nodes_sampled": 10,
+          "distinct_title_sets": 9,
+          "distinct_texts": 10,
+          "title_sets": {
+            "eng-idempotency": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "答疑（我的问题）",
+              "底层原理"
+            ],
+            "eng-idempotency-key": [
+              "概念辨析",
+              "系统讲解",
+              "原文精读与核验",
+              "实践训练",
+              "面试专项"
+            ],
+            "eng-timeout": [
+              "系统讲解",
+              "原文精读与核验",
+              "概念辨析",
+              "面试专项"
+            ],
+            "eng-retry": [
+              "面试专项",
+              "系统讲解",
+              "原文精读与核验",
+              "概念辨析"
+            ],
+            "eng-backoff": [
+              "系统讲解",
+              "原文精读与核验",
+              "概念辨析",
+              "面试专项"
+            ],
+            "eng-order-dedup": [
+              "面试专项",
+              "原文精读与核验",
+              "编程实践",
+              "知识迁移",
+              "实践训练"
+            ],
+            "eng-cache-aside": [
+              "底层原理",
+              "原文精读与核验",
+              "面试专项",
+              "系统讲解"
+            ],
+            "eng-cache-stampede": [
+              "底层原理",
+              "原文精读与核验",
+              "面试专项"
+            ],
+            "eng-tx": [
+              "面试专项",
+              "系统讲解",
+              "原文精读与核验",
+              "概念辨析",
+              "知识迁移"
+            ],
+            "eng-outbox": [
+              "原文精读与核验",
+              "编程实践",
+              "知识迁移",
+              "系统讲解",
+              "面试专项"
+            ]
+          },
+          "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+        },
+        "domain": "eng"
+      },
+      {
+        "name": "eng:prompts_carry_real_context",
+        "passed": true,
+        "detail": {
+          "thin": [],
+          "min_len": 440
+        },
+        "domain": "eng"
+      }
+    ],
+    "interview": [
+      {
+        "name": "interview:drawer_collapsed_by_default",
+        "passed": true,
+        "detail": {
+          "open": 0,
+          "aria": "true"
+        },
+        "domain": "interview"
+      },
+      {
+        "name": "interview:topic_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 7
+        },
+        "domain": "interview"
+      },
+      {
+        "name": "interview:topic_cards_carry_content",
+        "passed": true,
+        "detail": {
+          "cards": 7,
+          "summaries": 7,
+          "level": "语义层级 · 概念"
+        },
+        "domain": "interview"
+      },
+      {
+        "name": "interview:global_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 9
+        },
+        "domain": "interview"
+      },
+      {
+        "name": "interview:global_labels_avoid_collision",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "shown": 9,
+          "hidden": 0
+        },
+        "domain": "interview"
+      },
+      {
+        "name": "interview:global_clusters",
+        "passed": true,
+        "detail": {
+          "clusters": 3,
+          "minGap": 258,
+          "multiDomainClusters": 2
+        },
+        "domain": "interview"
+      },
+      {
+        "name": "interview:cross_domain_edges_visible",
+        "passed": true,
+        "detail": 6,
+        "domain": "interview"
+      },
+      {
+        "name": "interview:all_nodes_reachable",
+        "passed": true,
+        "detail": {
+          "rendered": 9,
+          "expected": 9,
+          "missing": []
+        },
+        "domain": "interview"
+      },
+      {
+        "name": "interview:search_reaches_nodes",
+        "passed": true,
+        "detail": {
+          "probe": "面试问题",
+          "hits": 1
+        },
+        "domain": "interview"
+      },
+      {
+        "name": "interview:semantic_zoom_reveals_rich_blocks",
+        "passed": true,
+        "detail": {
+          "level": "语义层级 · 详情",
+          "blocks": 23,
+          "actions": 9
+        },
+        "domain": "interview"
+      },
+      {
+        "name": "interview:prompts_are_node_specific",
+        "passed": true,
+        "detail": {
+          "nodes_sampled": 9,
+          "distinct_title_sets": 8,
+          "distinct_texts": 9,
+          "title_sets": {
+            "iv-question": [
+              "原文精读与核验",
+              "面试专项",
+              "答疑（我的问题）",
+              "概念辨析",
+              "实践训练"
+            ],
+            "iv-cause-impl": [
+              "底层原理",
+              "原文精读与核验",
+              "答疑（我的问题）",
+              "概念辨析",
+              "面试专项"
+            ],
+            "iv-cause-expr": [
+              "底层原理",
+              "原文精读与核验",
+              "答疑（我的问题）",
+              "概念辨析",
+              "面试专项"
+            ],
+            "iv-external": [
+              "底层原理",
+              "原文精读与核验",
+              "概念辨析",
+              "面试专项"
+            ],
+            "iv-gap-node": [
+              "系统讲解",
+              "概念辨析",
+              "面试专项",
+              "原文精读与核验",
+              "知识迁移"
+            ],
+            "iv-gap-hash": [
+              "系统讲解",
+              "概念辨析",
+              "面试专项",
+              "原文精读与核验",
+              "答疑（我的问题）"
+            ],
+            "iv-bplus": [
+              "答疑（我的问题）",
+              "面试专项",
+              "系统讲解",
+              "原文精读与核验",
+              "概念辨析"
+            ],
+            "iv-hash-table": [
+              "系统讲解",
+              "原文精读与核验",
+              "概念辨析",
+              "知识迁移",
+              "面试专项"
+            ],
+            "iv-followup": [
+              "原文精读与核验",
+              "面试专项",
+              "概念辨析"
+            ]
+          },
+          "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+        },
+        "domain": "interview"
+      },
+      {
+        "name": "interview:prompts_carry_real_context",
+        "passed": true,
+        "detail": {
+          "thin": [],
+          "min_len": 544
+        },
+        "domain": "interview"
+      }
+    ],
+    "career_general": [
+      {
+        "name": "career_general:drawer_collapsed_by_default",
+        "passed": true,
+        "detail": {
+          "open": 0,
+          "aria": "true"
+        },
+        "domain": "career_general"
+      },
+      {
+        "name": "career_general:topic_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 8
+        },
+        "domain": "career_general"
+      },
+      {
+        "name": "career_general:topic_cards_carry_content",
+        "passed": true,
+        "detail": {
+          "cards": 8,
+          "summaries": 8,
+          "level": "语义层级 · 概念"
+        },
+        "domain": "career_general"
+      },
+      {
+        "name": "career_general:global_no_node_overlap",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "worst": [],
+          "count": 12
+        },
+        "domain": "career_general"
+      },
+      {
+        "name": "career_general:global_labels_avoid_collision",
+        "passed": true,
+        "detail": {
+          "pairs": 0,
+          "shown": 12,
+          "hidden": 0
+        },
+        "domain": "career_general"
+      },
+      {
+        "name": "career_general:global_clusters",
+        "passed": true,
+        "detail": {
+          "clusters": 4,
+          "minGap": 352,
+          "multiDomainClusters": 3
+        },
+        "domain": "career_general"
+      },
+      {
+        "name": "career_general:cross_domain_edges_visible",
+        "passed": true,
+        "detail": 7,
+        "domain": "career_general"
+      },
+      {
+        "name": "career_general:all_nodes_reachable",
+        "passed": true,
+        "detail": {
+          "rendered": 12,
+          "expected": 12,
+          "missing": []
+        },
+        "domain": "career_general"
+      },
+      {
+        "name": "career_general:search_reaches_nodes",
+        "passed": true,
+        "detail": {
+          "probe": "JD 要",
+          "hits": 1
+        },
+        "domain": "career_general"
+      },
+      {
+        "name": "career_general:semantic_zoom_reveals_rich_blocks",
+        "passed": true,
+        "detail": {
+          "level": "语义层级 · 详情",
+          "blocks": 40,
+          "actions": 12
+        },
+        "domain": "career_general"
+      },
+      {
+        "name": "career_general:prompts_are_node_specific",
+        "passed": true,
+        "detail": {
+          "nodes_sampled": 12,
+          "distinct_title_sets": 11,
+          "distinct_texts": 12,
+          "title_sets": {
+            "cg-jd-decompose": [
+              "底层原理",
+              "原文精读与核验",
+              "面试专项",
+              "系统讲解",
+              "概念辨析"
+            ],
+            "cg-star": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "原文精读与核验",
+              "底层原理"
+            ],
+            "cg-evidence-gaps": [
+              "面试专项",
+              "系统讲解",
+              "原文精读与核验",
+              "答疑（我的问题）",
+              "底层原理"
+            ],
+            "cg-probation-law": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "答疑（我的问题）",
+              "知识迁移"
+            ],
+            "cg-probation-trap": [
+              "底层原理",
+              "原文精读与核验",
+              "面试专项",
+              "实践训练",
+              "系统讲解"
+            ],
+            "cg-report-cert": [
+              "概念辨析",
+              "面试专项",
+              "系统讲解",
+              "答疑（我的问题）"
+            ],
+            "cg-archive-transfer": [
+              "底层原理",
+              "面试专项",
+              "答疑（我的问题）",
+              "系统讲解",
+              "概念辨析"
+            ],
+            "cg-local-policy": [
+              "答疑（我的问题）",
+              "概念辨析",
+              "系统讲解",
+              "原文精读与核验",
+              "面试专项"
+            ],
+            "cg-interview-q": [
+              "原文精读与核验",
+              "面试专项",
+              "答疑（我的问题）",
+              "概念辨析",
+              "系统讲解"
+            ],
+            "cg-cause-expr": [
+              "底层原理",
+              "原文精读与核验",
+              "答疑（我的问题）",
+              "概念辨析",
+              "面试专项"
+            ],
+            "cg-cause-legal": [
+              "底层原理",
+              "原文精读与核验",
+              "答疑（我的问题）",
+              "概念辨析",
+              "面试专项"
+            ],
+            "cg-external": [
+              "底层原理",
+              "原文精读与核验",
+              "面试专项"
+            ]
+          },
+          "guide": "复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。"
+        },
+        "domain": "career_general"
+      },
+      {
+        "name": "career_general:prompts_carry_real_context",
+        "passed": true,
+        "detail": {
+          "thin": [],
+          "min_len": 494
+        },
+        "domain": "career_general"
+      }
+    ]
+  },
+  "passed": 84,
+  "failed": 0
+}

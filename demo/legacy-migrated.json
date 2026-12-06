@@ -1,0 +1,5008 @@
+{
+  "schema_version": 4,
+  "workspace_id": "migrated-starmap",
+  "title": "迁移的忆星图",
+  "revision": 1,
+  "created_at": "2026-12-04T03:31:06Z",
+  "updated_at": "2026-12-04T03:31:06Z",
+  "nodes": [
+    {
+      "id": "legacy-grouped-mean",
+      "type": "concept",
+      "title": "分组均值怎样合成总体均值？",
+      "aliases": [
+        "grouped-mean"
+      ],
+      "domain": "legacy.general",
+      "summary": "总体均值等于各组总量之和除以对应样本数之和。",
+      "blocks": [
+        {
+          "id": "blk-grouped-mean-label",
+          "kind": "text",
+          "heading": "概念",
+          "text": "分组均值怎样合成总体均值？",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-grouped-mean-relation",
+          "kind": "text",
+          "heading": "规则",
+          "text": "总体均值等于各组总量之和除以对应样本数之和。",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-grouped-mean-condition",
+          "kind": "text",
+          "heading": "适用条件",
+          "text": "各组互不重复，且使用同一个指标定义。可用组均值乘该组样本数还原组总量。",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-legacy-original"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "legacy-metric-denominator",
+      "type": "concept",
+      "title": "指标的分母到底数什么？",
+      "aliases": [
+        "metric-denominator"
+      ],
+      "domain": "legacy.general",
+      "summary": "分母取决于指标定义：每单平均金额以订单为单位，每位顾客平均消费以顾客为单位。",
+      "blocks": [
+        {
+          "id": "blk-metric-denominator-label",
+          "kind": "text",
+          "heading": "概念",
+          "text": "指标的分母到底数什么？",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-metric-denominator-relation",
+          "kind": "text",
+          "heading": "规则",
+          "text": "分母取决于指标定义：每单平均金额以订单为单位，每位顾客平均消费以顾客为单位。",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-metric-denominator-condition",
+          "kind": "text",
+          "heading": "适用条件",
+          "text": "选择和目标指标对应的计数口径；同一顾客可能下多单。",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-legacy-original"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "legacy-project-tech",
+      "type": "concept",
+      "title": "怎样讲清这个项目的技术选型与个人贡献？",
+      "aliases": [
+        "project-tech"
+      ],
+      "domain": "legacy.general",
+      "summary": "项目的技术选型与个人贡献可追溯到确定的架构决策",
+      "blocks": [
+        {
+          "id": "blk-project-tech-label",
+          "kind": "text",
+          "heading": "概念",
+          "text": "怎样讲清这个项目的技术选型与个人贡献？",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-project-tech-relation",
+          "kind": "text",
+          "heading": "规则",
+          "text": "项目的技术选型与个人贡献可追溯到确定的架构决策",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-project-tech-condition",
+          "kind": "text",
+          "heading": "适用条件",
+          "text": "面试被追问项目细节时",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-legacy-original"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "legacy-python-copy",
+      "type": "concept",
+      "title": "Python 里赋值、浅拷贝、深拷贝分别发生什么？",
+      "aliases": [
+        "python-copy"
+      ],
+      "domain": "legacy.general",
+      "summary": "Python 对象引用与拷贝行为由赋值、切片与构造方式共同决定",
+      "blocks": [
+        {
+          "id": "blk-python-copy-label",
+          "kind": "text",
+          "heading": "概念",
+          "text": "Python 里赋值、浅拷贝、深拷贝分别发生什么？",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-python-copy-relation",
+          "kind": "text",
+          "heading": "规则",
+          "text": "Python 对象引用与拷贝行为由赋值、切片与构造方式共同决定",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-python-copy-condition",
+          "kind": "text",
+          "heading": "适用条件",
+          "text": "判断两个名字是否指向同一对象时",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-legacy-original"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "legacy-sql-window",
+      "type": "concept",
+      "title": "窗口函数怎么给每组排序并编号？",
+      "aliases": [
+        "sql-window"
+      ],
+      "domain": "legacy.general",
+      "summary": "窗口函数先按 PARTITION BY 分区，再在组内按 ORDER BY 排序计算",
+      "blocks": [
+        {
+          "id": "blk-sql-window-label",
+          "kind": "text",
+          "heading": "概念",
+          "text": "窗口函数怎么给每组排序并编号？",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-sql-window-relation",
+          "kind": "text",
+          "heading": "规则",
+          "text": "窗口函数先按 PARTITION BY 分区，再在组内按 ORDER BY 排序计算",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-sql-window-condition",
+          "kind": "text",
+          "heading": "适用条件",
+          "text": "需要组内排名或组内聚合又不折叠行数时",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-legacy-original"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "legacy-mysql-btree",
+      "type": "concept",
+      "title": "MySQL 为什么用 B+ 树做索引？",
+      "aliases": [
+        "mysql-btree"
+      ],
+      "domain": "legacy.general",
+      "summary": "InnoDB 用 B+ 树组织索引，叶子节点链表支持范围扫描",
+      "blocks": [
+        {
+          "id": "blk-mysql-btree-label",
+          "kind": "text",
+          "heading": "概念",
+          "text": "MySQL 为什么用 B+ 树做索引？",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-mysql-btree-relation",
+          "kind": "text",
+          "heading": "规则",
+          "text": "InnoDB 用 B+ 树组织索引，叶子节点链表支持范围扫描",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-mysql-btree-condition",
+          "kind": "text",
+          "heading": "适用条件",
+          "text": "理解索引选择与最左前缀时",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-legacy-original"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "legacy-jd-window",
+      "type": "concept",
+      "title": "窗口函数",
+      "aliases": [
+        "jd-window"
+      ],
+      "domain": "legacy.general",
+      "summary": "编写组内排序与汇总 SQL",
+      "blocks": [
+        {
+          "id": "blk-jd-window-label",
+          "kind": "text",
+          "heading": "概念",
+          "text": "窗口函数",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-jd-window-relation",
+          "kind": "text",
+          "heading": "规则",
+          "text": "编写组内排序与汇总 SQL",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        },
+        {
+          "id": "blk-jd-window-condition",
+          "kind": "text",
+          "heading": "适用条件",
+          "text": "适用条件待补充",
+          "source_refs": [
+            "src-legacy-original"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-legacy-original"
+      ],
+      "status": "active"
+    }
+  ],
+  "edges": [],
+  "sources": [
+    {
+      "id": "src-legacy-original",
+      "title": "迁移原始画像（完整内容见 legacy_archive）",
+      "kind": "user_material",
+      "verification": "unverified",
+      "created_at": "2026-12-04T03:31:06Z",
+      "updated_at": "2026-12-04T03:31:06Z"
+    }
+  ],
+  "notes": [
+    {
+      "id": "notes-stats-demo",
+      "title": "统计与业务报表 · 总体均值",
+      "scene": "learning",
+      "text": "原创统计课样例",
+      "raw": {
+        "id": "notes-stats-demo",
+        "title": "统计与业务报表 · 总体均值",
+        "source": "原创统计课样例",
+        "sections": [
+          {
+            "key": "grouped-mean",
+            "label": "分组均值怎样合成总体均值？",
+            "relation": "总体均值等于各组总量之和除以对应样本数之和。",
+            "condition": "各组互不重复，且使用同一个指标定义。可用组均值乘该组样本数还原组总量。",
+            "cue": "两组样本量不同时，怎样求总体均值？",
+            "answer": "分别用组均值乘该组样本数，求和后除以总样本数。",
+            "summary": "先合计总量，再除以总样本数。",
+            "excerpt": "各组人数不同时，总平均值要按各组人数加权。",
+            "minutes": 6,
+            "priority": 5
+          },
+          {
+            "key": "metric-denominator",
+            "label": "指标的分母到底数什么？",
+            "relation": "分母取决于指标定义：每单平均金额以订单为单位，每位顾客平均消费以顾客为单位。",
+            "condition": "选择和目标指标对应的计数口径；同一顾客可能下多单。",
+            "cue": "一名顾客下了两单，每单平均金额的分母贡献几次？",
+            "answer": "贡献两单；计算每位顾客平均消费时，这名顾客只贡献一人。",
+            "summary": "先确定指标是在按订单还是按人计数。",
+            "excerpt": "每单平均用订单数；人均用去重后的顾客数。",
+            "minutes": 5,
+            "priority": 4
+          }
+        ],
+        "approved": true,
+        "at": "2026-11-20T08:00:00Z",
+        "graph": {
+          "question": "两家门店的客单价，怎么合成总体客单价？",
+          "root": "table",
+          "focus": "restore-total",
+          "nodes": [
+            {
+              "id": "table",
+              "label": "门店样表",
+              "body": "同一时段内，A、B 门店分别报告本店客单价与计数。"
+            },
+            {
+              "id": "samples",
+              "label": "各组样本数",
+              "body": "取 A、B 两家店的订单数。"
+            },
+            {
+              "id": "total",
+              "label": "各组总额",
+              "body": "把单均金额还原成每家店的总收入。"
+            },
+            {
+              "id": "overall",
+              "label": "总体客单价",
+              "body": "把两家店视作一个整体，再计算每单平均金额。"
+            },
+            {
+              "id": "unit",
+              "label": "分母口径",
+              "body": "每单用订单数。人均用去重后的顾客数。"
+            }
+          ],
+          "edges": [
+            {
+              "id": "read-count",
+              "from": "table",
+              "to": "samples",
+              "kind": "step",
+              "concept_key": "grouped-mean",
+              "label": "从样表读取正确的样本数",
+              "locator": "第 1 行 · 计数口径",
+              "excerpt": "每单平均用订单数；人均用去重后的顾客数。",
+              "condition": "计数单位须与指标一致。同一位顾客可能下多单。",
+              "example": "原样表中，A 店有 8 位顾客、10 单；B 店有 35 位顾客、90 单。每单平均取 10 和 90。",
+              "causes": [
+                "misread_count"
+              ],
+              "practice": {
+                "prompt": "算总体客单价时，你会从两家店的样表各抄哪一列？为什么？",
+                "answer": "抄订单数。这里的平均金额以每笔订单为单位。",
+                "context": "当前步骤是从原始样表取计数字段。样表同时列出顾客数和订单数。",
+                "hint": "先想客单价在这里是按什么单位定义的。",
+                "transfer": {
+                  "prompt": "电影院统计每张票的平均收入，导出的表里同时有购票人数与售票张数。哪一列用于分母？",
+                  "answer": "售票张数。平均指标按每张票定义。"
+                }
+              },
+              "semantic": "compare",
+              "evidence_level": "exercise",
+              "confirmed": true
+            },
+            {
+              "id": "restore-total",
+              "from": "samples",
+              "to": "total",
+              "kind": "step",
+              "concept_key": "grouped-mean",
+              "label": "用组均值和订单量还原各组总额",
+              "locator": "第 2 行 · 分组均值",
+              "excerpt": "各组人数不同时，总平均值要按各组人数加权。",
+              "condition": "先确认各组互不重复，且时间范围与指标定义一致。",
+              "formula": "组总额 = 组均值 × 该组订单量",
+              "example": "A 店 100 元 × 10 单，共 1000 元。",
+              "counterexample": "店均价 100 元和 20 元，订单量 10 和 90。直接平均得 60 元，合并后实际为 28 元。",
+              "causes": [
+                "unweighted_mean"
+              ],
+              "practice": {
+                "prompt": "已知每家店的客单价和订单量，怎样补回通往各店总收入的关系？",
+                "answer": "每家店的客单价乘该店订单量，分别得到各组总额。",
+                "context": "当前步骤连接各店的计数与金额。前一步已核对口径，两店统计时段相同。",
+                "hint": "做一次单位检查：元/单和单，怎样得到元？",
+                "transfer": {
+                  "prompt": "两条公交线路每位乘客的均价分别是 3 元和 5 元。A 线载 40 人，B 线载 12 人。各线票款是多少？",
+                  "answer": "A 线 3 × 40 = 120 元，B 线 5 × 12 = 60 元。"
+                }
+              },
+              "semantic": "compare",
+              "evidence_level": "exercise",
+              "confirmed": true
+            },
+            {
+              "id": "combine",
+              "from": "total",
+              "to": "overall",
+              "kind": "step",
+              "concept_key": "grouped-mean",
+              "label": "将合计总额除以总样本数",
+              "locator": "第 2 行 · 分组均值",
+              "excerpt": "各组人数不同时，总平均值要按各组人数加权。",
+              "condition": "分子与分母来自同一组订单，总订单量须大于零。",
+              "formula": "总体客单价 = Σ 各组总额 ÷ Σ 各组订单量",
+              "practice": {
+                "prompt": "已经知道各店总收入和样本数，怎样算总体客单价？",
+                "answer": "两店总收入相加，再除以两店订单数之和。",
+                "context": "当前步骤用两家店已经计算出的汇总量，求一个总体指标。",
+                "hint": "把两家店想成一份拼起来的流水账。",
+                "transfer": {
+                  "prompt": "线上 5 单共收入 200 元，线下 15 单共收入 900 元。合起来每单多少？",
+                  "answer": "(200 + 900) ÷ (5 + 15) = 55 元。"
+                }
+              },
+              "semantic": "compare",
+              "evidence_level": "exercise",
+              "confirmed": true
+            },
+            {
+              "id": "units",
+              "from": "samples",
+              "to": "unit",
+              "kind": "contains",
+              "concept_key": "metric-denominator",
+              "label": "计数口径由指标单位决定",
+              "locator": "第 1 行 · 计数口径",
+              "excerpt": "每单平均用订单数；人均用去重后的顾客数。",
+              "condition": "按人计数时需要在统计范围内去重。",
+              "causes": [
+                "denominator_scope"
+              ],
+              "practice": {
+                "prompt": "同一位顾客下了两单。两个平均指标的分母分别增加几次？",
+                "answer": "每单平均金额的分母增加 2；每位顾客平均消费的分母增加 1。",
+                "context": "两个指标使用同一笔消费记录，单位分别是单和人。",
+                "hint": "一笔订单和一位顾客是两个计数对象。",
+                "transfer": {
+                  "prompt": "展馆按季度统计每位观众的平均消费，同一观众在不同月份都来过。怎样数分母？",
+                  "answer": "用季度范围内的去重观众数。"
+                }
+              },
+              "semantic": "condition",
+              "evidence_level": "self_report",
+              "confirmed": true
+            }
+          ]
+        },
+        "scene": "learning",
+        "stack": "stats",
+        "scene_data": {
+          "facts": [
+            "样例给出两家门店的客单价与订单量"
+          ],
+          "inferences": [],
+          "unknowns": [],
+          "uncertain": [],
+          "display_date": "2026-11-20",
+          "timeline_title": "统计与业务报表",
+          "footer": {
+            "primary": "错因: 均值直接再平均",
+            "secondary": "下次复习: 11-24"
+          },
+          "stack": "stats",
+          "verification": "confirmed",
+          "detail": {
+            "title": "总体均值",
+            "tags": [
+              "统计",
+              "指标口径"
+            ],
+            "core": "不同样本量的分组均值不能直接再平均，应按各组样本量加权，先还原总量再除以总样本量。",
+            "sections": [
+              {
+                "title": "适用条件",
+                "body": "各组样本量不同时，简单平均会偏离总体均值。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "反例",
+                "body": "10 单客单价 100 元与 90 单客单价 20 元，简单平均得 60 元，正确值为 28 元。",
+                "anchor": "sec-2"
+              }
+            ],
+            "followups": []
+          },
+          "sources": [],
+          "fields": {},
+          "layout_kind": "concept",
+          "prompt_runs": [],
+          "view": {
+            "kind": "concept"
+          }
+        }
+      },
+      "at": "2026-11-20T08:00:00Z",
+      "node_ids": [
+        "legacy-grouped-mean",
+        "legacy-metric-denominator"
+      ],
+      "origin": "user_material",
+      "created_at": "2026-11-20T08:00:00Z",
+      "updated_at": "2026-11-20T08:00:00Z"
+    },
+    {
+      "id": "notes-project-1126",
+      "title": "项目经历梳理",
+      "scene": "project",
+      "text": "本人项目复盘（演示数据）",
+      "raw": {
+        "id": "notes-project-1126",
+        "title": "项目经历梳理",
+        "source": "本人项目复盘（演示数据）",
+        "scene": "project",
+        "sections": [
+          {
+            "key": "project-tech",
+            "label": "项目梳理",
+            "relation": "项目复盘按业务问题、架构、个人贡献、关键决策与约束四支组织，供面试追问时回溯。",
+            "condition": "只记录用户口述的事实；未提供的量化成果与实验数据保持为空。",
+            "cue": "说出这个项目的业务问题、你实际负责的部分和一个关键取舍。",
+            "answer": "按业务问题 → 个人贡献 → 关键决策与约束的顺序回答，并标明哪些部分缺少可核对的证据。",
+            "summary": "项目复盘按业务问题、架构、个人贡献、关键决策与约束四支组织，供面试追问时回溯。",
+            "excerpt": "本人项目复盘（演示数据）",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "项目梳理 的关键关系是什么？",
+          "root": "root",
+          "focus": "e1",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "项目梳理"
+            },
+            {
+              "id": "n1",
+              "label": "业务问题"
+            },
+            {
+              "id": "n2",
+              "label": "技术架构"
+            },
+            {
+              "id": "n3",
+              "label": "个人贡献"
+            },
+            {
+              "id": "n4",
+              "label": "关键决策"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "kind": "contains",
+              "from": "root",
+              "to": "n1",
+              "concept_key": "project-tech",
+              "label": "项目梳理 → 业务问题",
+              "excerpt": "本人项目复盘（演示数据）",
+              "causes": [],
+              "practice": {
+                "prompt": "说出这个项目的业务问题、你实际负责的部分和一个关键取舍。",
+                "answer": "按业务问题 → 个人贡献 → 关键决策与约束的顺序回答，并标明哪些部分缺少可核对的证据。",
+                "context": "先遮住答案，用自己的话补全这条关系。",
+                "hint": "回想这条规则在什么条件下成立，以及一个反例。",
+                "transfer": {
+                  "prompt": "换一个业务场景，这条规则还成立吗？说出判断依据。",
+                  "answer": "按业务问题 → 个人贡献 → 关键决策与约束的顺序回答，并标明哪些部分缺少可核对的证据。"
+                }
+              },
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e2",
+              "kind": "contains",
+              "from": "root",
+              "to": "n2",
+              "concept_key": "project-tech",
+              "label": "项目梳理 → 技术架构",
+              "excerpt": "本人项目复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e3",
+              "kind": "contains",
+              "from": "root",
+              "to": "n3",
+              "concept_key": "project-tech",
+              "label": "项目梳理 → 个人贡献",
+              "excerpt": "本人项目复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e4",
+              "kind": "contains",
+              "from": "root",
+              "to": "n4",
+              "concept_key": "project-tech",
+              "label": "项目梳理 → 关键决策",
+              "excerpt": "本人项目复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            }
+          ]
+        },
+        "at": "2026-11-26T09:00:00Z",
+        "stack": "project",
+        "scene_data": {
+          "facts": [],
+          "inferences": [],
+          "unknowns": [
+            "量化成果与实验数据未由用户提供"
+          ],
+          "uncertain": [
+            "演示数据：项目细节需用户口述确认"
+          ],
+          "detail": {
+            "title": "项目经历梳理",
+            "tags": [
+              "项目",
+              "简历",
+              "证据"
+            ],
+            "core": "把真实项目拆成业务问题、技术架构、个人贡献与关键决策四支，用于面试追问时快速回溯。所有未由用户提供的成果数据都保持为空。",
+            "sections": [
+              {
+                "title": "业务问题",
+                "body": "演示占位：以用户口述为准。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "技术架构",
+                "body": "演示占位：仅记录用户确认过的组件与数据流。",
+                "anchor": "sec-2"
+              },
+              {
+                "title": "个人实际贡献",
+                "body": "演示占位：不代写用户未做过的贡献。",
+                "anchor": "sec-3"
+              },
+              {
+                "title": "证据不足的部分",
+                "body": "量化指标、压测结果、上线效果均需用户补充真实依据后才能写入。",
+                "anchor": "sec-4"
+              }
+            ],
+            "followups": [
+              "这个决策放弃了什么？",
+              "如果重做一次会改哪里？"
+            ]
+          },
+          "sources": [],
+          "fields": {
+            "background": "演示占位",
+            "problem": "演示占位",
+            "architecture": "演示占位，待用户确认",
+            "contribution": "演示占位，不代写",
+            "decisions": [
+              "演示占位：关键取舍待用户口述"
+            ],
+            "constraints": [
+              "演示占位"
+            ],
+            "questions": [
+              "为什么这样选型？"
+            ],
+            "evidence_gaps": [
+              "量化指标",
+              "压测结果",
+              "上线效果"
+            ]
+          },
+          "display_date": "2026-11-26",
+          "timeline_title": "项目经历梳理",
+          "footer": {
+            "primary": "证据不足: 量化成果待补",
+            "secondary": "下次复习: 12-04"
+          },
+          "stack": "project",
+          "verification": "confirmed",
+          "layout_kind": "concept",
+          "prompt_runs": [],
+          "view": {
+            "kind": "concept"
+          }
+        }
+      },
+      "at": "2026-11-26T09:00:00Z",
+      "node_ids": [
+        "legacy-project-tech"
+      ],
+      "origin": "user_material",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z"
+    },
+    {
+      "id": "notes-python-1130",
+      "title": "Python 面试复盘",
+      "scene": "interview_review",
+      "text": "本人面试复盘（演示数据）",
+      "raw": {
+        "id": "notes-python-1130",
+        "title": "Python 面试复盘",
+        "source": "本人面试复盘（演示数据）",
+        "scene": "interview_review",
+        "sections": [
+          {
+            "key": "python-copy",
+            "label": "对象与拷贝",
+            "relation": "赋值只绑定对象引用；浅拷贝复制外层容器，内层对象仍共享；深拷贝递归复制。",
+            "condition": "仅讨论可变容器；不可变对象与自定义 __copy__ 需单独判断。",
+            "cue": "不看资料，说出赋值、浅拷贝、深拷贝在对象引用上的差别。",
+            "answer": "赋值绑定同一对象；浅拷贝新建外层容器但共享内层可变对象；深拷贝递归复制内层对象。",
+            "summary": "赋值只绑定对象引用；浅拷贝复制外层容器，内层对象仍共享；深拷贝递归复制。",
+            "excerpt": "本人面试复盘（演示数据）",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "对象与拷贝 的关键关系是什么？",
+          "root": "root",
+          "focus": "e1",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "对象与拷贝"
+            },
+            {
+              "id": "n1",
+              "label": "对象引用"
+            },
+            {
+              "id": "n2",
+              "label": "浅拷贝"
+            },
+            {
+              "id": "n3",
+              "label": "深拷贝"
+            },
+            {
+              "id": "n4",
+              "label": "常见面试追问"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "kind": "contains",
+              "from": "root",
+              "to": "n1",
+              "concept_key": "python-copy",
+              "label": "对象与拷贝 → 对象引用",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "practice": {
+                "prompt": "不看资料，说出赋值、浅拷贝、深拷贝在对象引用上的差别。",
+                "answer": "赋值绑定同一对象；浅拷贝新建外层容器但共享内层可变对象；深拷贝递归复制内层对象。",
+                "context": "先遮住答案，用自己的话补全这条关系。",
+                "hint": "回想这条规则在什么条件下成立，以及一个反例。",
+                "transfer": {
+                  "prompt": "换一个业务场景，这条规则还成立吗？说出判断依据。",
+                  "answer": "赋值绑定同一对象；浅拷贝新建外层容器但共享内层可变对象；深拷贝递归复制内层对象。"
+                }
+              },
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "Python 标准库 copy 模块"
+              ]
+            },
+            {
+              "id": "e2",
+              "kind": "contains",
+              "from": "root",
+              "to": "n2",
+              "concept_key": "python-copy",
+              "label": "对象与拷贝 → 浅拷贝",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "Python 标准库 copy 模块"
+              ]
+            },
+            {
+              "id": "e3",
+              "kind": "contains",
+              "from": "root",
+              "to": "n3",
+              "concept_key": "python-copy",
+              "label": "对象与拷贝 → 深拷贝",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "Python 标准库 copy 模块"
+              ]
+            },
+            {
+              "id": "e4",
+              "kind": "contains",
+              "from": "root",
+              "to": "n4",
+              "concept_key": "python-copy",
+              "label": "对象与拷贝 → 常见面试追问",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "Python 标准库 copy 模块"
+              ]
+            }
+          ]
+        },
+        "at": "2026-11-30T09:00:00Z",
+        "stack": "python",
+        "scene_data": {
+          "facts": [
+            "面试官问了浅拷贝与深拷贝的区别",
+            "被追问对象引用与可变对象",
+            "用户描述「解释不清楚」"
+          ],
+          "inferences": [
+            "概念边界不清可能导致回答不完整（推断，待复核）"
+          ],
+          "unknowns": [
+            "面试结果未知；招聘竞争、岗位变动等外部因素也可能影响结果，不据此判定能力"
+          ],
+          "uncertain": [],
+          "detail": {
+            "title": "对象与拷贝",
+            "tags": [
+              "Python",
+              "对象模型",
+              "面试复盘"
+            ],
+            "core": "Python 中变量保存的是对象引用。赋值不会复制对象，浅拷贝只复制最外层容器，深拷贝递归复制可变子对象。",
+            "sections": [
+              {
+                "title": "赋值与对象引用",
+                "body": "b = a 让两个名字指向同一个对象；修改 a 中的可变元素时 b 同步可见。可用 id() 或 is 验证。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "浅拷贝的边界",
+                "body": "copy.copy / list[:] 会新建外层容器，但内层列表、字典仍是同一份引用。",
+                "anchor": "sec-2"
+              },
+              {
+                "title": "深拷贝与递归",
+                "body": "copy.deepcopy 递归复制可变子对象；循环引用由 memo 字典处理。",
+                "anchor": "sec-3"
+              },
+              {
+                "title": "面试常见追问",
+                "body": "为什么元组里的列表仍会变？copy 与 deepcopy 的开销差在哪？自定义类如何控制拷贝行为？",
+                "anchor": "sec-4"
+              }
+            ],
+            "followups": [
+              "a = [1,[2]]; b = a.copy(); a[1].append(3) 之后 b 是什么？",
+              "什么时候不该用 deepcopy？",
+              "is 与 == 的区别是什么？"
+            ]
+          },
+          "sources": [],
+          "fields": {
+            "questions": [
+              "浅拷贝与深拷贝的区别是什么？",
+              "对象引用在赋值时发生了什么？"
+            ],
+            "difficulties": [
+              "概念理解不深",
+              "项目经历解释不清楚"
+            ],
+            "followups": [
+              "为什么元组里的列表仍会变？",
+              "copy 与 deepcopy 的开销差在哪？"
+            ],
+            "outcome": {
+              "result": "未公布",
+              "attribution": "undetermined",
+              "note": "一次面试失败不等于能力不足；不下能力结论。"
+            }
+          },
+          "display_date": "2026-11-30",
+          "timeline_title": "Python 面试复盘",
+          "footer": {
+            "primary": "错因: 概念理解不深",
+            "secondary": "下次复习: 12-09"
+          },
+          "stack": "python",
+          "verification": "confirmed",
+          "layout_kind": "probe_chain",
+          "prompt_runs": [],
+          "view": {
+            "kind": "probe_chain",
+            "steps": [
+              {
+                "role": "question",
+                "text": "浅拷贝后改内层列表，原对象会变吗？"
+              },
+              {
+                "role": "answer",
+                "text": "我答：会变，因为只复制了外层容器"
+              },
+              {
+                "role": "gap",
+                "text": "没说清引用与对象的区别，也没提 deepcopy 的边界"
+              },
+              {
+                "role": "fix",
+                "text": "补：画引用图 + 做一道字典套列表的变式"
+              }
+            ]
+          }
+        }
+      },
+      "at": "2026-11-30T09:00:00Z",
+      "node_ids": [
+        "legacy-python-copy"
+      ],
+      "origin": "user_material",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-11-30T09:00:00Z"
+    },
+    {
+      "id": "notes-sql-1203",
+      "title": "SQL 窗口函数错题",
+      "scene": "exam_mistake",
+      "text": "笔试错题复盘（演示数据）",
+      "raw": {
+        "id": "notes-sql-1203",
+        "title": "SQL 窗口函数错题",
+        "source": "笔试错题复盘（演示数据）",
+        "scene": "exam_mistake",
+        "sections": [
+          {
+            "key": "sql-window",
+            "label": "窗口函数",
+            "relation": "OVER (PARTITION BY ... ORDER BY ...) 在保留原始行的前提下做分组内计算；GROUP BY 会折叠行。",
+            "condition": "窗口函数在 SELECT/ORDER BY 中计算，不能替代 WHERE 的行过滤。",
+            "cue": "为什么按门店给订单排名不能用 GROUP BY？写出正确结构。",
+            "answer": "GROUP BY 会把每个门店折叠成一行；窗口函数用 OVER (PARTITION BY store ORDER BY ...) 保留每一笔订单并生成组内序号。",
+            "summary": "OVER (PARTITION BY ... ORDER BY ...) 在保留原始行的前提下做分组内计算；GROUP BY 会折叠行。",
+            "excerpt": "笔试错题复盘（演示数据）",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "窗口函数 的关键关系是什么？",
+          "root": "root",
+          "focus": "e1",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "窗口函数"
+            },
+            {
+              "id": "n1",
+              "label": "基本语法"
+            },
+            {
+              "id": "n2",
+              "label": "常用函数"
+            },
+            {
+              "id": "n3",
+              "label": "使用场景"
+            },
+            {
+              "id": "n4",
+              "label": "易错点"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "kind": "contains",
+              "from": "root",
+              "to": "n1",
+              "concept_key": "sql-window",
+              "label": "窗口函数 → 基本语法",
+              "excerpt": "笔试错题复盘（演示数据）",
+              "causes": [],
+              "practice": {
+                "prompt": "为什么按门店给订单排名不能用 GROUP BY？写出正确结构。",
+                "answer": "GROUP BY 会把每个门店折叠成一行；窗口函数用 OVER (PARTITION BY store ORDER BY ...) 保留每一笔订单并生成组内序号。",
+                "context": "先遮住答案，用自己的话补全这条关系。",
+                "hint": "回想这条规则在什么条件下成立，以及一个反例。",
+                "transfer": {
+                  "prompt": "换一个业务场景，这条规则还成立吗？说出判断依据。",
+                  "answer": "GROUP BY 会把每个门店折叠成一行；窗口函数用 OVER (PARTITION BY store ORDER BY ...) 保留每一笔订单并生成组内序号。"
+                }
+              },
+              "semantic": "failure",
+              "evidence_level": "self_report",
+              "confirmed": true,
+              "source_refs": [
+                "《SQL 进阶》第 3 章"
+              ]
+            },
+            {
+              "id": "e2",
+              "kind": "contains",
+              "from": "root",
+              "to": "n2",
+              "concept_key": "sql-window",
+              "label": "窗口函数 → 常用函数",
+              "excerpt": "笔试错题复盘（演示数据）",
+              "causes": [],
+              "semantic": "failure",
+              "evidence_level": "self_report",
+              "confirmed": true,
+              "source_refs": [
+                "《SQL 进阶》第 3 章"
+              ]
+            },
+            {
+              "id": "e3",
+              "kind": "contains",
+              "from": "root",
+              "to": "n3",
+              "concept_key": "sql-window",
+              "label": "窗口函数 → 使用场景",
+              "excerpt": "笔试错题复盘（演示数据）",
+              "causes": [],
+              "semantic": "failure",
+              "evidence_level": "self_report",
+              "confirmed": true,
+              "source_refs": [
+                "《SQL 进阶》第 3 章"
+              ]
+            },
+            {
+              "id": "e4",
+              "kind": "contains",
+              "from": "root",
+              "to": "n4",
+              "concept_key": "sql-window",
+              "label": "窗口函数 → 易错点",
+              "excerpt": "笔试错题复盘（演示数据）",
+              "causes": [],
+              "semantic": "failure",
+              "evidence_level": "self_report",
+              "confirmed": true,
+              "source_refs": [
+                "《SQL 进阶》第 3 章"
+              ]
+            }
+          ]
+        },
+        "at": "2026-12-03T09:00:00Z",
+        "stack": "sql",
+        "scene_data": {
+          "facts": [
+            "原题要求按门店给订单做组内连续编号",
+            "原答案使用 GROUP BY store ORDER BY total"
+          ],
+          "inferences": [
+            "把分组聚合与窗口分区混为一谈（推断，依据原答案与题目要求）"
+          ],
+          "unknowns": [
+            "当时是否考虑过 ROW_NUMBER，用户未说明"
+          ],
+          "uncertain": [],
+          "detail": {
+            "title": "窗口函数",
+            "tags": [
+              "SQL",
+              "笔试错题",
+              "窗口函数"
+            ],
+            "core": "窗口函数在不折叠结果行的前提下，对与当前行相关的一组行做计算。PARTITION BY 划分窗口，ORDER BY 定义窗口内顺序。",
+            "sections": [
+              {
+                "title": "原题与当时的思路",
+                "body": "题目：按门店给订单排名（组内连续编号）。原答案写了 GROUP BY store ORDER BY total，行数被折叠。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "错误发生在哪一步",
+                "body": "把「分组聚合」当成「分组内编号」，没有区分 GROUP BY 折叠行与 OVER 保留行。",
+                "anchor": "sec-2"
+              },
+              {
+                "title": "正确原理",
+                "body": "ROW_NUMBER() OVER (PARTITION BY store ORDER BY created_at) 为每笔订单生成组内序号。",
+                "anchor": "sec-3"
+              },
+              {
+                "title": "如何避免再犯",
+                "body": "先判断结果行数是否要与明细一致；需要明细就用窗口，需要汇总才用 GROUP BY。",
+                "anchor": "sec-4"
+              }
+            ],
+            "followups": [
+              "ROW_NUMBER、RANK、DENSE_RANK 的区别？",
+              "窗口函数能否出现在 WHERE 中？"
+            ]
+          },
+          "sources": [],
+          "fields": {
+            "question": "按门店给订单排名（组内连续编号）",
+            "thinking": "把窗口函数当成 GROUP BY 写",
+            "failing_step": "混淆分组聚合与窗口分区，结果行数被折叠",
+            "root_cause_candidates": [
+              "不清楚 GROUP BY 折叠行",
+              "不清楚 OVER 保留明细行"
+            ],
+            "confirmed_cause": "implementation_error",
+            "correct_principle": "窗口函数在保留明细行的前提下做组内计算。",
+            "prerequisites": [
+              "聚合与 GROUP BY",
+              "OVER / PARTITION BY 语义"
+            ],
+            "prevention": "写题前先判断输出行数是否要与明细一致。",
+            "transfer_check": "换成「每个部门薪水前两名」的样表，写出查询并说明行数。"
+          },
+          "display_date": "2026-12-03",
+          "timeline_title": "SQL 笔试错题",
+          "footer": {
+            "primary": "错因: 分组与窗口函数混淆",
+            "secondary": "下次复习: 12-06"
+          },
+          "stack": "sql",
+          "verification": "confirmed",
+          "related": [
+            "notes-python-1130"
+          ],
+          "layout_kind": "concept",
+          "prompt_runs": [],
+          "view": {
+            "kind": "concept"
+          }
+        }
+      },
+      "at": "2026-12-03T09:00:00Z",
+      "node_ids": [
+        "legacy-sql-window"
+      ],
+      "origin": "user_material",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z"
+    },
+    {
+      "id": "notes-mysql-1205",
+      "title": "MySQL 索引原理",
+      "scene": "learning",
+      "text": "MySQL 官方文档 InnoDB 章节等",
+      "raw": {
+        "id": "notes-mysql-1205",
+        "title": "MySQL 索引原理",
+        "source": "MySQL 官方文档 InnoDB 章节等",
+        "scene": "learning",
+        "sections": [
+          {
+            "key": "mysql-btree",
+            "label": "B+ 树索引",
+            "relation": "InnoDB 以 B+ 树组织索引：非叶子节点只存键，叶子节点按键有序并用链表相连。",
+            "condition": "讨论 InnoDB 聚簇索引；哈希索引、全文索引与自适应哈希不在本条范围内。",
+            "cue": "不看资料，说出 InnoDB 为什么用 B+ 树做索引，以及最左前缀原则为什么成立。",
+            "answer": "B+ 树非叶子节点只存键，扇出高、树高低，单次查询磁盘 I/O 少；叶子节点有序链表支持范围扫描。联合索引按定义顺序排序，因此查询条件必须从最左列开始连续匹配。",
+            "summary": "InnoDB 以 B+ 树组织索引：非叶子节点只存键，叶子节点按键有序并用链表相连。",
+            "excerpt": "MySQL 官方文档 InnoDB 章节等",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "B+ 树索引 的关键关系是什么？",
+          "root": "root",
+          "focus": "e1",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "B+ 树索引"
+            },
+            {
+              "id": "n1",
+              "label": "索引结构"
+            },
+            {
+              "id": "n2",
+              "label": "索引类型"
+            },
+            {
+              "id": "n3",
+              "label": "联合索引"
+            },
+            {
+              "id": "n4",
+              "label": "查询优化"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "kind": "contains",
+              "from": "root",
+              "to": "n1",
+              "concept_key": "mysql-btree",
+              "label": "B+ 树索引 → 索引结构",
+              "excerpt": "MySQL 官方文档 InnoDB 章节等",
+              "causes": [],
+              "practice": {
+                "prompt": "不看资料，说出 InnoDB 为什么用 B+ 树做索引，以及最左前缀原则为什么成立。",
+                "answer": "B+ 树非叶子节点只存键，扇出高、树高低，单次查询磁盘 I/O 少；叶子节点有序链表支持范围扫描。联合索引按定义顺序排序，因此查询条件必须从最左列开始连续匹配。",
+                "context": "先遮住答案，用自己的话补全这条关系。",
+                "hint": "回想这条规则在什么条件下成立，以及一个反例。",
+                "transfer": {
+                  "prompt": "换一个业务场景，这条规则还成立吗？说出判断依据。",
+                  "answer": "B+ 树非叶子节点只存键，扇出高、树高低，单次查询磁盘 I/O 少；叶子节点有序链表支持范围扫描。联合索引按定义顺序排序，因此查询条件必须从最左列开始连续匹配。"
+                }
+              },
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "MySQL 官方文档 · InnoDB 索引"
+              ]
+            },
+            {
+              "id": "e2",
+              "kind": "contains",
+              "from": "root",
+              "to": "n2",
+              "concept_key": "mysql-btree",
+              "label": "B+ 树索引 → 索引类型",
+              "excerpt": "MySQL 官方文档 InnoDB 章节等",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "MySQL 官方文档 · InnoDB 索引"
+              ]
+            },
+            {
+              "id": "e3",
+              "kind": "contains",
+              "from": "root",
+              "to": "n3",
+              "concept_key": "mysql-btree",
+              "label": "B+ 树索引 → 联合索引",
+              "excerpt": "MySQL 官方文档 InnoDB 章节等",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "MySQL 官方文档 · InnoDB 索引"
+              ]
+            },
+            {
+              "id": "e4",
+              "kind": "contains",
+              "from": "root",
+              "to": "n4",
+              "concept_key": "mysql-btree",
+              "label": "B+ 树索引 → 查询优化",
+              "excerpt": "MySQL 官方文档 InnoDB 章节等",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "MySQL 官方文档 · InnoDB 索引"
+              ]
+            }
+          ]
+        },
+        "at": "2026-12-05T09:00:00Z",
+        "stack": "mysql",
+        "scene_data": {
+          "facts": [],
+          "inferences": [],
+          "unknowns": [],
+          "uncertain": [],
+          "detail": {
+            "title": "B+ 树索引",
+            "tags": [
+              "MySQL",
+              "索引",
+              "核心原理"
+            ],
+            "core": "B+ 树是一种多路平衡查找树，MySQL InnoDB 使用 B+ 树作为索引的底层结构，能够高效支持范围查询和顺序访问。",
+            "sections": [
+              {
+                "title": "为什么使用 B+ 树",
+                "body": "磁盘按页读取。非叶子节点只存键和指针，单页能容纳更多键，扇出高、树高通常只有 3～4 层，点查询的 I/O 次数少；叶子层有序链表使范围扫描不必回到上层。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "结构与查找过程",
+                "body": "从根节点开始按键做二分比较，逐层下降到叶子页；聚簇索引叶子页直接存放整行，二级索引叶子页存放主键值，必要时回表。",
+                "anchor": "sec-2"
+              },
+              {
+                "title": "与 B 树的区别",
+                "body": "B 树每个节点都可能带数据记录，范围查询需要中序遍历；B+ 树数据集中在叶子层并用链表串起，范围与排序更友好。",
+                "anchor": "sec-3"
+              },
+              {
+                "title": "面试常见追问",
+                "body": "为什么不用哈希索引或红黑树？联合索引 (a,b,c) 在 WHERE b=? 时能否命中？回表是什么，覆盖索引如何避免？",
+                "anchor": "sec-4"
+              }
+            ],
+            "followups": [
+              "联合索引的最左前缀原则为什么成立？",
+              "为什么 InnoDB 推荐自增主键？",
+              "什么时候会放弃索引走全表扫描？"
+            ]
+          },
+          "sources": [
+            {
+              "title": "MySQL 官方文档 · InnoDB 索引",
+              "url": "",
+              "note": "演示占位：实际链接需经 link_verifier 验真后写入",
+              "quote": ""
+            }
+          ],
+          "fields": {
+            "goals": [
+              "理解 B+ 树索引结构",
+              "能解释最左前缀原则"
+            ],
+            "prerequisites": [
+              "磁盘页与局部性",
+              "二叉查找树"
+            ]
+          },
+          "display_date": "2026-12-05",
+          "timeline_title": "MySQL 索引学习",
+          "footer": {
+            "primary": "来源: MySQL 官方文档等",
+            "secondary": "下次复习: 12-10"
+          },
+          "stack": "mysql",
+          "verification": "confirmed",
+          "related": [
+            "notes-python-1130"
+          ],
+          "layout_kind": "concept",
+          "prompt_runs": [],
+          "view": {
+            "kind": "concept"
+          }
+        }
+      },
+      "at": "2026-12-05T09:00:00Z",
+      "node_ids": [
+        "legacy-mysql-btree"
+      ],
+      "origin": "user_material",
+      "created_at": "2026-12-05T09:00:00Z",
+      "updated_at": "2026-12-05T09:00:00Z"
+    },
+    {
+      "id": "notes-review-1208",
+      "title": "第二次面试复盘",
+      "scene": "interview_review",
+      "text": "本人面试复盘（演示数据）",
+      "raw": {
+        "id": "notes-review-1208",
+        "title": "第二次面试复盘",
+        "source": "本人面试复盘（演示数据）",
+        "scene": "interview_review",
+        "sections": [
+          {
+            "key": "project-tech",
+            "label": "项目与技术",
+            "relation": "面试追问沿「业务问题 → 技术选型 → 关键实现 → 约束取舍」展开，回答需给出可核对的依据。",
+            "condition": "仅记录用户口述过的内容；未提供的实验数据与量化成果留空。",
+            "cue": "用一分钟讲清项目的业务问题、你负责的部分和一次关键取舍。",
+            "answer": "先说业务问题和约束，再说个人负责的模块与选型理由，最后给出可核对的验证方式与未解决的问题。",
+            "summary": "面试追问沿「业务问题 → 技术选型 → 关键实现 → 约束取舍」展开，回答需给出可核对的依据。",
+            "excerpt": "本人面试复盘（演示数据）",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "项目与技术 的关键关系是什么？",
+          "root": "root",
+          "focus": "e1",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "项目与技术"
+            },
+            {
+              "id": "n1",
+              "label": "项目背景"
+            },
+            {
+              "id": "n2",
+              "label": "技术选型"
+            },
+            {
+              "id": "n3",
+              "label": "关键实现"
+            },
+            {
+              "id": "n4",
+              "label": "面试追问"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "kind": "contains",
+              "from": "root",
+              "to": "n1",
+              "concept_key": "project-tech",
+              "label": "项目与技术 → 项目背景",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "practice": {
+                "prompt": "用一分钟讲清项目的业务问题、你负责的部分和一次关键取舍。",
+                "answer": "先说业务问题和约束，再说个人负责的模块与选型理由，最后给出可核对的验证方式与未解决的问题。",
+                "context": "先遮住答案，用自己的话补全这条关系。",
+                "hint": "回想这条规则在什么条件下成立，以及一个反例。",
+                "transfer": {
+                  "prompt": "换一个业务场景，这条规则还成立吗？说出判断依据。",
+                  "answer": "先说业务问题和约束，再说个人负责的模块与选型理由，最后给出可核对的验证方式与未解决的问题。"
+                }
+              },
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e2",
+              "kind": "contains",
+              "from": "root",
+              "to": "n2",
+              "concept_key": "project-tech",
+              "label": "项目与技术 → 技术选型",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e3",
+              "kind": "contains",
+              "from": "root",
+              "to": "n3",
+              "concept_key": "project-tech",
+              "label": "项目与技术 → 关键实现",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e4",
+              "kind": "contains",
+              "from": "root",
+              "to": "n4",
+              "concept_key": "project-tech",
+              "label": "项目与技术 → 面试追问",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            }
+          ]
+        },
+        "at": "2026-12-08T09:00:00Z",
+        "stack": "interview",
+        "scene_data": {
+          "facts": [
+            "用户描述「部分回答较好」",
+            "被追问项目实现与高并发相关知识"
+          ],
+          "inferences": [
+            "高并发相关知识可能需要补充（推断，待用户确认）"
+          ],
+          "unknowns": [
+            "面试结果未公布；外部因素（岗位变动、招聘竞争）未知，不据此判定能力"
+          ],
+          "uncertain": [],
+          "detail": {
+            "title": "项目与技术",
+            "tags": [
+              "面试",
+              "项目经历",
+              "追问"
+            ],
+            "core": "第二次技术面试围绕项目背景、技术选型、关键实现与约束取舍展开。部分问题回答较好，高并发相关知识被追问后暴露出准备不足。",
+            "sections": [
+              {
+                "title": "项目背景",
+                "body": "用户口述的电商推荐项目；此处只保留用户确认过的描述。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "技术选型",
+                "body": "追问集中在为什么选该方案、替代方案与约束。未提供的对比数据不补写。",
+                "anchor": "sec-2"
+              },
+              {
+                "title": "关键实现",
+                "body": "面试官要求解释实现细节，用户表示解释不够清楚。",
+                "anchor": "sec-3"
+              },
+              {
+                "title": "面试追问",
+                "body": "高并发下的缓存一致性、限流与降级、如何压测并说明瓶颈。",
+                "anchor": "sec-4"
+              }
+            ],
+            "followups": [
+              "如果 QPS 提升 10 倍，第一个瓶颈在哪？",
+              "选型时放弃了什么？",
+              "你怎么验证改动有效？"
+            ]
+          },
+          "sources": [],
+          "fields": {
+            "questions": [
+              "为什么这样设计技术选型？",
+              "高并发下如何保证一致性？"
+            ],
+            "difficulties": [
+              "项目实现细节解释不清",
+              "高并发相关知识"
+            ],
+            "outcome": {
+              "result": "未公布",
+              "attribution": "undetermined",
+              "note": "仅复盘具体卡点，不对整体能力下结论。"
+            }
+          },
+          "display_date": "2026-12-08",
+          "timeline_title": "第二次面试复盘",
+          "footer": {
+            "primary": "结果: 部分回答较好",
+            "secondary": "后续: 补充高并发相关知识"
+          },
+          "stack": "interview",
+          "verification": "confirmed",
+          "related": [
+            "notes-sql-1203",
+            "notes-mysql-1205"
+          ],
+          "layout_kind": "attribution",
+          "prompt_runs": [],
+          "view": {
+            "kind": "attribution",
+            "facts": [
+              "被问到索引与窗口函数",
+              "项目量化指标没答全"
+            ],
+            "external_note": "一次面试失败可能受岗位竞争、JD 变动等外部因素影响，不等于能力不足",
+            "branches": [
+              {
+                "label": "索引原理缺口",
+                "state": "candidate",
+                "note": "B+ 树扇出与回表没说清"
+              },
+              {
+                "label": "表达组织",
+                "state": "candidate",
+                "note": "答得散，没有先给结论"
+              },
+              {
+                "label": "项目量化缺失",
+                "state": "confirmed",
+                "note": "压测数据确实没准备（用户已确认）"
+              },
+              {
+                "label": "外部因素",
+                "state": "external",
+                "note": "HC 是否变动、竞争者情况均未知"
+              }
+            ]
+          }
+        }
+      },
+      "at": "2026-12-08T09:00:00Z",
+      "node_ids": [
+        "legacy-project-tech"
+      ],
+      "origin": "user_material",
+      "created_at": "2026-12-08T09:00:00Z",
+      "updated_at": "2026-12-08T09:00:00Z"
+    },
+    {
+      "id": "notes-jd-1118",
+      "title": "数据分析实习 · JD 差距",
+      "scene": "jd",
+      "text": "岗位 JD 原文（演示虚构）",
+      "raw": {
+        "id": "notes-jd-1118",
+        "title": "数据分析实习 · JD 差距",
+        "source": "岗位 JD 原文（演示虚构）",
+        "scene": "jd",
+        "sections": [
+          {
+            "label": "窗口函数",
+            "relation": "编写组内排序与汇总 SQL",
+            "condition": "适用条件待补充",
+            "cue": "窗口函数和 GROUP BY 的区别是什么？",
+            "answer": "窗口函数不折叠行",
+            "summary": "编写组内排序与汇总 SQL",
+            "excerpt": "岗位 JD 原文（演示虚构）",
+            "key": "jd-window",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "岗位能力要求 的关键关系是什么？",
+          "root": "root",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "岗位能力要求",
+              "body": ""
+            },
+            {
+              "id": "node-1",
+              "label": "窗口函数",
+              "body": ""
+            }
+          ],
+          "edges": [
+            {
+              "id": "edge-1",
+              "kind": "contains",
+              "from": "root",
+              "to": "node-1",
+              "concept_key": "jd-window",
+              "causes": [],
+              "label": "编写组内排序与汇总 SQL",
+              "excerpt": "岗位 JD 原文（演示虚构）",
+              "locator": "",
+              "condition": "",
+              "formula": "",
+              "example": "",
+              "counterexample": "",
+              "semantic": "evidence",
+              "evidence_level": "self_report",
+              "confirmed": true,
+              "practice": {
+                "prompt": "窗口函数和 GROUP BY 的区别是什么？",
+                "answer": "窗口函数不折叠行",
+                "context": "",
+                "hint": ""
+              }
+            }
+          ],
+          "focus": "edge-1"
+        },
+        "scene_data": {
+          "layout_kind": "gap_board",
+          "view": {
+            "kind": "gap_board",
+            "rows": [
+              {
+                "name": "SQL 窗口函数",
+                "state": "thin",
+                "evidence": "self_report",
+                "quote": "编写组内排序与汇总 SQL"
+              },
+              {
+                "name": "MySQL 索引优化",
+                "state": "gap",
+                "evidence": "none",
+                "quote": "理解索引结构并能解释查询计划"
+              },
+              {
+                "name": "指标口径一致性",
+                "state": "covered",
+                "evidence": "exercise",
+                "quote": "汇总口径一致的报表指标"
+              }
+            ]
+          },
+          "prompt_runs": [],
+          "facts": [
+            "JD 原文明确要求组内排序与汇总 SQL"
+          ],
+          "inferences": [],
+          "unknowns": [
+            "团队实际用的数据库版本"
+          ],
+          "uncertain": [],
+          "detail": {
+            "title": "岗位能力要求",
+            "tags": [
+              "岗位能力要求"
+            ],
+            "core": "",
+            "sections": [],
+            "followups": []
+          },
+          "sources": [],
+          "fields": {},
+          "display_date": "2026-11-18",
+          "timeline_title": "数据分析实习 · JD ",
+          "footer": {
+            "primary": "来源: 岗位 JD 原文",
+            "secondary": "三态差距 · 自评≠实操"
+          },
+          "related": [],
+          "stack": "JD",
+          "verification": "unconfirmed"
+        },
+        "verification": "unconfirmed",
+        "at": "2026-11-18T09:00:00Z"
+      },
+      "at": "2026-11-18T09:00:00Z",
+      "node_ids": [
+        "legacy-jd-window"
+      ],
+      "origin": "user_material",
+      "created_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-11-18T09:00:00Z"
+    },
+    {
+      "id": "notes-prep-1124",
+      "title": "面试前备战 · 数据分析实习",
+      "scene": "jd",
+      "text": "JD 原文 + 历史卡聚合（演示虚构）",
+      "raw": {
+        "id": "notes-prep-1124",
+        "title": "面试前备战 · 数据分析实习",
+        "source": "JD 原文 + 历史卡聚合（演示虚构）",
+        "scene": "jd",
+        "sections": [
+          {
+            "label": "B+ 树",
+            "relation": "预测追问挂到 B+ 树知识键",
+            "condition": "适用条件待补充",
+            "cue": "为什么 B+ 树比 B 树更适合数据库索引？",
+            "answer": "非叶节点不存数据行，扇出更高",
+            "summary": "预测追问挂到 B+ 树知识键",
+            "excerpt": "JD 原文 + 历史卡聚合（演示虚构）",
+            "key": "mysql-btree",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "面试前备战 的关键关系是什么？",
+          "root": "root",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "面试前备战",
+              "body": ""
+            },
+            {
+              "id": "node-1",
+              "label": "B+ 树",
+              "body": ""
+            }
+          ],
+          "edges": [
+            {
+              "id": "edge-1",
+              "kind": "contains",
+              "from": "root",
+              "to": "node-1",
+              "concept_key": "mysql-btree",
+              "causes": [],
+              "label": "预测追问挂到 B+ 树知识键",
+              "excerpt": "JD 原文 + 历史卡聚合（演示虚构）",
+              "locator": "",
+              "condition": "",
+              "formula": "",
+              "example": "",
+              "counterexample": "",
+              "semantic": "probe",
+              "evidence_level": "unverified",
+              "confirmed": true,
+              "practice": {
+                "prompt": "为什么 B+ 树比 B 树更适合数据库索引？",
+                "answer": "非叶节点不存数据行，扇出更高",
+                "context": "",
+                "hint": ""
+              },
+              "source_refs": [
+                "MySQL 官方文档 · InnoDB 索引"
+              ]
+            }
+          ],
+          "focus": "edge-1"
+        },
+        "scene_data": {
+          "layout_kind": "prep_board",
+          "view": {
+            "kind": "prep_board",
+            "probes": [
+              {
+                "depth": 1,
+                "text": "讲一下你项目里的索引设计",
+                "key": "mysql-btree"
+              },
+              {
+                "depth": 2,
+                "text": "为什么用 B+ 树而不是 B 树？",
+                "key": "mysql-btree"
+              },
+              {
+                "depth": 3,
+                "text": "范围查询时回表代价怎么估？",
+                "key": "mysql-btree"
+              }
+            ],
+            "interview_date": "2026-11-30",
+            "today": [
+              "重做 SQL 窗口函数错题的延迟变式",
+              "口述 B+ 树三层结构，不看笔记",
+              "把项目压测指标补进出口述稿"
+            ],
+            "assumption": "基于 JD 原文的推理假设，非真题，不代表真实考察范围"
+          },
+          "prompt_runs": [],
+          "facts": [
+            "面试定在 11-30",
+            "已积累 3 张相关历史卡"
+          ],
+          "inferences": [
+            "B+ 树可能被追问到扇出与范围查询"
+          ],
+          "unknowns": [
+            "真实考察范围、面试官偏好"
+          ],
+          "uncertain": [],
+          "detail": {
+            "title": "面试前备战",
+            "tags": [
+              "面试前备战"
+            ],
+            "core": "",
+            "sections": [],
+            "followups": []
+          },
+          "sources": [],
+          "fields": {},
+          "display_date": "2026-11-24",
+          "timeline_title": "面试前备战 · 数据分析",
+          "footer": {
+            "primary": "面试倒计时 6 天",
+            "secondary": "推理假设 · 非真题"
+          },
+          "related": [
+            "notes-jd-1118",
+            "notes-mysql-1205"
+          ],
+          "stack": "interview",
+          "verification": "unconfirmed"
+        },
+        "verification": "unconfirmed",
+        "at": "2026-11-24T09:00:00Z"
+      },
+      "at": "2026-11-24T09:00:00Z",
+      "node_ids": [
+        "legacy-mysql-btree"
+      ],
+      "origin": "user_material",
+      "created_at": "2026-11-24T09:00:00Z",
+      "updated_at": "2026-11-24T09:00:00Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "migration-v4",
+      "type": "migration",
+      "title": "从 schema 2/3 迁移",
+      "at": "2026-12-04T03:31:06Z",
+      "base_revision": 0
+    }
+  ],
+  "exercises": [],
+  "attempts": [],
+  "review_state": [],
+  "job_requirements": [
+    {
+      "id": "legacy-job-demo-data-intern-0",
+      "title": "数据分析实习生",
+      "quote": "旧版岗位映射；原文见 legacy_archive",
+      "node_ids": [],
+      "state": "thin",
+      "source_refs": [
+        "src-legacy-original"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "legacy-evidence-reviews-1",
+      "type": "self_report",
+      "title": "迁移的 reviews 记录",
+      "node_ids": [
+        "legacy-python-copy"
+      ],
+      "raw": {
+        "concept_key": "python-copy",
+        "exercise_id": "notes-python-1130",
+        "response": "赋值复制引用，浅拷贝复制外层，深拷贝递归复制全部",
+        "source": "本人面试复盘",
+        "status": "self_report_without_hint",
+        "timing": "immediate",
+        "at": "2026-11-30T08:36:00Z",
+        "sequence": 11,
+        "node_id": "legacy-python-copy"
+      },
+      "at": "2026-11-30T08:36:00Z",
+      "scope": "历史自评/旧版记录，不等同当前独立能力证据",
+      "limitations": "旧版调度与掌握状态未自动转换为 demonstrated"
+    },
+    {
+      "id": "legacy-evidence-reviews-2",
+      "type": "self_report",
+      "title": "迁移的 reviews 记录",
+      "node_ids": [
+        "legacy-sql-window"
+      ],
+      "raw": {
+        "concept_key": "sql-window",
+        "exercise_id": "notes-sql-1203",
+        "response": "ROW_NUMBER() OVER (PARTITION BY 分组列 ORDER BY 排序列)",
+        "source": "笔试错题复盘",
+        "status": "self_report_with_hint",
+        "timing": "immediate",
+        "at": "2026-11-30T08:36:00Z",
+        "sequence": 12,
+        "node_id": "legacy-sql-window"
+      },
+      "at": "2026-11-30T08:36:00Z",
+      "scope": "历史自评/旧版记录，不等同当前独立能力证据",
+      "limitations": "旧版调度与掌握状态未自动转换为 demonstrated"
+    },
+    {
+      "id": "legacy-evidence-reviews-3",
+      "type": "self_report",
+      "title": "迁移的 reviews 记录",
+      "node_ids": [
+        "legacy-mysql-btree"
+      ],
+      "raw": {
+        "concept_key": "mysql-btree",
+        "exercise_id": "notes-mysql-1205",
+        "response": "叶子节点有序成链，范围查询高效",
+        "source": "MySQL 官方文档 InnoDB 章节",
+        "status": "self_report_without_hint",
+        "timing": "immediate",
+        "at": "2026-11-30T08:36:00Z",
+        "sequence": 13,
+        "node_id": "legacy-mysql-btree"
+      },
+      "at": "2026-11-30T08:36:00Z",
+      "scope": "历史自评/旧版记录，不等同当前独立能力证据",
+      "limitations": "旧版调度与掌握状态未自动转换为 demonstrated"
+    },
+    {
+      "id": "legacy-evidence-attempts-4",
+      "type": "self_report",
+      "title": "迁移的 attempts 记录",
+      "node_ids": [],
+      "raw": {
+        "id": "seed-task",
+        "job_id": "demo-data-intern",
+        "task_id": "report-average-order-value",
+        "title": "修复经营报表的整体客单价",
+        "sql": "SELECT SUM(total_revenue) * 1.0 / NULLIF(SUM(order_count), 0) FROM store_metrics",
+        "explanation": "总收入除以订单总数",
+        "passed": true,
+        "cases": [
+          {
+            "id": "normal",
+            "label": "常规样表",
+            "expected": 70,
+            "actual": 70.0,
+            "baseline": 70.0,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "A",
+                800,
+                10
+              ],
+              [
+                "B",
+                600,
+                10
+              ]
+            ]
+          },
+          {
+            "id": "skewed",
+            "label": "订单量悬殊",
+            "expected": 28,
+            "actual": 28.0,
+            "baseline": 60.0,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "A",
+                1000,
+                10
+              ],
+              [
+                "B",
+                1800,
+                90
+              ]
+            ]
+          },
+          {
+            "id": "empty",
+            "label": "无订单",
+            "expected": null,
+            "actual": null,
+            "baseline": null,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "A",
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "single-active",
+            "label": "只有一家门店有订单",
+            "expected": 90,
+            "actual": 90.0,
+            "baseline": 90.0,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "A",
+                0,
+                0
+              ],
+              [
+                "B",
+                270,
+                3
+              ]
+            ]
+          },
+          {
+            "id": "fractional",
+            "label": "金额与非整数均值",
+            "expected": 41.55,
+            "actual": 41.55,
+            "baseline": 37.33333333333333,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "A",
+                175.25,
+                3
+              ],
+              [
+                "B",
+                32.5,
+                2
+              ]
+            ]
+          },
+          {
+            "id": "variation",
+            "label": "随提交变化的样表",
+            "expected": 32.05263157894737,
+            "actual": 32.05263157894737,
+            "baseline": 42.0,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "C",
+                1242,
+                18
+              ],
+              [
+                "D",
+                585,
+                39
+              ]
+            ]
+          }
+        ],
+        "at": "2026-11-30T08:36:00Z",
+        "kind": "simulation_practice",
+        "sequence": 15,
+        "star": {
+          "situation": "在模拟经营报表中，整体客单价与手算结果存在差异。",
+          "task": "修订整体客单价汇总口径。",
+          "action": "提交修订查询，并记录所用口径：总收入除以订单总数",
+          "result": "在模拟数据上通过 6 项验收。"
+        }
+      },
+      "at": "2026-11-30T08:36:00Z",
+      "scope": "历史自评/旧版记录，不等同当前独立能力证据",
+      "limitations": "旧版调度与掌握状态未自动转换为 demonstrated"
+    }
+  ],
+  "conflicts": [],
+  "focus_questions": [],
+  "layout": {},
+  "request_log": {},
+  "migration": {
+    "from": 2,
+    "at": "2026-12-04T03:31:06Z",
+    "original_path": "C:/Users/<user>/WorkBuddy/2026-12-04-11-05-45/original/assets/memory-starmap/assets/demo_persona_seed.json",
+    "backup": "C:\\Users\\<user>\\WorkBuddy\\2026-12-04-11-05-45\\original\\assets\\memory-starmap\\assets\\demo_persona_seed.json.pre-v4-backup.json",
+    "unmigrated": [
+      {
+        "item": "note:notes-stats-demo:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-project-1126:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-python-1130:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-sql-1203:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-mysql-1205:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-review-1208:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-jd-1118:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-prep-1124:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "mistakes",
+        "reason": "完整保留于 legacy_archive；不自动转换成当前事实或掌握状态"
+      },
+      {
+        "item": "gaps",
+        "reason": "完整保留于 legacy_archive；不自动转换成当前事实或掌握状态"
+      },
+      {
+        "item": "memory",
+        "reason": "完整保留于 legacy_archive；不自动转换成当前事实或掌握状态"
+      }
+    ],
+    "mapping": {
+      "concept:grouped-mean": "legacy-grouped-mean",
+      "concept:metric-denominator": "legacy-metric-denominator",
+      "concept:project-tech": "legacy-project-tech",
+      "concept:python-copy": "legacy-python-copy",
+      "concept:sql-window": "legacy-sql-window",
+      "concept:mysql-btree": "legacy-mysql-btree",
+      "concept:jd-window": "legacy-jd-window",
+      "note:notes-stats-demo": "notes-stats-demo",
+      "note:notes-project-1126": "notes-project-1126",
+      "note:notes-python-1130": "notes-python-1130",
+      "note:notes-sql-1203": "notes-sql-1203",
+      "note:notes-mysql-1205": "notes-mysql-1205",
+      "note:notes-review-1208": "notes-review-1208",
+      "note:notes-jd-1118": "notes-jd-1118",
+      "note:notes-prep-1124": "notes-prep-1124"
+    }
+  },
+  "legacy_archive": {
+    "schema_version": 2,
+    "revision": 16,
+    "profile": {
+      "display_name": "演示画像 · 甲（原创虚构数据）",
+      "mode": "demo"
+    },
+    "concepts": {
+      "grouped-mean": {
+        "key": "grouped-mean",
+        "label": "分组均值怎样合成总体均值？",
+        "relation": "总体均值等于各组总量之和除以对应样本数之和。",
+        "condition": "各组互不重复，且使用同一个指标定义。可用组均值乘该组样本数还原组总量。",
+        "priority": 5,
+        "minutes": 6
+      },
+      "metric-denominator": {
+        "key": "metric-denominator",
+        "label": "指标的分母到底数什么？",
+        "relation": "分母取决于指标定义：每单平均金额以订单为单位，每位顾客平均消费以顾客为单位。",
+        "condition": "选择和目标指标对应的计数口径；同一顾客可能下多单。",
+        "priority": 4,
+        "minutes": 5
+      },
+      "project-tech": {
+        "key": "project-tech",
+        "label": "怎样讲清这个项目的技术选型与个人贡献？",
+        "relation": "项目的技术选型与个人贡献可追溯到确定的架构决策",
+        "condition": "面试被追问项目细节时",
+        "minutes": 4,
+        "priority": 3
+      },
+      "python-copy": {
+        "key": "python-copy",
+        "label": "Python 里赋值、浅拷贝、深拷贝分别发生什么？",
+        "relation": "Python 对象引用与拷贝行为由赋值、切片与构造方式共同决定",
+        "condition": "判断两个名字是否指向同一对象时",
+        "minutes": 4,
+        "priority": 3
+      },
+      "sql-window": {
+        "key": "sql-window",
+        "label": "窗口函数怎么给每组排序并编号？",
+        "relation": "窗口函数先按 PARTITION BY 分区，再在组内按 ORDER BY 排序计算",
+        "condition": "需要组内排名或组内聚合又不折叠行数时",
+        "minutes": 4,
+        "priority": 3
+      },
+      "mysql-btree": {
+        "key": "mysql-btree",
+        "label": "MySQL 为什么用 B+ 树做索引？",
+        "relation": "InnoDB 用 B+ 树组织索引，叶子节点链表支持范围扫描",
+        "condition": "理解索引选择与最左前缀时",
+        "minutes": 4,
+        "priority": 3
+      },
+      "jd-window": {
+        "key": "jd-window",
+        "label": "窗口函数",
+        "relation": "编写组内排序与汇总 SQL",
+        "condition": "适用条件待补充",
+        "minutes": 4,
+        "priority": 3
+      }
+    },
+    "notes": {
+      "notes-stats-demo": {
+        "id": "notes-stats-demo",
+        "title": "统计与业务报表 · 总体均值",
+        "source": "原创统计课样例",
+        "sections": [
+          {
+            "key": "grouped-mean",
+            "label": "分组均值怎样合成总体均值？",
+            "relation": "总体均值等于各组总量之和除以对应样本数之和。",
+            "condition": "各组互不重复，且使用同一个指标定义。可用组均值乘该组样本数还原组总量。",
+            "cue": "两组样本量不同时，怎样求总体均值？",
+            "answer": "分别用组均值乘该组样本数，求和后除以总样本数。",
+            "summary": "先合计总量，再除以总样本数。",
+            "excerpt": "各组人数不同时，总平均值要按各组人数加权。",
+            "minutes": 6,
+            "priority": 5
+          },
+          {
+            "key": "metric-denominator",
+            "label": "指标的分母到底数什么？",
+            "relation": "分母取决于指标定义：每单平均金额以订单为单位，每位顾客平均消费以顾客为单位。",
+            "condition": "选择和目标指标对应的计数口径；同一顾客可能下多单。",
+            "cue": "一名顾客下了两单，每单平均金额的分母贡献几次？",
+            "answer": "贡献两单；计算每位顾客平均消费时，这名顾客只贡献一人。",
+            "summary": "先确定指标是在按订单还是按人计数。",
+            "excerpt": "每单平均用订单数；人均用去重后的顾客数。",
+            "minutes": 5,
+            "priority": 4
+          }
+        ],
+        "approved": true,
+        "at": "2026-11-20T08:00:00Z",
+        "graph": {
+          "question": "两家门店的客单价，怎么合成总体客单价？",
+          "root": "table",
+          "focus": "restore-total",
+          "nodes": [
+            {
+              "id": "table",
+              "label": "门店样表",
+              "body": "同一时段内，A、B 门店分别报告本店客单价与计数。"
+            },
+            {
+              "id": "samples",
+              "label": "各组样本数",
+              "body": "取 A、B 两家店的订单数。"
+            },
+            {
+              "id": "total",
+              "label": "各组总额",
+              "body": "把单均金额还原成每家店的总收入。"
+            },
+            {
+              "id": "overall",
+              "label": "总体客单价",
+              "body": "把两家店视作一个整体，再计算每单平均金额。"
+            },
+            {
+              "id": "unit",
+              "label": "分母口径",
+              "body": "每单用订单数。人均用去重后的顾客数。"
+            }
+          ],
+          "edges": [
+            {
+              "id": "read-count",
+              "from": "table",
+              "to": "samples",
+              "kind": "step",
+              "concept_key": "grouped-mean",
+              "label": "从样表读取正确的样本数",
+              "locator": "第 1 行 · 计数口径",
+              "excerpt": "每单平均用订单数；人均用去重后的顾客数。",
+              "condition": "计数单位须与指标一致。同一位顾客可能下多单。",
+              "example": "原样表中，A 店有 8 位顾客、10 单；B 店有 35 位顾客、90 单。每单平均取 10 和 90。",
+              "causes": [
+                "misread_count"
+              ],
+              "practice": {
+                "prompt": "算总体客单价时，你会从两家店的样表各抄哪一列？为什么？",
+                "answer": "抄订单数。这里的平均金额以每笔订单为单位。",
+                "context": "当前步骤是从原始样表取计数字段。样表同时列出顾客数和订单数。",
+                "hint": "先想客单价在这里是按什么单位定义的。",
+                "transfer": {
+                  "prompt": "电影院统计每张票的平均收入，导出的表里同时有购票人数与售票张数。哪一列用于分母？",
+                  "answer": "售票张数。平均指标按每张票定义。"
+                }
+              },
+              "semantic": "compare",
+              "evidence_level": "exercise",
+              "confirmed": true
+            },
+            {
+              "id": "restore-total",
+              "from": "samples",
+              "to": "total",
+              "kind": "step",
+              "concept_key": "grouped-mean",
+              "label": "用组均值和订单量还原各组总额",
+              "locator": "第 2 行 · 分组均值",
+              "excerpt": "各组人数不同时，总平均值要按各组人数加权。",
+              "condition": "先确认各组互不重复，且时间范围与指标定义一致。",
+              "formula": "组总额 = 组均值 × 该组订单量",
+              "example": "A 店 100 元 × 10 单，共 1000 元。",
+              "counterexample": "店均价 100 元和 20 元，订单量 10 和 90。直接平均得 60 元，合并后实际为 28 元。",
+              "causes": [
+                "unweighted_mean"
+              ],
+              "practice": {
+                "prompt": "已知每家店的客单价和订单量，怎样补回通往各店总收入的关系？",
+                "answer": "每家店的客单价乘该店订单量，分别得到各组总额。",
+                "context": "当前步骤连接各店的计数与金额。前一步已核对口径，两店统计时段相同。",
+                "hint": "做一次单位检查：元/单和单，怎样得到元？",
+                "transfer": {
+                  "prompt": "两条公交线路每位乘客的均价分别是 3 元和 5 元。A 线载 40 人，B 线载 12 人。各线票款是多少？",
+                  "answer": "A 线 3 × 40 = 120 元，B 线 5 × 12 = 60 元。"
+                }
+              },
+              "semantic": "compare",
+              "evidence_level": "exercise",
+              "confirmed": true
+            },
+            {
+              "id": "combine",
+              "from": "total",
+              "to": "overall",
+              "kind": "step",
+              "concept_key": "grouped-mean",
+              "label": "将合计总额除以总样本数",
+              "locator": "第 2 行 · 分组均值",
+              "excerpt": "各组人数不同时，总平均值要按各组人数加权。",
+              "condition": "分子与分母来自同一组订单，总订单量须大于零。",
+              "formula": "总体客单价 = Σ 各组总额 ÷ Σ 各组订单量",
+              "practice": {
+                "prompt": "已经知道各店总收入和样本数，怎样算总体客单价？",
+                "answer": "两店总收入相加，再除以两店订单数之和。",
+                "context": "当前步骤用两家店已经计算出的汇总量，求一个总体指标。",
+                "hint": "把两家店想成一份拼起来的流水账。",
+                "transfer": {
+                  "prompt": "线上 5 单共收入 200 元，线下 15 单共收入 900 元。合起来每单多少？",
+                  "answer": "(200 + 900) ÷ (5 + 15) = 55 元。"
+                }
+              },
+              "semantic": "compare",
+              "evidence_level": "exercise",
+              "confirmed": true
+            },
+            {
+              "id": "units",
+              "from": "samples",
+              "to": "unit",
+              "kind": "contains",
+              "concept_key": "metric-denominator",
+              "label": "计数口径由指标单位决定",
+              "locator": "第 1 行 · 计数口径",
+              "excerpt": "每单平均用订单数；人均用去重后的顾客数。",
+              "condition": "按人计数时需要在统计范围内去重。",
+              "causes": [
+                "denominator_scope"
+              ],
+              "practice": {
+                "prompt": "同一位顾客下了两单。两个平均指标的分母分别增加几次？",
+                "answer": "每单平均金额的分母增加 2；每位顾客平均消费的分母增加 1。",
+                "context": "两个指标使用同一笔消费记录，单位分别是单和人。",
+                "hint": "一笔订单和一位顾客是两个计数对象。",
+                "transfer": {
+                  "prompt": "展馆按季度统计每位观众的平均消费，同一观众在不同月份都来过。怎样数分母？",
+                  "answer": "用季度范围内的去重观众数。"
+                }
+              },
+              "semantic": "condition",
+              "evidence_level": "self_report",
+              "confirmed": true
+            }
+          ]
+        },
+        "scene": "learning",
+        "stack": "stats",
+        "scene_data": {
+          "facts": [
+            "样例给出两家门店的客单价与订单量"
+          ],
+          "inferences": [],
+          "unknowns": [],
+          "uncertain": [],
+          "display_date": "2026-11-20",
+          "timeline_title": "统计与业务报表",
+          "footer": {
+            "primary": "错因: 均值直接再平均",
+            "secondary": "下次复习: 11-24"
+          },
+          "stack": "stats",
+          "verification": "confirmed",
+          "detail": {
+            "title": "总体均值",
+            "tags": [
+              "统计",
+              "指标口径"
+            ],
+            "core": "不同样本量的分组均值不能直接再平均，应按各组样本量加权，先还原总量再除以总样本量。",
+            "sections": [
+              {
+                "title": "适用条件",
+                "body": "各组样本量不同时，简单平均会偏离总体均值。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "反例",
+                "body": "10 单客单价 100 元与 90 单客单价 20 元，简单平均得 60 元，正确值为 28 元。",
+                "anchor": "sec-2"
+              }
+            ],
+            "followups": []
+          },
+          "sources": [],
+          "fields": {},
+          "layout_kind": "concept",
+          "prompt_runs": [],
+          "view": {
+            "kind": "concept"
+          }
+        }
+      },
+      "notes-project-1126": {
+        "id": "notes-project-1126",
+        "title": "项目经历梳理",
+        "source": "本人项目复盘（演示数据）",
+        "scene": "project",
+        "sections": [
+          {
+            "key": "project-tech",
+            "label": "项目梳理",
+            "relation": "项目复盘按业务问题、架构、个人贡献、关键决策与约束四支组织，供面试追问时回溯。",
+            "condition": "只记录用户口述的事实；未提供的量化成果与实验数据保持为空。",
+            "cue": "说出这个项目的业务问题、你实际负责的部分和一个关键取舍。",
+            "answer": "按业务问题 → 个人贡献 → 关键决策与约束的顺序回答，并标明哪些部分缺少可核对的证据。",
+            "summary": "项目复盘按业务问题、架构、个人贡献、关键决策与约束四支组织，供面试追问时回溯。",
+            "excerpt": "本人项目复盘（演示数据）",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "项目梳理 的关键关系是什么？",
+          "root": "root",
+          "focus": "e1",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "项目梳理"
+            },
+            {
+              "id": "n1",
+              "label": "业务问题"
+            },
+            {
+              "id": "n2",
+              "label": "技术架构"
+            },
+            {
+              "id": "n3",
+              "label": "个人贡献"
+            },
+            {
+              "id": "n4",
+              "label": "关键决策"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "kind": "contains",
+              "from": "root",
+              "to": "n1",
+              "concept_key": "project-tech",
+              "label": "项目梳理 → 业务问题",
+              "excerpt": "本人项目复盘（演示数据）",
+              "causes": [],
+              "practice": {
+                "prompt": "说出这个项目的业务问题、你实际负责的部分和一个关键取舍。",
+                "answer": "按业务问题 → 个人贡献 → 关键决策与约束的顺序回答，并标明哪些部分缺少可核对的证据。",
+                "context": "先遮住答案，用自己的话补全这条关系。",
+                "hint": "回想这条规则在什么条件下成立，以及一个反例。",
+                "transfer": {
+                  "prompt": "换一个业务场景，这条规则还成立吗？说出判断依据。",
+                  "answer": "按业务问题 → 个人贡献 → 关键决策与约束的顺序回答，并标明哪些部分缺少可核对的证据。"
+                }
+              },
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e2",
+              "kind": "contains",
+              "from": "root",
+              "to": "n2",
+              "concept_key": "project-tech",
+              "label": "项目梳理 → 技术架构",
+              "excerpt": "本人项目复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e3",
+              "kind": "contains",
+              "from": "root",
+              "to": "n3",
+              "concept_key": "project-tech",
+              "label": "项目梳理 → 个人贡献",
+              "excerpt": "本人项目复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e4",
+              "kind": "contains",
+              "from": "root",
+              "to": "n4",
+              "concept_key": "project-tech",
+              "label": "项目梳理 → 关键决策",
+              "excerpt": "本人项目复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            }
+          ]
+        },
+        "at": "2026-11-26T09:00:00Z",
+        "stack": "project",
+        "scene_data": {
+          "facts": [],
+          "inferences": [],
+          "unknowns": [
+            "量化成果与实验数据未由用户提供"
+          ],
+          "uncertain": [
+            "演示数据：项目细节需用户口述确认"
+          ],
+          "detail": {
+            "title": "项目经历梳理",
+            "tags": [
+              "项目",
+              "简历",
+              "证据"
+            ],
+            "core": "把真实项目拆成业务问题、技术架构、个人贡献与关键决策四支，用于面试追问时快速回溯。所有未由用户提供的成果数据都保持为空。",
+            "sections": [
+              {
+                "title": "业务问题",
+                "body": "演示占位：以用户口述为准。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "技术架构",
+                "body": "演示占位：仅记录用户确认过的组件与数据流。",
+                "anchor": "sec-2"
+              },
+              {
+                "title": "个人实际贡献",
+                "body": "演示占位：不代写用户未做过的贡献。",
+                "anchor": "sec-3"
+              },
+              {
+                "title": "证据不足的部分",
+                "body": "量化指标、压测结果、上线效果均需用户补充真实依据后才能写入。",
+                "anchor": "sec-4"
+              }
+            ],
+            "followups": [
+              "这个决策放弃了什么？",
+              "如果重做一次会改哪里？"
+            ]
+          },
+          "sources": [],
+          "fields": {
+            "background": "演示占位",
+            "problem": "演示占位",
+            "architecture": "演示占位，待用户确认",
+            "contribution": "演示占位，不代写",
+            "decisions": [
+              "演示占位：关键取舍待用户口述"
+            ],
+            "constraints": [
+              "演示占位"
+            ],
+            "questions": [
+              "为什么这样选型？"
+            ],
+            "evidence_gaps": [
+              "量化指标",
+              "压测结果",
+              "上线效果"
+            ]
+          },
+          "display_date": "2026-11-26",
+          "timeline_title": "项目经历梳理",
+          "footer": {
+            "primary": "证据不足: 量化成果待补",
+            "secondary": "下次复习: 12-04"
+          },
+          "stack": "project",
+          "verification": "confirmed",
+          "layout_kind": "concept",
+          "prompt_runs": [],
+          "view": {
+            "kind": "concept"
+          }
+        }
+      },
+      "notes-python-1130": {
+        "id": "notes-python-1130",
+        "title": "Python 面试复盘",
+        "source": "本人面试复盘（演示数据）",
+        "scene": "interview_review",
+        "sections": [
+          {
+            "key": "python-copy",
+            "label": "对象与拷贝",
+            "relation": "赋值只绑定对象引用；浅拷贝复制外层容器，内层对象仍共享；深拷贝递归复制。",
+            "condition": "仅讨论可变容器；不可变对象与自定义 __copy__ 需单独判断。",
+            "cue": "不看资料，说出赋值、浅拷贝、深拷贝在对象引用上的差别。",
+            "answer": "赋值绑定同一对象；浅拷贝新建外层容器但共享内层可变对象；深拷贝递归复制内层对象。",
+            "summary": "赋值只绑定对象引用；浅拷贝复制外层容器，内层对象仍共享；深拷贝递归复制。",
+            "excerpt": "本人面试复盘（演示数据）",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "对象与拷贝 的关键关系是什么？",
+          "root": "root",
+          "focus": "e1",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "对象与拷贝"
+            },
+            {
+              "id": "n1",
+              "label": "对象引用"
+            },
+            {
+              "id": "n2",
+              "label": "浅拷贝"
+            },
+            {
+              "id": "n3",
+              "label": "深拷贝"
+            },
+            {
+              "id": "n4",
+              "label": "常见面试追问"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "kind": "contains",
+              "from": "root",
+              "to": "n1",
+              "concept_key": "python-copy",
+              "label": "对象与拷贝 → 对象引用",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "practice": {
+                "prompt": "不看资料，说出赋值、浅拷贝、深拷贝在对象引用上的差别。",
+                "answer": "赋值绑定同一对象；浅拷贝新建外层容器但共享内层可变对象；深拷贝递归复制内层对象。",
+                "context": "先遮住答案，用自己的话补全这条关系。",
+                "hint": "回想这条规则在什么条件下成立，以及一个反例。",
+                "transfer": {
+                  "prompt": "换一个业务场景，这条规则还成立吗？说出判断依据。",
+                  "answer": "赋值绑定同一对象；浅拷贝新建外层容器但共享内层可变对象；深拷贝递归复制内层对象。"
+                }
+              },
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "Python 标准库 copy 模块"
+              ]
+            },
+            {
+              "id": "e2",
+              "kind": "contains",
+              "from": "root",
+              "to": "n2",
+              "concept_key": "python-copy",
+              "label": "对象与拷贝 → 浅拷贝",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "Python 标准库 copy 模块"
+              ]
+            },
+            {
+              "id": "e3",
+              "kind": "contains",
+              "from": "root",
+              "to": "n3",
+              "concept_key": "python-copy",
+              "label": "对象与拷贝 → 深拷贝",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "Python 标准库 copy 模块"
+              ]
+            },
+            {
+              "id": "e4",
+              "kind": "contains",
+              "from": "root",
+              "to": "n4",
+              "concept_key": "python-copy",
+              "label": "对象与拷贝 → 常见面试追问",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "Python 标准库 copy 模块"
+              ]
+            }
+          ]
+        },
+        "at": "2026-11-30T09:00:00Z",
+        "stack": "python",
+        "scene_data": {
+          "facts": [
+            "面试官问了浅拷贝与深拷贝的区别",
+            "被追问对象引用与可变对象",
+            "用户描述「解释不清楚」"
+          ],
+          "inferences": [
+            "概念边界不清可能导致回答不完整（推断，待复核）"
+          ],
+          "unknowns": [
+            "面试结果未知；招聘竞争、岗位变动等外部因素也可能影响结果，不据此判定能力"
+          ],
+          "uncertain": [],
+          "detail": {
+            "title": "对象与拷贝",
+            "tags": [
+              "Python",
+              "对象模型",
+              "面试复盘"
+            ],
+            "core": "Python 中变量保存的是对象引用。赋值不会复制对象，浅拷贝只复制最外层容器，深拷贝递归复制可变子对象。",
+            "sections": [
+              {
+                "title": "赋值与对象引用",
+                "body": "b = a 让两个名字指向同一个对象；修改 a 中的可变元素时 b 同步可见。可用 id() 或 is 验证。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "浅拷贝的边界",
+                "body": "copy.copy / list[:] 会新建外层容器，但内层列表、字典仍是同一份引用。",
+                "anchor": "sec-2"
+              },
+              {
+                "title": "深拷贝与递归",
+                "body": "copy.deepcopy 递归复制可变子对象；循环引用由 memo 字典处理。",
+                "anchor": "sec-3"
+              },
+              {
+                "title": "面试常见追问",
+                "body": "为什么元组里的列表仍会变？copy 与 deepcopy 的开销差在哪？自定义类如何控制拷贝行为？",
+                "anchor": "sec-4"
+              }
+            ],
+            "followups": [
+              "a = [1,[2]]; b = a.copy(); a[1].append(3) 之后 b 是什么？",
+              "什么时候不该用 deepcopy？",
+              "is 与 == 的区别是什么？"
+            ]
+          },
+          "sources": [],
+          "fields": {
+            "questions": [
+              "浅拷贝与深拷贝的区别是什么？",
+              "对象引用在赋值时发生了什么？"
+            ],
+            "difficulties": [
+              "概念理解不深",
+              "项目经历解释不清楚"
+            ],
+            "followups": [
+              "为什么元组里的列表仍会变？",
+              "copy 与 deepcopy 的开销差在哪？"
+            ],
+            "outcome": {
+              "result": "未公布",
+              "attribution": "undetermined",
+              "note": "一次面试失败不等于能力不足；不下能力结论。"
+            }
+          },
+          "display_date": "2026-11-30",
+          "timeline_title": "Python 面试复盘",
+          "footer": {
+            "primary": "错因: 概念理解不深",
+            "secondary": "下次复习: 12-09"
+          },
+          "stack": "python",
+          "verification": "confirmed",
+          "layout_kind": "probe_chain",
+          "prompt_runs": [],
+          "view": {
+            "kind": "probe_chain",
+            "steps": [
+              {
+                "role": "question",
+                "text": "浅拷贝后改内层列表，原对象会变吗？"
+              },
+              {
+                "role": "answer",
+                "text": "我答：会变，因为只复制了外层容器"
+              },
+              {
+                "role": "gap",
+                "text": "没说清引用与对象的区别，也没提 deepcopy 的边界"
+              },
+              {
+                "role": "fix",
+                "text": "补：画引用图 + 做一道字典套列表的变式"
+              }
+            ]
+          }
+        }
+      },
+      "notes-sql-1203": {
+        "id": "notes-sql-1203",
+        "title": "SQL 窗口函数错题",
+        "source": "笔试错题复盘（演示数据）",
+        "scene": "exam_mistake",
+        "sections": [
+          {
+            "key": "sql-window",
+            "label": "窗口函数",
+            "relation": "OVER (PARTITION BY ... ORDER BY ...) 在保留原始行的前提下做分组内计算；GROUP BY 会折叠行。",
+            "condition": "窗口函数在 SELECT/ORDER BY 中计算，不能替代 WHERE 的行过滤。",
+            "cue": "为什么按门店给订单排名不能用 GROUP BY？写出正确结构。",
+            "answer": "GROUP BY 会把每个门店折叠成一行；窗口函数用 OVER (PARTITION BY store ORDER BY ...) 保留每一笔订单并生成组内序号。",
+            "summary": "OVER (PARTITION BY ... ORDER BY ...) 在保留原始行的前提下做分组内计算；GROUP BY 会折叠行。",
+            "excerpt": "笔试错题复盘（演示数据）",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "窗口函数 的关键关系是什么？",
+          "root": "root",
+          "focus": "e1",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "窗口函数"
+            },
+            {
+              "id": "n1",
+              "label": "基本语法"
+            },
+            {
+              "id": "n2",
+              "label": "常用函数"
+            },
+            {
+              "id": "n3",
+              "label": "使用场景"
+            },
+            {
+              "id": "n4",
+              "label": "易错点"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "kind": "contains",
+              "from": "root",
+              "to": "n1",
+              "concept_key": "sql-window",
+              "label": "窗口函数 → 基本语法",
+              "excerpt": "笔试错题复盘（演示数据）",
+              "causes": [],
+              "practice": {
+                "prompt": "为什么按门店给订单排名不能用 GROUP BY？写出正确结构。",
+                "answer": "GROUP BY 会把每个门店折叠成一行；窗口函数用 OVER (PARTITION BY store ORDER BY ...) 保留每一笔订单并生成组内序号。",
+                "context": "先遮住答案，用自己的话补全这条关系。",
+                "hint": "回想这条规则在什么条件下成立，以及一个反例。",
+                "transfer": {
+                  "prompt": "换一个业务场景，这条规则还成立吗？说出判断依据。",
+                  "answer": "GROUP BY 会把每个门店折叠成一行；窗口函数用 OVER (PARTITION BY store ORDER BY ...) 保留每一笔订单并生成组内序号。"
+                }
+              },
+              "semantic": "failure",
+              "evidence_level": "self_report",
+              "confirmed": true,
+              "source_refs": [
+                "《SQL 进阶》第 3 章"
+              ]
+            },
+            {
+              "id": "e2",
+              "kind": "contains",
+              "from": "root",
+              "to": "n2",
+              "concept_key": "sql-window",
+              "label": "窗口函数 → 常用函数",
+              "excerpt": "笔试错题复盘（演示数据）",
+              "causes": [],
+              "semantic": "failure",
+              "evidence_level": "self_report",
+              "confirmed": true,
+              "source_refs": [
+                "《SQL 进阶》第 3 章"
+              ]
+            },
+            {
+              "id": "e3",
+              "kind": "contains",
+              "from": "root",
+              "to": "n3",
+              "concept_key": "sql-window",
+              "label": "窗口函数 → 使用场景",
+              "excerpt": "笔试错题复盘（演示数据）",
+              "causes": [],
+              "semantic": "failure",
+              "evidence_level": "self_report",
+              "confirmed": true,
+              "source_refs": [
+                "《SQL 进阶》第 3 章"
+              ]
+            },
+            {
+              "id": "e4",
+              "kind": "contains",
+              "from": "root",
+              "to": "n4",
+              "concept_key": "sql-window",
+              "label": "窗口函数 → 易错点",
+              "excerpt": "笔试错题复盘（演示数据）",
+              "causes": [],
+              "semantic": "failure",
+              "evidence_level": "self_report",
+              "confirmed": true,
+              "source_refs": [
+                "《SQL 进阶》第 3 章"
+              ]
+            }
+          ]
+        },
+        "at": "2026-12-03T09:00:00Z",
+        "stack": "sql",
+        "scene_data": {
+          "facts": [
+            "原题要求按门店给订单做组内连续编号",
+            "原答案使用 GROUP BY store ORDER BY total"
+          ],
+          "inferences": [
+            "把分组聚合与窗口分区混为一谈（推断，依据原答案与题目要求）"
+          ],
+          "unknowns": [
+            "当时是否考虑过 ROW_NUMBER，用户未说明"
+          ],
+          "uncertain": [],
+          "detail": {
+            "title": "窗口函数",
+            "tags": [
+              "SQL",
+              "笔试错题",
+              "窗口函数"
+            ],
+            "core": "窗口函数在不折叠结果行的前提下，对与当前行相关的一组行做计算。PARTITION BY 划分窗口，ORDER BY 定义窗口内顺序。",
+            "sections": [
+              {
+                "title": "原题与当时的思路",
+                "body": "题目：按门店给订单排名（组内连续编号）。原答案写了 GROUP BY store ORDER BY total，行数被折叠。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "错误发生在哪一步",
+                "body": "把「分组聚合」当成「分组内编号」，没有区分 GROUP BY 折叠行与 OVER 保留行。",
+                "anchor": "sec-2"
+              },
+              {
+                "title": "正确原理",
+                "body": "ROW_NUMBER() OVER (PARTITION BY store ORDER BY created_at) 为每笔订单生成组内序号。",
+                "anchor": "sec-3"
+              },
+              {
+                "title": "如何避免再犯",
+                "body": "先判断结果行数是否要与明细一致；需要明细就用窗口，需要汇总才用 GROUP BY。",
+                "anchor": "sec-4"
+              }
+            ],
+            "followups": [
+              "ROW_NUMBER、RANK、DENSE_RANK 的区别？",
+              "窗口函数能否出现在 WHERE 中？"
+            ]
+          },
+          "sources": [],
+          "fields": {
+            "question": "按门店给订单排名（组内连续编号）",
+            "thinking": "把窗口函数当成 GROUP BY 写",
+            "failing_step": "混淆分组聚合与窗口分区，结果行数被折叠",
+            "root_cause_candidates": [
+              "不清楚 GROUP BY 折叠行",
+              "不清楚 OVER 保留明细行"
+            ],
+            "confirmed_cause": "implementation_error",
+            "correct_principle": "窗口函数在保留明细行的前提下做组内计算。",
+            "prerequisites": [
+              "聚合与 GROUP BY",
+              "OVER / PARTITION BY 语义"
+            ],
+            "prevention": "写题前先判断输出行数是否要与明细一致。",
+            "transfer_check": "换成「每个部门薪水前两名」的样表，写出查询并说明行数。"
+          },
+          "display_date": "2026-12-03",
+          "timeline_title": "SQL 笔试错题",
+          "footer": {
+            "primary": "错因: 分组与窗口函数混淆",
+            "secondary": "下次复习: 12-06"
+          },
+          "stack": "sql",
+          "verification": "confirmed",
+          "related": [
+            "notes-python-1130"
+          ],
+          "layout_kind": "concept",
+          "prompt_runs": [],
+          "view": {
+            "kind": "concept"
+          }
+        }
+      },
+      "notes-mysql-1205": {
+        "id": "notes-mysql-1205",
+        "title": "MySQL 索引原理",
+        "source": "MySQL 官方文档 InnoDB 章节等",
+        "scene": "learning",
+        "sections": [
+          {
+            "key": "mysql-btree",
+            "label": "B+ 树索引",
+            "relation": "InnoDB 以 B+ 树组织索引：非叶子节点只存键，叶子节点按键有序并用链表相连。",
+            "condition": "讨论 InnoDB 聚簇索引；哈希索引、全文索引与自适应哈希不在本条范围内。",
+            "cue": "不看资料，说出 InnoDB 为什么用 B+ 树做索引，以及最左前缀原则为什么成立。",
+            "answer": "B+ 树非叶子节点只存键，扇出高、树高低，单次查询磁盘 I/O 少；叶子节点有序链表支持范围扫描。联合索引按定义顺序排序，因此查询条件必须从最左列开始连续匹配。",
+            "summary": "InnoDB 以 B+ 树组织索引：非叶子节点只存键，叶子节点按键有序并用链表相连。",
+            "excerpt": "MySQL 官方文档 InnoDB 章节等",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "B+ 树索引 的关键关系是什么？",
+          "root": "root",
+          "focus": "e1",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "B+ 树索引"
+            },
+            {
+              "id": "n1",
+              "label": "索引结构"
+            },
+            {
+              "id": "n2",
+              "label": "索引类型"
+            },
+            {
+              "id": "n3",
+              "label": "联合索引"
+            },
+            {
+              "id": "n4",
+              "label": "查询优化"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "kind": "contains",
+              "from": "root",
+              "to": "n1",
+              "concept_key": "mysql-btree",
+              "label": "B+ 树索引 → 索引结构",
+              "excerpt": "MySQL 官方文档 InnoDB 章节等",
+              "causes": [],
+              "practice": {
+                "prompt": "不看资料，说出 InnoDB 为什么用 B+ 树做索引，以及最左前缀原则为什么成立。",
+                "answer": "B+ 树非叶子节点只存键，扇出高、树高低，单次查询磁盘 I/O 少；叶子节点有序链表支持范围扫描。联合索引按定义顺序排序，因此查询条件必须从最左列开始连续匹配。",
+                "context": "先遮住答案，用自己的话补全这条关系。",
+                "hint": "回想这条规则在什么条件下成立，以及一个反例。",
+                "transfer": {
+                  "prompt": "换一个业务场景，这条规则还成立吗？说出判断依据。",
+                  "answer": "B+ 树非叶子节点只存键，扇出高、树高低，单次查询磁盘 I/O 少；叶子节点有序链表支持范围扫描。联合索引按定义顺序排序，因此查询条件必须从最左列开始连续匹配。"
+                }
+              },
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "MySQL 官方文档 · InnoDB 索引"
+              ]
+            },
+            {
+              "id": "e2",
+              "kind": "contains",
+              "from": "root",
+              "to": "n2",
+              "concept_key": "mysql-btree",
+              "label": "B+ 树索引 → 索引类型",
+              "excerpt": "MySQL 官方文档 InnoDB 章节等",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "MySQL 官方文档 · InnoDB 索引"
+              ]
+            },
+            {
+              "id": "e3",
+              "kind": "contains",
+              "from": "root",
+              "to": "n3",
+              "concept_key": "mysql-btree",
+              "label": "B+ 树索引 → 联合索引",
+              "excerpt": "MySQL 官方文档 InnoDB 章节等",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "MySQL 官方文档 · InnoDB 索引"
+              ]
+            },
+            {
+              "id": "e4",
+              "kind": "contains",
+              "from": "root",
+              "to": "n4",
+              "concept_key": "mysql-btree",
+              "label": "B+ 树索引 → 查询优化",
+              "excerpt": "MySQL 官方文档 InnoDB 章节等",
+              "causes": [],
+              "semantic": "compare",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "MySQL 官方文档 · InnoDB 索引"
+              ]
+            }
+          ]
+        },
+        "at": "2026-12-05T09:00:00Z",
+        "stack": "mysql",
+        "scene_data": {
+          "facts": [],
+          "inferences": [],
+          "unknowns": [],
+          "uncertain": [],
+          "detail": {
+            "title": "B+ 树索引",
+            "tags": [
+              "MySQL",
+              "索引",
+              "核心原理"
+            ],
+            "core": "B+ 树是一种多路平衡查找树，MySQL InnoDB 使用 B+ 树作为索引的底层结构，能够高效支持范围查询和顺序访问。",
+            "sections": [
+              {
+                "title": "为什么使用 B+ 树",
+                "body": "磁盘按页读取。非叶子节点只存键和指针，单页能容纳更多键，扇出高、树高通常只有 3～4 层，点查询的 I/O 次数少；叶子层有序链表使范围扫描不必回到上层。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "结构与查找过程",
+                "body": "从根节点开始按键做二分比较，逐层下降到叶子页；聚簇索引叶子页直接存放整行，二级索引叶子页存放主键值，必要时回表。",
+                "anchor": "sec-2"
+              },
+              {
+                "title": "与 B 树的区别",
+                "body": "B 树每个节点都可能带数据记录，范围查询需要中序遍历；B+ 树数据集中在叶子层并用链表串起，范围与排序更友好。",
+                "anchor": "sec-3"
+              },
+              {
+                "title": "面试常见追问",
+                "body": "为什么不用哈希索引或红黑树？联合索引 (a,b,c) 在 WHERE b=? 时能否命中？回表是什么，覆盖索引如何避免？",
+                "anchor": "sec-4"
+              }
+            ],
+            "followups": [
+              "联合索引的最左前缀原则为什么成立？",
+              "为什么 InnoDB 推荐自增主键？",
+              "什么时候会放弃索引走全表扫描？"
+            ]
+          },
+          "sources": [
+            {
+              "title": "MySQL 官方文档 · InnoDB 索引",
+              "url": "",
+              "note": "演示占位：实际链接需经 link_verifier 验真后写入",
+              "quote": ""
+            }
+          ],
+          "fields": {
+            "goals": [
+              "理解 B+ 树索引结构",
+              "能解释最左前缀原则"
+            ],
+            "prerequisites": [
+              "磁盘页与局部性",
+              "二叉查找树"
+            ]
+          },
+          "display_date": "2026-12-05",
+          "timeline_title": "MySQL 索引学习",
+          "footer": {
+            "primary": "来源: MySQL 官方文档等",
+            "secondary": "下次复习: 12-10"
+          },
+          "stack": "mysql",
+          "verification": "confirmed",
+          "related": [
+            "notes-python-1130"
+          ],
+          "layout_kind": "concept",
+          "prompt_runs": [],
+          "view": {
+            "kind": "concept"
+          }
+        }
+      },
+      "notes-review-1208": {
+        "id": "notes-review-1208",
+        "title": "第二次面试复盘",
+        "source": "本人面试复盘（演示数据）",
+        "scene": "interview_review",
+        "sections": [
+          {
+            "key": "project-tech",
+            "label": "项目与技术",
+            "relation": "面试追问沿「业务问题 → 技术选型 → 关键实现 → 约束取舍」展开，回答需给出可核对的依据。",
+            "condition": "仅记录用户口述过的内容；未提供的实验数据与量化成果留空。",
+            "cue": "用一分钟讲清项目的业务问题、你负责的部分和一次关键取舍。",
+            "answer": "先说业务问题和约束，再说个人负责的模块与选型理由，最后给出可核对的验证方式与未解决的问题。",
+            "summary": "面试追问沿「业务问题 → 技术选型 → 关键实现 → 约束取舍」展开，回答需给出可核对的依据。",
+            "excerpt": "本人面试复盘（演示数据）",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "项目与技术 的关键关系是什么？",
+          "root": "root",
+          "focus": "e1",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "项目与技术"
+            },
+            {
+              "id": "n1",
+              "label": "项目背景"
+            },
+            {
+              "id": "n2",
+              "label": "技术选型"
+            },
+            {
+              "id": "n3",
+              "label": "关键实现"
+            },
+            {
+              "id": "n4",
+              "label": "面试追问"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "kind": "contains",
+              "from": "root",
+              "to": "n1",
+              "concept_key": "project-tech",
+              "label": "项目与技术 → 项目背景",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "practice": {
+                "prompt": "用一分钟讲清项目的业务问题、你负责的部分和一次关键取舍。",
+                "answer": "先说业务问题和约束，再说个人负责的模块与选型理由，最后给出可核对的验证方式与未解决的问题。",
+                "context": "先遮住答案，用自己的话补全这条关系。",
+                "hint": "回想这条规则在什么条件下成立，以及一个反例。",
+                "transfer": {
+                  "prompt": "换一个业务场景，这条规则还成立吗？说出判断依据。",
+                  "answer": "先说业务问题和约束，再说个人负责的模块与选型理由，最后给出可核对的验证方式与未解决的问题。"
+                }
+              },
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e2",
+              "kind": "contains",
+              "from": "root",
+              "to": "n2",
+              "concept_key": "project-tech",
+              "label": "项目与技术 → 技术选型",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e3",
+              "kind": "contains",
+              "from": "root",
+              "to": "n3",
+              "concept_key": "project-tech",
+              "label": "项目与技术 → 关键实现",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            },
+            {
+              "id": "e4",
+              "kind": "contains",
+              "from": "root",
+              "to": "n4",
+              "concept_key": "project-tech",
+              "label": "项目与技术 → 面试追问",
+              "excerpt": "本人面试复盘（演示数据）",
+              "causes": [],
+              "semantic": "evidence",
+              "evidence_level": "verified",
+              "confirmed": true,
+              "source_refs": [
+                "用户口述的项目材料"
+              ]
+            }
+          ]
+        },
+        "at": "2026-12-08T09:00:00Z",
+        "stack": "interview",
+        "scene_data": {
+          "facts": [
+            "用户描述「部分回答较好」",
+            "被追问项目实现与高并发相关知识"
+          ],
+          "inferences": [
+            "高并发相关知识可能需要补充（推断，待用户确认）"
+          ],
+          "unknowns": [
+            "面试结果未公布；外部因素（岗位变动、招聘竞争）未知，不据此判定能力"
+          ],
+          "uncertain": [],
+          "detail": {
+            "title": "项目与技术",
+            "tags": [
+              "面试",
+              "项目经历",
+              "追问"
+            ],
+            "core": "第二次技术面试围绕项目背景、技术选型、关键实现与约束取舍展开。部分问题回答较好，高并发相关知识被追问后暴露出准备不足。",
+            "sections": [
+              {
+                "title": "项目背景",
+                "body": "用户口述的电商推荐项目；此处只保留用户确认过的描述。",
+                "anchor": "sec-1"
+              },
+              {
+                "title": "技术选型",
+                "body": "追问集中在为什么选该方案、替代方案与约束。未提供的对比数据不补写。",
+                "anchor": "sec-2"
+              },
+              {
+                "title": "关键实现",
+                "body": "面试官要求解释实现细节，用户表示解释不够清楚。",
+                "anchor": "sec-3"
+              },
+              {
+                "title": "面试追问",
+                "body": "高并发下的缓存一致性、限流与降级、如何压测并说明瓶颈。",
+                "anchor": "sec-4"
+              }
+            ],
+            "followups": [
+              "如果 QPS 提升 10 倍，第一个瓶颈在哪？",
+              "选型时放弃了什么？",
+              "你怎么验证改动有效？"
+            ]
+          },
+          "sources": [],
+          "fields": {
+            "questions": [
+              "为什么这样设计技术选型？",
+              "高并发下如何保证一致性？"
+            ],
+            "difficulties": [
+              "项目实现细节解释不清",
+              "高并发相关知识"
+            ],
+            "outcome": {
+              "result": "未公布",
+              "attribution": "undetermined",
+              "note": "仅复盘具体卡点，不对整体能力下结论。"
+            }
+          },
+          "display_date": "2026-12-08",
+          "timeline_title": "第二次面试复盘",
+          "footer": {
+            "primary": "结果: 部分回答较好",
+            "secondary": "后续: 补充高并发相关知识"
+          },
+          "stack": "interview",
+          "verification": "confirmed",
+          "related": [
+            "notes-sql-1203",
+            "notes-mysql-1205"
+          ],
+          "layout_kind": "attribution",
+          "prompt_runs": [],
+          "view": {
+            "kind": "attribution",
+            "facts": [
+              "被问到索引与窗口函数",
+              "项目量化指标没答全"
+            ],
+            "external_note": "一次面试失败可能受岗位竞争、JD 变动等外部因素影响，不等于能力不足",
+            "branches": [
+              {
+                "label": "索引原理缺口",
+                "state": "candidate",
+                "note": "B+ 树扇出与回表没说清"
+              },
+              {
+                "label": "表达组织",
+                "state": "candidate",
+                "note": "答得散，没有先给结论"
+              },
+              {
+                "label": "项目量化缺失",
+                "state": "confirmed",
+                "note": "压测数据确实没准备（用户已确认）"
+              },
+              {
+                "label": "外部因素",
+                "state": "external",
+                "note": "HC 是否变动、竞争者情况均未知"
+              }
+            ]
+          }
+        }
+      },
+      "notes-jd-1118": {
+        "id": "notes-jd-1118",
+        "title": "数据分析实习 · JD 差距",
+        "source": "岗位 JD 原文（演示虚构）",
+        "scene": "jd",
+        "sections": [
+          {
+            "label": "窗口函数",
+            "relation": "编写组内排序与汇总 SQL",
+            "condition": "适用条件待补充",
+            "cue": "窗口函数和 GROUP BY 的区别是什么？",
+            "answer": "窗口函数不折叠行",
+            "summary": "编写组内排序与汇总 SQL",
+            "excerpt": "岗位 JD 原文（演示虚构）",
+            "key": "jd-window",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "岗位能力要求 的关键关系是什么？",
+          "root": "root",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "岗位能力要求",
+              "body": ""
+            },
+            {
+              "id": "node-1",
+              "label": "窗口函数",
+              "body": ""
+            }
+          ],
+          "edges": [
+            {
+              "id": "edge-1",
+              "kind": "contains",
+              "from": "root",
+              "to": "node-1",
+              "concept_key": "jd-window",
+              "causes": [],
+              "label": "编写组内排序与汇总 SQL",
+              "excerpt": "岗位 JD 原文（演示虚构）",
+              "locator": "",
+              "condition": "",
+              "formula": "",
+              "example": "",
+              "counterexample": "",
+              "semantic": "evidence",
+              "evidence_level": "self_report",
+              "confirmed": true,
+              "practice": {
+                "prompt": "窗口函数和 GROUP BY 的区别是什么？",
+                "answer": "窗口函数不折叠行",
+                "context": "",
+                "hint": ""
+              }
+            }
+          ],
+          "focus": "edge-1"
+        },
+        "scene_data": {
+          "layout_kind": "gap_board",
+          "view": {
+            "kind": "gap_board",
+            "rows": [
+              {
+                "name": "SQL 窗口函数",
+                "state": "thin",
+                "evidence": "self_report",
+                "quote": "编写组内排序与汇总 SQL"
+              },
+              {
+                "name": "MySQL 索引优化",
+                "state": "gap",
+                "evidence": "none",
+                "quote": "理解索引结构并能解释查询计划"
+              },
+              {
+                "name": "指标口径一致性",
+                "state": "covered",
+                "evidence": "exercise",
+                "quote": "汇总口径一致的报表指标"
+              }
+            ]
+          },
+          "prompt_runs": [],
+          "facts": [
+            "JD 原文明确要求组内排序与汇总 SQL"
+          ],
+          "inferences": [],
+          "unknowns": [
+            "团队实际用的数据库版本"
+          ],
+          "uncertain": [],
+          "detail": {
+            "title": "岗位能力要求",
+            "tags": [
+              "岗位能力要求"
+            ],
+            "core": "",
+            "sections": [],
+            "followups": []
+          },
+          "sources": [],
+          "fields": {},
+          "display_date": "2026-11-18",
+          "timeline_title": "数据分析实习 · JD ",
+          "footer": {
+            "primary": "来源: 岗位 JD 原文",
+            "secondary": "三态差距 · 自评≠实操"
+          },
+          "related": [],
+          "stack": "JD",
+          "verification": "unconfirmed"
+        },
+        "verification": "unconfirmed",
+        "at": "2026-11-18T09:00:00Z"
+      },
+      "notes-prep-1124": {
+        "id": "notes-prep-1124",
+        "title": "面试前备战 · 数据分析实习",
+        "source": "JD 原文 + 历史卡聚合（演示虚构）",
+        "scene": "jd",
+        "sections": [
+          {
+            "label": "B+ 树",
+            "relation": "预测追问挂到 B+ 树知识键",
+            "condition": "适用条件待补充",
+            "cue": "为什么 B+ 树比 B 树更适合数据库索引？",
+            "answer": "非叶节点不存数据行，扇出更高",
+            "summary": "预测追问挂到 B+ 树知识键",
+            "excerpt": "JD 原文 + 历史卡聚合（演示虚构）",
+            "key": "mysql-btree",
+            "minutes": 4,
+            "priority": 3
+          }
+        ],
+        "approved": true,
+        "graph": {
+          "question": "面试前备战 的关键关系是什么？",
+          "root": "root",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "面试前备战",
+              "body": ""
+            },
+            {
+              "id": "node-1",
+              "label": "B+ 树",
+              "body": ""
+            }
+          ],
+          "edges": [
+            {
+              "id": "edge-1",
+              "kind": "contains",
+              "from": "root",
+              "to": "node-1",
+              "concept_key": "mysql-btree",
+              "causes": [],
+              "label": "预测追问挂到 B+ 树知识键",
+              "excerpt": "JD 原文 + 历史卡聚合（演示虚构）",
+              "locator": "",
+              "condition": "",
+              "formula": "",
+              "example": "",
+              "counterexample": "",
+              "semantic": "probe",
+              "evidence_level": "unverified",
+              "confirmed": true,
+              "practice": {
+                "prompt": "为什么 B+ 树比 B 树更适合数据库索引？",
+                "answer": "非叶节点不存数据行，扇出更高",
+                "context": "",
+                "hint": ""
+              },
+              "source_refs": [
+                "MySQL 官方文档 · InnoDB 索引"
+              ]
+            }
+          ],
+          "focus": "edge-1"
+        },
+        "scene_data": {
+          "layout_kind": "prep_board",
+          "view": {
+            "kind": "prep_board",
+            "probes": [
+              {
+                "depth": 1,
+                "text": "讲一下你项目里的索引设计",
+                "key": "mysql-btree"
+              },
+              {
+                "depth": 2,
+                "text": "为什么用 B+ 树而不是 B 树？",
+                "key": "mysql-btree"
+              },
+              {
+                "depth": 3,
+                "text": "范围查询时回表代价怎么估？",
+                "key": "mysql-btree"
+              }
+            ],
+            "interview_date": "2026-11-30",
+            "today": [
+              "重做 SQL 窗口函数错题的延迟变式",
+              "口述 B+ 树三层结构，不看笔记",
+              "把项目压测指标补进出口述稿"
+            ],
+            "assumption": "基于 JD 原文的推理假设，非真题，不代表真实考察范围"
+          },
+          "prompt_runs": [],
+          "facts": [
+            "面试定在 11-30",
+            "已积累 3 张相关历史卡"
+          ],
+          "inferences": [
+            "B+ 树可能被追问到扇出与范围查询"
+          ],
+          "unknowns": [
+            "真实考察范围、面试官偏好"
+          ],
+          "uncertain": [],
+          "detail": {
+            "title": "面试前备战",
+            "tags": [
+              "面试前备战"
+            ],
+            "core": "",
+            "sections": [],
+            "followups": []
+          },
+          "sources": [],
+          "fields": {},
+          "display_date": "2026-11-24",
+          "timeline_title": "面试前备战 · 数据分析",
+          "footer": {
+            "primary": "面试倒计时 6 天",
+            "secondary": "推理假设 · 非真题"
+          },
+          "related": [
+            "notes-jd-1118",
+            "notes-mysql-1205"
+          ],
+          "stack": "interview",
+          "verification": "unconfirmed"
+        },
+        "verification": "unconfirmed",
+        "at": "2026-11-24T09:00:00Z"
+      }
+    },
+    "mistakes": {
+      "historic-mean": {
+        "id": "historic-mean",
+        "concept_key": "grouped-mean",
+        "cause": "unweighted_mean",
+        "question": "两家门店合起来的客单价是多少？",
+        "response": "60 元",
+        "reasoning": "我把 100 和 20 直接平均了。",
+        "evidence": "原题给 A 店 10 单、B 店 90 单。",
+        "state": "open",
+        "at": "2026-11-20T08:10:00Z",
+        "confirmed": true
+      },
+      "mistake-python-1130": {
+        "id": "mistake-python-1130",
+        "concept_key": "python-copy",
+        "cause": "concept_confusion",
+        "question": "浅拷贝与深拷贝的区别是什么？",
+        "response": "浅拷贝复制值，深拷贝复制对象",
+        "reasoning": "把拷贝当成复制值来讲",
+        "evidence": "copy() 只复制外层容器，内层仍共享",
+        "state": "open",
+        "confirmed": true,
+        "at": "2026-11-23T11:00:00Z",
+        "sequence": 6,
+        "cause_label": "把浅拷贝与深拷贝的含义混淆",
+        "observations": {
+          "facts": [],
+          "inferences": [],
+          "unknowns": []
+        },
+        "evidence_level": "confirmed"
+      },
+      "mistake-sql-1203": {
+        "id": "mistake-sql-1203",
+        "concept_key": "sql-window",
+        "cause": "implementation_error",
+        "question": "按门店给订单排名（组内连续编号）",
+        "response": "GROUP BY store ORDER BY total",
+        "reasoning": "把窗口函数当成 GROUP BY 写，行数被折叠",
+        "evidence": "GROUP BY 折叠行，窗口函数保留行数",
+        "state": "open",
+        "confirmed": true,
+        "at": "2026-11-26T09:30:00Z",
+        "sequence": 7,
+        "cause_label": "把窗口函数写成 GROUP BY，行数被折叠",
+        "observations": {
+          "facts": [],
+          "inferences": [],
+          "unknowns": []
+        },
+        "evidence_level": "confirmed"
+      }
+    },
+    "jobs": {
+      "demo-data-intern": {
+        "id": "demo-data-intern",
+        "title": "数据分析实习生",
+        "text": "数据分析实习生：维护经营报表；能使用 SQL 校验业务指标口径、排查客单价异常；协助撰写数据分析周报。",
+        "mappings": [
+          {
+            "task_id": "report-average-order-value",
+            "matched_source_term": "指标口径"
+          }
+        ],
+        "at": "2026-11-30T08:36:00Z"
+      }
+    },
+    "active_job": "demo-data-intern",
+    "reviews": [
+      {
+        "concept_key": "python-copy",
+        "exercise_id": "notes-python-1130",
+        "response": "赋值复制引用，浅拷贝复制外层，深拷贝递归复制全部",
+        "source": "本人面试复盘",
+        "status": "self_report_without_hint",
+        "timing": "immediate",
+        "at": "2026-11-30T08:36:00Z",
+        "sequence": 11
+      },
+      {
+        "concept_key": "sql-window",
+        "exercise_id": "notes-sql-1203",
+        "response": "ROW_NUMBER() OVER (PARTITION BY 分组列 ORDER BY 排序列)",
+        "source": "笔试错题复盘",
+        "status": "self_report_with_hint",
+        "timing": "immediate",
+        "at": "2026-11-30T08:36:00Z",
+        "sequence": 12
+      },
+      {
+        "concept_key": "mysql-btree",
+        "exercise_id": "notes-mysql-1205",
+        "response": "叶子节点有序成链，范围查询高效",
+        "source": "MySQL 官方文档 InnoDB 章节",
+        "status": "self_report_without_hint",
+        "timing": "immediate",
+        "at": "2026-11-30T08:36:00Z",
+        "sequence": 13
+      }
+    ],
+    "attempts": [
+      {
+        "id": "seed-task",
+        "job_id": "demo-data-intern",
+        "task_id": "report-average-order-value",
+        "title": "修复经营报表的整体客单价",
+        "sql": "SELECT SUM(total_revenue) * 1.0 / NULLIF(SUM(order_count), 0) FROM store_metrics",
+        "explanation": "总收入除以订单总数",
+        "passed": true,
+        "cases": [
+          {
+            "id": "normal",
+            "label": "常规样表",
+            "expected": 70,
+            "actual": 70.0,
+            "baseline": 70.0,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "A",
+                800,
+                10
+              ],
+              [
+                "B",
+                600,
+                10
+              ]
+            ]
+          },
+          {
+            "id": "skewed",
+            "label": "订单量悬殊",
+            "expected": 28,
+            "actual": 28.0,
+            "baseline": 60.0,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "A",
+                1000,
+                10
+              ],
+              [
+                "B",
+                1800,
+                90
+              ]
+            ]
+          },
+          {
+            "id": "empty",
+            "label": "无订单",
+            "expected": null,
+            "actual": null,
+            "baseline": null,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "A",
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "single-active",
+            "label": "只有一家门店有订单",
+            "expected": 90,
+            "actual": 90.0,
+            "baseline": 90.0,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "A",
+                0,
+                0
+              ],
+              [
+                "B",
+                270,
+                3
+              ]
+            ]
+          },
+          {
+            "id": "fractional",
+            "label": "金额与非整数均值",
+            "expected": 41.55,
+            "actual": 41.55,
+            "baseline": 37.33333333333333,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "A",
+                175.25,
+                3
+              ],
+              [
+                "B",
+                32.5,
+                2
+              ]
+            ]
+          },
+          {
+            "id": "variation",
+            "label": "随提交变化的样表",
+            "expected": 32.05263157894737,
+            "actual": 32.05263157894737,
+            "baseline": 42.0,
+            "passed": true,
+            "error": null,
+            "stores": [
+              [
+                "C",
+                1242,
+                18
+              ],
+              [
+                "D",
+                585,
+                39
+              ]
+            ]
+          }
+        ],
+        "at": "2026-11-30T08:36:00Z",
+        "kind": "simulation_practice",
+        "sequence": 15,
+        "star": {
+          "situation": "在模拟经营报表中，整体客单价与手算结果存在差异。",
+          "task": "修订整体客单价汇总口径。",
+          "action": "提交修订查询，并记录所用口径：总收入除以订单总数",
+          "result": "在模拟数据上通过 6 项验收。"
+        }
+      }
+    ],
+    "events": {
+      "seed-project": {
+        "action": "stitch_note",
+        "payload": {
+          "id": "notes-project-1126",
+          "title": "电商推荐项目梳理",
+          "source": "本人项目复盘",
+          "scene": "project",
+          "approved": true,
+          "sections": [
+            {
+              "key": "project-tech",
+              "label": "怎样讲清这个项目的技术选型与个人贡献？",
+              "relation": "项目的技术选型与个人贡献可追溯到确定的架构决策",
+              "condition": "面试被追问项目细节时",
+              "cue": "怎样讲清这个项目的技术选型与个人贡献？",
+              "answer": "先说业务问题，再说选型约束，最后落到我的贡献和验证结果",
+              "summary": "电商推荐项目：业务问题、技术架构、个人贡献、关键决策",
+              "excerpt": "项目复盘记录：业务问题、架构、个人贡献"
+            }
+          ],
+          "graph": {
+            "question": "电商推荐项目梳理",
+            "root": "root",
+            "nodes": [
+              {
+                "id": "root",
+                "label": "电商推荐项目",
+                "body": "电商推荐项目：业务问题、技术架构、个人贡献、关键决策"
+              },
+              {
+                "id": "node-1",
+                "label": "业务问题"
+              },
+              {
+                "id": "node-2",
+                "label": "技术架构"
+              },
+              {
+                "id": "node-3",
+                "label": "个人贡献"
+              },
+              {
+                "id": "node-4",
+                "label": "关键决策"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e-node-1",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-1",
+                "concept_key": "project-tech",
+                "label": "业务问题",
+                "excerpt": "推荐点击率低，需要个性化排序",
+                "practice": {
+                  "prompt": "这个项目解决了什么业务问题？",
+                  "answer": "推荐点击率低，需要个性化排序",
+                  "context": "推荐点击率低，需要个性化排序"
+                }
+              },
+              {
+                "id": "e-node-2",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-2",
+                "concept_key": "project-tech",
+                "label": "技术架构",
+                "excerpt": "Spark 离线特征 + Redis 在线打分",
+                "practice": {
+                  "prompt": "项目的整体架构怎么分层？",
+                  "answer": "Spark 离线特征 + Redis 在线打分",
+                  "context": "Spark 离线特征 + Redis 在线打分"
+                }
+              },
+              {
+                "id": "e-node-3",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-3",
+                "concept_key": "project-tech",
+                "label": "个人贡献",
+                "excerpt": "负责特征工程与排序特征上线",
+                "practice": {
+                  "prompt": "你个人负责哪一块？",
+                  "answer": "负责特征工程与排序特征上线",
+                  "context": "负责特征工程与排序特征上线"
+                }
+              },
+              {
+                "id": "e-node-4",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-4",
+                "concept_key": "project-tech",
+                "label": "关键决策",
+                "excerpt": "以离线特征折中实时性与成本",
+                "practice": {
+                  "prompt": "哪个决策最值得讲？",
+                  "answer": "以离线特征折中实时性与成本",
+                  "context": "以离线特征折中实时性与成本"
+                }
+              }
+            ]
+          },
+          "request_id": "seed-project"
+        },
+        "at": "2026-11-30T08:36:00Z",
+        "result": {
+          "status": "ok",
+          "note_id": "notes-project-1126",
+          "sections": [
+            {
+              "label": "怎样讲清这个项目的技术选型与个人贡献？",
+              "relation": "项目的技术选型与个人贡献可追溯到确定的架构决策",
+              "condition": "面试被追问项目细节时",
+              "cue": "怎样讲清这个项目的技术选型与个人贡献？",
+              "answer": "先说业务问题，再说选型约束，最后落到我的贡献和验证结果",
+              "summary": "电商推荐项目：业务问题、技术架构、个人贡献、关键决策",
+              "excerpt": "项目复盘记录：业务问题、架构、个人贡献",
+              "key": "project-tech",
+              "minutes": 4,
+              "priority": 3
+            }
+          ],
+          "alerts": [],
+          "map_layout": "hierarchy",
+          "focus_edge_id": "e-node-1",
+          "focus_mistake_id": null,
+          "candidate_mistake_ids": [],
+          "revision": 1
+        }
+      },
+      "seed-python": {
+        "action": "stitch_note",
+        "payload": {
+          "id": "notes-python-1130",
+          "title": "Python 面试复盘 · 对象与拷贝",
+          "source": "本人面试复盘",
+          "scene": "interview_review",
+          "approved": true,
+          "sections": [
+            {
+              "key": "python-copy",
+              "label": "Python 里赋值、浅拷贝、深拷贝分别发生什么？",
+              "relation": "Python 对象引用与拷贝行为由赋值、切片与构造方式共同决定",
+              "condition": "判断两个名字是否指向同一对象时",
+              "cue": "Python 里赋值、浅拷贝、深拷贝分别发生什么？",
+              "answer": "赋值复制引用；浅拷贝复制外层容器；深拷贝递归复制全部对象",
+              "summary": "面试被问浅拷贝与深拷贝的区别，答成了复制值",
+              "excerpt": "面试复盘：对象引用、浅拷贝、深拷贝"
+            }
+          ],
+          "graph": {
+            "question": "Python 面试复盘 · 对象与拷贝",
+            "root": "root",
+            "nodes": [
+              {
+                "id": "root",
+                "label": "对象与拷贝",
+                "body": "面试被问浅拷贝与深拷贝的区别，答成了复制值"
+              },
+              {
+                "id": "node-1",
+                "label": "对象引用"
+              },
+              {
+                "id": "node-2",
+                "label": "浅拷贝"
+              },
+              {
+                "id": "node-3",
+                "label": "深拷贝"
+              },
+              {
+                "id": "node-4",
+                "label": "常见面试追问"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e-node-1",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-1",
+                "concept_key": "python-copy",
+                "label": "对象引用",
+                "excerpt": "赋值只复制引用，两个名字指向同一对象",
+                "practice": {
+                  "prompt": "赋值做了什么？",
+                  "answer": "赋值只复制引用",
+                  "context": "赋值只复制引用，两个名字指向同一对象"
+                }
+              },
+              {
+                "id": "e-node-2",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-2",
+                "concept_key": "python-copy",
+                "label": "浅拷贝",
+                "excerpt": "copy() 复制外层容器，内层仍共享",
+                "practice": {
+                  "prompt": "浅拷贝复制到哪里为止？",
+                  "answer": "复制外层容器，内层仍共享",
+                  "context": "copy() 复制外层容器，内层仍共享"
+                }
+              },
+              {
+                "id": "e-node-3",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-3",
+                "concept_key": "python-copy",
+                "label": "深拷贝",
+                "excerpt": "deepcopy() 递归复制全部对象",
+                "practice": {
+                  "prompt": "深拷贝递归到哪里？",
+                  "answer": "递归复制全部对象",
+                  "context": "deepcopy() 递归复制全部对象"
+                }
+              },
+              {
+                "id": "e-node-4",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-4",
+                "concept_key": "python-copy",
+                "label": "常见面试追问",
+                "excerpt": "可变默认参数与 is 判断常被追问",
+                "practice": {
+                  "prompt": "面试常追问什么？",
+                  "answer": "可变默认参数与 is 判断",
+                  "context": "可变默认参数与 is 判断常被追问"
+                }
+              }
+            ]
+          },
+          "request_id": "seed-python"
+        },
+        "at": "2026-11-30T08:36:00Z",
+        "result": {
+          "status": "ok",
+          "note_id": "notes-python-1130",
+          "sections": [
+            {
+              "label": "Python 里赋值、浅拷贝、深拷贝分别发生什么？",
+              "relation": "Python 对象引用与拷贝行为由赋值、切片与构造方式共同决定",
+              "condition": "判断两个名字是否指向同一对象时",
+              "cue": "Python 里赋值、浅拷贝、深拷贝分别发生什么？",
+              "answer": "赋值复制引用；浅拷贝复制外层容器；深拷贝递归复制全部对象",
+              "summary": "面试被问浅拷贝与深拷贝的区别，答成了复制值",
+              "excerpt": "面试复盘：对象引用、浅拷贝、深拷贝",
+              "key": "python-copy",
+              "minutes": 4,
+              "priority": 3
+            }
+          ],
+          "alerts": [],
+          "map_layout": "hierarchy",
+          "focus_edge_id": "e-node-1",
+          "focus_mistake_id": null,
+          "candidate_mistake_ids": [],
+          "revision": 2
+        }
+      },
+      "seed-sql": {
+        "action": "stitch_note",
+        "payload": {
+          "id": "notes-sql-1203",
+          "title": "SQL 笔试错题 · 窗口函数",
+          "source": "笔试错题复盘",
+          "scene": "exam_mistake",
+          "approved": true,
+          "sections": [
+            {
+              "key": "sql-window",
+              "label": "窗口函数怎么给每组排序并编号？",
+              "relation": "窗口函数先按 PARTITION BY 分区，再在组内按 ORDER BY 排序计算",
+              "condition": "需要组内排名或组内聚合又不折叠行数时",
+              "cue": "窗口函数怎么给每组排序并编号？",
+              "answer": "ROW_NUMBER() OVER (PARTITION BY 分组列 ORDER BY 排序列)",
+              "summary": "笔试时把窗口函数当成 GROUP BY 写，行数被折叠",
+              "excerpt": "笔试错题：窗口函数"
+            }
+          ],
+          "graph": {
+            "question": "SQL 笔试错题 · 窗口函数",
+            "root": "root",
+            "nodes": [
+              {
+                "id": "root",
+                "label": "窗口函数",
+                "body": "笔试时把窗口函数当成 GROUP BY 写，行数被折叠"
+              },
+              {
+                "id": "node-1",
+                "label": "基本语法"
+              },
+              {
+                "id": "node-2",
+                "label": "常用函数"
+              },
+              {
+                "id": "node-3",
+                "label": "使用场景"
+              },
+              {
+                "id": "node-4",
+                "label": "易错点"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e-node-1",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-1",
+                "concept_key": "sql-window",
+                "label": "基本语法",
+                "excerpt": "OVER (PARTITION BY ... ORDER BY ...)",
+                "practice": {
+                  "prompt": "窗口函数基本语法是什么？",
+                  "answer": "OVER (PARTITION BY ... ORDER BY ...)",
+                  "context": "OVER (PARTITION BY ... ORDER BY ...)"
+                }
+              },
+              {
+                "id": "e-node-2",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-2",
+                "concept_key": "sql-window",
+                "label": "常用函数",
+                "excerpt": "ROW_NUMBER/RANK/DENSE_RANK/SUM OVER",
+                "practice": {
+                  "prompt": "常用窗口函数有哪些？",
+                  "answer": "ROW_NUMBER、RANK、DENSE_RANK、SUM OVER",
+                  "context": "ROW_NUMBER/RANK/DENSE_RANK/SUM OVER"
+                }
+              },
+              {
+                "id": "e-node-3",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-3",
+                "concept_key": "sql-window",
+                "label": "使用场景",
+                "excerpt": "组内排名、累计统计、去重取首行",
+                "practice": {
+                  "prompt": "什么场景用窗口函数？",
+                  "answer": "组内排名、累计统计、去重取首行",
+                  "context": "组内排名、累计统计、去重取首行"
+                }
+              },
+              {
+                "id": "e-node-4",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-4",
+                "concept_key": "sql-window",
+                "label": "易错点",
+                "excerpt": "GROUP BY 折叠行，窗口函数保留行数",
+                "practice": {
+                  "prompt": "窗口函数与 GROUP BY 的区别？",
+                  "answer": "GROUP BY 折叠行，窗口函数保留行数",
+                  "context": "GROUP BY 折叠行，窗口函数保留行数"
+                }
+              }
+            ]
+          },
+          "request_id": "seed-sql"
+        },
+        "at": "2026-11-30T08:36:00Z",
+        "result": {
+          "status": "ok",
+          "note_id": "notes-sql-1203",
+          "sections": [
+            {
+              "label": "窗口函数怎么给每组排序并编号？",
+              "relation": "窗口函数先按 PARTITION BY 分区，再在组内按 ORDER BY 排序计算",
+              "condition": "需要组内排名或组内聚合又不折叠行数时",
+              "cue": "窗口函数怎么给每组排序并编号？",
+              "answer": "ROW_NUMBER() OVER (PARTITION BY 分组列 ORDER BY 排序列)",
+              "summary": "笔试时把窗口函数当成 GROUP BY 写，行数被折叠",
+              "excerpt": "笔试错题：窗口函数",
+              "key": "sql-window",
+              "minutes": 4,
+              "priority": 3
+            }
+          ],
+          "alerts": [],
+          "map_layout": "hierarchy",
+          "focus_edge_id": "e-node-1",
+          "focus_mistake_id": null,
+          "candidate_mistake_ids": [],
+          "revision": 3
+        }
+      },
+      "seed-mysql": {
+        "action": "stitch_note",
+        "payload": {
+          "id": "notes-mysql-1205",
+          "title": "MySQL 索引原理学习",
+          "source": "MySQL 官方文档 InnoDB 章节",
+          "scene": "learning",
+          "approved": true,
+          "sections": [
+            {
+              "key": "mysql-btree",
+              "label": "MySQL 为什么用 B+ 树做索引？",
+              "relation": "InnoDB 用 B+ 树组织索引，叶子节点链表支持范围扫描",
+              "condition": "理解索引选择与最左前缀时",
+              "cue": "MySQL 为什么用 B+ 树做索引？",
+              "answer": "叶子节点有序成链，范围查询与顺序访问高效",
+              "summary": "学习笔记：InnoDB 索引结构",
+              "excerpt": "MySQL 官方文档 InnoDB 索引章节"
+            }
+          ],
+          "graph": {
+            "question": "MySQL 索引原理学习",
+            "root": "root",
+            "nodes": [
+              {
+                "id": "root",
+                "label": "MySQL 索引原理",
+                "body": "学习笔记：InnoDB 索引结构"
+              },
+              {
+                "id": "node-1",
+                "label": "索引结构"
+              },
+              {
+                "id": "node-2",
+                "label": "索引类型"
+              },
+              {
+                "id": "node-3",
+                "label": "联合索引"
+              },
+              {
+                "id": "node-4",
+                "label": "查询优化"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e-node-1",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-1",
+                "concept_key": "mysql-btree",
+                "label": "索引结构",
+                "excerpt": "B+ 树叶子节点有序且成链",
+                "practice": {
+                  "prompt": "B+ 树叶子节点什么样？",
+                  "answer": "叶子节点有序且成链",
+                  "context": "B+ 树叶子节点有序且成链"
+                }
+              },
+              {
+                "id": "e-node-2",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-2",
+                "concept_key": "mysql-btree",
+                "label": "索引类型",
+                "excerpt": "聚簇索引存整行，二级索引存主键",
+                "practice": {
+                  "prompt": "聚簇与二级索引差在哪？",
+                  "answer": "聚簇存整行，二级存主键",
+                  "context": "聚簇索引存整行，二级索引存主键"
+                }
+              },
+              {
+                "id": "e-node-3",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-3",
+                "concept_key": "mysql-btree",
+                "label": "联合索引",
+                "excerpt": "最左前缀原则：按列序匹配",
+                "practice": {
+                  "prompt": "联合索引怎么匹配？",
+                  "answer": "按最左前缀依次匹配",
+                  "context": "最左前缀原则：按列序匹配"
+                }
+              },
+              {
+                "id": "e-node-4",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-4",
+                "concept_key": "mysql-btree",
+                "label": "查询优化",
+                "excerpt": "覆盖索引避免回表",
+                "practice": {
+                  "prompt": "怎样避免回表？",
+                  "answer": "覆盖索引直接返回所需列",
+                  "context": "覆盖索引避免回表"
+                }
+              }
+            ]
+          },
+          "request_id": "seed-mysql"
+        },
+        "at": "2026-11-30T08:36:00Z",
+        "result": {
+          "status": "ok",
+          "note_id": "notes-mysql-1205",
+          "sections": [
+            {
+              "label": "MySQL 为什么用 B+ 树做索引？",
+              "relation": "InnoDB 用 B+ 树组织索引，叶子节点链表支持范围扫描",
+              "condition": "理解索引选择与最左前缀时",
+              "cue": "MySQL 为什么用 B+ 树做索引？",
+              "answer": "叶子节点有序成链，范围查询与顺序访问高效",
+              "summary": "学习笔记：InnoDB 索引结构",
+              "excerpt": "MySQL 官方文档 InnoDB 索引章节",
+              "key": "mysql-btree",
+              "minutes": 4,
+              "priority": 3
+            }
+          ],
+          "alerts": [],
+          "map_layout": "hierarchy",
+          "focus_edge_id": "e-node-1",
+          "focus_mistake_id": null,
+          "candidate_mistake_ids": [],
+          "revision": 4
+        }
+      },
+      "seed-review2": {
+        "action": "stitch_note",
+        "payload": {
+          "id": "notes-review-1208",
+          "title": "第二次技术面试复盘",
+          "source": "本人面试复盘",
+          "scene": "interview_review",
+          "approved": true,
+          "sections": [
+            {
+              "key": "mysql-btree",
+              "label": "MySQL 为什么用 B+ 树做索引？",
+              "relation": "InnoDB 用 B+ 树组织索引，叶子节点链表支持范围扫描",
+              "condition": "理解索引选择与最左前缀时",
+              "cue": "MySQL 为什么用 B+ 树做索引？",
+              "answer": "叶子节点有序成链，范围查询与顺序访问高效",
+              "summary": "第二次面试：索引与项目追问有进步，高并发仍需补",
+              "excerpt": "第二次面试复盘"
+            },
+            {
+              "key": "project-tech",
+              "label": "怎样讲清这个项目的技术选型与个人贡献？",
+              "relation": "项目的技术选型与个人贡献可追溯到确定的架构决策",
+              "condition": "面试被追问项目细节时",
+              "cue": "怎样讲清这个项目的技术选型与个人贡献？",
+              "answer": "先说业务问题，再说选型约束，最后落到我的贡献和验证结果",
+              "summary": "电商推荐项目：业务问题、技术架构、个人贡献、关键决策",
+              "excerpt": "项目复盘记录：业务问题、架构、个人贡献"
+            }
+          ],
+          "graph": {
+            "question": "第二次技术面试复盘",
+            "root": "root",
+            "nodes": [
+              {
+                "id": "root",
+                "label": "项目与技术",
+                "body": "第二次面试：索引与项目追问有进步，高并发仍需补"
+              },
+              {
+                "id": "node-1",
+                "label": "项目背景"
+              },
+              {
+                "id": "node-2",
+                "label": "技术选型"
+              },
+              {
+                "id": "node-3",
+                "label": "关键实现"
+              },
+              {
+                "id": "node-4",
+                "label": "面试追问"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e-node-1",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-1",
+                "concept_key": "project-tech",
+                "label": "项目背景",
+                "excerpt": "电商推荐项目，点击率优化",
+                "practice": {
+                  "prompt": "这次项目讲得怎么样？",
+                  "answer": "先业务后架构，讲清了贡献",
+                  "context": "电商推荐项目，点击率优化"
+                }
+              },
+              {
+                "id": "e-node-2",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-2",
+                "concept_key": "project-tech",
+                "label": "技术选型",
+                "excerpt": "离线特征折中实时性与成本",
+                "practice": {
+                  "prompt": "选型追问答上没？",
+                  "answer": "答上了成本与实时性权衡",
+                  "context": "离线特征折中实时性与成本"
+                }
+              },
+              {
+                "id": "e-node-3",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-3",
+                "concept_key": "mysql-btree",
+                "label": "关键实现",
+                "excerpt": "被追问联合索引与最左前缀",
+                "practice": {
+                  "prompt": "索引追问答上没？",
+                  "answer": "答上 B+ 树结构，最左前缀举例生涩",
+                  "context": "被追问联合索引与最左前缀"
+                }
+              },
+              {
+                "id": "e-node-4",
+                "kind": "contains",
+                "from": "root",
+                "to": "node-4",
+                "concept_key": "mysql-btree",
+                "label": "面试追问",
+                "excerpt": "高并发场景的索引失效与优化",
+                "practice": {
+                  "prompt": "下一步补什么？",
+                  "answer": "高并发场景的索引失效与优化",
+                  "context": "高并发场景的索引失效与优化"
+                }
+              }
+            ]
+          },
+          "request_id": "seed-review2"
+        },
+        "at": "2026-11-30T08:36:00Z",
+        "result": {
+          "status": "ok",
+          "note_id": "notes-review-1208",
+          "sections": [
+            {
+              "label": "MySQL 为什么用 B+ 树做索引？",
+              "relation": "InnoDB 用 B+ 树组织索引，叶子节点链表支持范围扫描",
+              "condition": "理解索引选择与最左前缀时",
+              "cue": "MySQL 为什么用 B+ 树做索引？",
+              "answer": "叶子节点有序成链，范围查询与顺序访问高效",
+              "summary": "第二次面试：索引与项目追问有进步，高并发仍需补",
+              "excerpt": "第二次面试复盘",
+              "key": "mysql-btree",
+              "minutes": 4,
+              "priority": 3
+            },
+            {
+              "label": "怎样讲清这个项目的技术选型与个人贡献？",
+              "relation": "项目的技术选型与个人贡献可追溯到确定的架构决策",
+              "condition": "面试被追问项目细节时",
+              "cue": "怎样讲清这个项目的技术选型与个人贡献？",
+              "answer": "先说业务问题，再说选型约束，最后落到我的贡献和验证结果",
+              "summary": "电商推荐项目：业务问题、技术架构、个人贡献、关键决策",
+              "excerpt": "项目复盘记录：业务问题、架构、个人贡献",
+              "key": "project-tech",
+              "minutes": 4,
+              "priority": 3
+            }
+          ],
+          "alerts": [],
+          "map_layout": "hierarchy",
+          "focus_edge_id": "e-node-1",
+          "focus_mistake_id": null,
+          "candidate_mistake_ids": [],
+          "revision": 5
+        }
+      },
+      "seed-mis-python": {
+        "action": "propagate_mistake",
+        "payload": {
+          "id": "mistake-python-1130",
+          "concept_key": "python-copy",
+          "cause": "other",
+          "question": "浅拷贝与深拷贝的区别是什么？",
+          "response": "浅拷贝复制值，深拷贝复制对象",
+          "reasoning": "把拷贝当成复制值来讲",
+          "evidence": "copy() 只复制外层容器，内层仍共享",
+          "confirmed": true,
+          "request_id": "seed-mis-python"
+        },
+        "at": "2026-11-30T08:36:00Z",
+        "result": {
+          "status": "ok",
+          "mistake_id": "mistake-python-1130",
+          "concept_key": "python-copy",
+          "affected_notes": [
+            "notes-python-1130"
+          ],
+          "color": "risk_red",
+          "repeated_pattern": false,
+          "same_pattern_count": 1,
+          "diagnostic": {
+            "status": "ok",
+            "concept_key": "python-copy",
+            "cause": "other",
+            "label": "其他已确认错因",
+            "question": "指出你的解法最先偏离原题依据的步骤，再说明应采用什么规则。",
+            "mistake_id": "mistake-python-1130"
+          },
+          "jd": {
+            "before": 0,
+            "after": 0,
+            "mapped_task_count": 0,
+            "changed_tasks": []
+          },
+          "revision": 6
+        }
+      }
+    },
+    "memory": {
+      "python-copy": {
+        "stage": 1,
+        "interval_days": 3,
+        "reviewed_at": "2026-11-24T10:00:00Z",
+        "due_at": "2026-11-27T10:00:00Z",
+        "last_rating": 4,
+        "reps": 1,
+        "lapses": 0,
+        "rule": "独立答出升一档；提示后答出原地巩固；还不确定降一档；答错归零重记"
+      },
+      "sql-window": {
+        "stage": 0,
+        "interval_days": 1,
+        "reviewed_at": "2026-11-26T09:00:00Z",
+        "due_at": "2026-11-27T09:00:00Z",
+        "last_rating": 1,
+        "reps": 1,
+        "lapses": 1,
+        "rule": "独立答出升一档；提示后答出原地巩固；还不确定降一档；答错归零重记"
+      },
+      "mysql-btree": {
+        "stage": 1,
+        "interval_days": 3,
+        "reviewed_at": "2026-11-28T10:00:00Z",
+        "due_at": "2026-12-01T10:00:00Z",
+        "last_rating": 4,
+        "reps": 1,
+        "lapses": 0,
+        "rule": "独立答出升一档；提示后答出原地巩固；还不确定降一档；答错归零重记"
+      }
+    },
+    "gaps": {
+      "jd-data-analyst": {
+        "id": "jd-data-analyst",
+        "title": "数据分析实习生",
+        "text": "熟练使用 SQL 窗口函数与聚合查询；理解 Python 对象模型与数据结构；掌握 MySQL 索引原理与查询优化；能讲清项目的技术选型；负责用户分层模型迭代",
+        "rows": [
+          {
+            "name": "窗口函数",
+            "quote": "熟练使用 SQL 窗口函数与聚合查询",
+            "status": "covered",
+            "evidence": {
+              "concept_keys": [
+                "sql-window"
+              ],
+              "reviewed": [
+                "sql-window"
+              ],
+              "verified_task_keys": []
+            },
+            "advice": "已有复习或试岗证据：按到期日继续巩固"
+          },
+          {
+            "name": "对象引用与拷贝",
+            "quote": "理解 Python 对象模型与数据结构",
+            "status": "covered",
+            "evidence": {
+              "concept_keys": [
+                "python-copy"
+              ],
+              "reviewed": [
+                "python-copy"
+              ],
+              "verified_task_keys": []
+            },
+            "advice": "已有复习或试岗证据：按到期日继续巩固"
+          },
+          {
+            "name": "B+ 树",
+            "quote": "掌握 MySQL 索引原理与查询优化",
+            "status": "covered",
+            "evidence": {
+              "concept_keys": [
+                "mysql-btree"
+              ],
+              "reviewed": [
+                "mysql-btree"
+              ],
+              "verified_task_keys": []
+            },
+            "advice": "已有复习或试岗证据：按到期日继续巩固"
+          },
+          {
+            "name": "技术选型",
+            "quote": "能讲清项目的技术选型",
+            "status": "thin",
+            "evidence": {
+              "concept_keys": [
+                "project-tech"
+              ],
+              "reviewed": [],
+              "verified_task_keys": []
+            },
+            "advice": "已入图但从未复习：先做一次遮盖回忆"
+          },
+          {
+            "name": "用户分层模型",
+            "quote": "负责用户分层模型迭代",
+            "status": "gap",
+            "evidence": {
+              "concept_keys": [],
+              "reviewed": [],
+              "verified_task_keys": []
+            },
+            "advice": "画像没有对应关系：从笔记入口录入，再进入复习"
+          }
+        ],
+        "at": "2026-11-30T08:36:00Z",
+        "matched_by": "关键词近似匹配，仅列候选；最终以人工核对为准"
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "checks": [
+    {
+      "name": "drawer_is_collapsed_by_default",
+      "passed": true,
+      "detail": {
+        "open": 0,
+        "aria": "true"
+      }
+    },
+    {
+      "name": "topic_layout_has_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 10
+      }
+    },
+    {
+      "name": "topic_includes_external_domain_neighbours",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "topic_cards_show_content_directly",
+      "passed": true,
+      "detail": {
+        "cards": 10,
+        "summaries": 10,
+        "level": "语义层级 · 概念"
+      }
+    },
+    {
+      "name": "global_layout_has_no_node_overlap",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "worst": [],
+        "count": 30
+      }
+    },
+    {
+      "name": "global_labels_avoid_collision",
+      "passed": true,
+      "detail": {
+        "pairs": 0,
+        "shown": 30,
+        "hidden": 0
+      }
+    },
+    {
+      "name": "global_clusters_are_relation_driven",
+      "passed": true,
+      "detail": {
+        "clusters": 8,
+        "minGap": 335,
+        "multiDomainClusters": 3
+      }
+    },
+    {
+      "name": "global_cross_domain_edges_visible",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "name": "selection_highlights_related_network",
+      "passed": true,
+      "detail": {
+        "dimmed": 21,
+        "highlighted": 8,
+        "selected": 1
+      }
+    },
+    {
+      "name": "semantic_zoom_reveals_rich_content",
+      "passed": true,
+      "detail": {
+        "level": "语义层级 · 详情",
+        "blocks": 78,
+        "actions": 30
+      }
+    },
+    {
+      "name": "prompts_are_node_specific",
+      "passed": true,
+      "detail": {
+        "sets": {
+          "n-dict": [
+            "概念辨析",
+            "系统讲解",
+            "原文精读与核验",
+            "答疑（我的问题）",
+            "编程实践"
+          ],
+          "n-btree": [
+            "面试专项",
+            "原文精读与核验",
+            "编程实践",
+            "知识迁移",
+            "概念辨析"
+          ],
+          "n-load-factor": [
+            "公式推导",
+            "原文精读与核验",
+            "系统讲解",
+            "概念辨析",
+            "知识迁移"
+          ]
+        },
+        "distinct_title_sets": 3,
+        "distinct_texts": 3
+      }
+    },
+    {
+      "name": "prompt_copy_and_edit",
+      "passed": true,
+      "detail": {
+        "copied": "自定义指令：只讲 B+ 树高度",
+        "editable": "自定义指令：只讲 B+ 树高度",
+        "reset": "我在忆星图知识空间中学习「B+ 树索引」，请带我做一次「面试专项」。\n\n【已有上下文】\n知识空间：Python 后端实习 · 字典到索引（教学演示）（版本 r3）\n目标节点：B+ 树索引（类型 engineering，领域 数据库与索引，稳定 ID n-btree）\n一句话定义：有序树索引；PostgreSQL B-tree 支持等值、范围及有序检索。\n已整理内容块：能力、工程意义、边界\n相关语义关系：B+ 树索引 —支持…→ 范围查询；B+ 树索引 —可提供…→ 排序支持；B+ 树索引 —应通过…验证是否被选择→ EXPLAIN 执行计划；哈希索引 —在范围与排序能力上对比…→ B+ 树索引；缓存 —在减少回表/计算场景中与…协作→ B+ 树索引；哈希表 —在键定位与有序访问上对比…→ B+ 树索引\n参考资料与核验状态：忆星图教学演示综合解释（unverified）\n\n【本轮任务】\n请模拟一轮由浅入深的 3 问面试追问，我回答后再点评事实错误、表达结构与缺失点。\n\n【与本节点相关的岗位要求原句】\n· 理解常见数据库索引，能根据查询模式分析等值与范围查询。\n\n【模式要求】\n本轮为实践训练模式：请先让我独立尝试，采用三级提示（方向 → 关键点 → 接近答案），我作答后再给完整反馈；不要一开始就给完整答案。\n\n【结束时】\n请把本轮新增知识、新发现的关系、对原有知识的纠错、我自己的理解、尚未解决的问题和练习结果整理成一份学习回流，交给忆星图合并；不要替我声明已经掌握。"
+      }
+    },
+    {
+      "name": "return_draft_export_is_user_authored",
+      "passed": true,
+      "detail": {
+        "pending": 1,
+        "scenes": [
+          "learning_return",
+          "open_question"
+        ]
+      }
+    },
+    {
+      "name": "incremental_update_keeps_layout_stable",
+      "passed": true,
+      "detail": {
+        "anchored": 9,
+        "stable": true,
+        "max_drift": 7.9,
+        "median_drift": 5.2
+      }
+    }
+  ],
+  "console_errors": [],
+  "external_requests": [],
+  "passed": 14,
+  "failed": 0
+}

@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "name": "space_overview_is_data_driven",
+      "passed": true,
+      "detail": {
+        "nodes": "30",
+        "domains": "5"
+      }
+    },
+    {
+      "name": "node_uses_domain_token",
+      "passed": true,
+      "detail": "rgb(38, 121, 110)"
+    },
+    {
+      "name": "search_empty_state",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "relation_chip_navigates",
+      "passed": true,
+      "detail": "词频统计"
+    },
+    {
+      "name": "drawer_accessibility_state",
+      "passed": true,
+      "detail": {
+        "hidden": "false",
+        "scrim": "drawer-scrim open"
+      }
+    },
+    {
+      "name": "modal_focus_and_escape",
+      "passed": true,
+      "detail": "modal-bg"
+    },
+    {
+      "name": "design_page_sections",
+      "passed": true,
+      "detail": 10
+    },
+    {
+      "name": "design_page_mobile_no_overflow",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "empty_workspace_has_guidance",
+      "passed": true,
+      "detail": {
+        "visible": true,
+        "guide": true
+      }
+    }
+  ],
+  "console_errors": [],
+  "external_requests": [],
+  "passed": 9,
+  "failed": 0
+}

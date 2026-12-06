@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "nodes": 7,
+  "notes": 8,
+  "evidence": 4,
+  "backup": "C:\\Users\\<user>\\WorkBuddy\\2026-12-04-11-05-45\\original\\assets\\memory-starmap\\assets\\demo_persona_seed.json.pre-v4-backup.json",
+  "report": {
+    "from": 2,
+    "at": "2026-12-04T03:31:06Z",
+    "original_path": "C:/Users/<user>/WorkBuddy/2026-12-04-11-05-45/original/assets/memory-starmap/assets/demo_persona_seed.json",
+    "backup": "C:\\Users\\<user>\\WorkBuddy\\2026-12-04-11-05-45\\original\\assets\\memory-starmap\\assets\\demo_persona_seed.json.pre-v4-backup.json",
+    "unmigrated": [
+      {
+        "item": "note:notes-stats-demo:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-project-1126:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-python-1130:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-sql-1203:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-mysql-1205:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-review-1208:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-jd-1118:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "note:notes-prep-1124:graph",
+        "reason": "旧局部图保留在 notes.raw，需人工确认后再生成全局语义边"
+      },
+      {
+        "item": "mistakes",
+        "reason": "完整保留于 legacy_archive；不自动转换成当前事实或掌握状态"
+      },
+      {
+        "item": "gaps",
+        "reason": "完整保留于 legacy_archive；不自动转换成当前事实或掌握状态"
+      },
+      {
+        "item": "memory",
+        "reason": "完整保留于 legacy_archive；不自动转换成当前事实或掌握状态"
+      }
+    ],
+    "mapping": {
+      "concept:grouped-mean": "legacy-grouped-mean",
+      "concept:metric-denominator": "legacy-metric-denominator",
+      "concept:project-tech": "legacy-project-tech",
+      "concept:python-copy": "legacy-python-copy",
+      "concept:sql-window": "legacy-sql-window",
+      "concept:mysql-btree": "legacy-mysql-btree",
+      "concept:jd-window": "legacy-jd-window",
+      "note:notes-stats-demo": "notes-stats-demo",
+      "note:notes-project-1126": "notes-project-1126",
+      "note:notes-python-1130": "notes-python-1130",
+      "note:notes-sql-1203": "notes-sql-1203",
+      "note:notes-mysql-1205": "notes-mysql-1205",
+      "note:notes-review-1208": "notes-review-1208",
+      "note:notes-jd-1118": "notes-jd-1118",
+      "note:notes-prep-1124": "notes-prep-1124"
+    }
+  },
+  "revision": 1
+}

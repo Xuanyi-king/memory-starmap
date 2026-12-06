@@ -1,0 +1,48 @@
+{
+  "tested_at": "2026-12-05T05:48:30.208461+00:00",
+  "runtime": {
+    "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "executable": "<python-executable>"
+  },
+  "teleagent_executable": null,
+  "checks": [
+    {
+      "name": "attachment_read",
+      "passed": true,
+      "result": {
+        "skipped": true,
+        "reason": "未设置 STARMAP_PROBE_FILES，跳过附件读取探测"
+      }
+    },
+    {
+      "name": "workspace_write_read",
+      "passed": true,
+      "result": {
+        "probe": "fictional"
+      }
+    },
+    {
+      "name": "local_html_generation",
+      "passed": true,
+      "result": {
+        "path": "<redacted-local-path>",
+        "exists": true,
+        "browser_runtime": "not tested by this probe"
+      }
+    },
+    {
+      "name": "network_retrieval",
+      "passed": true,
+      "result": {
+        "http_status": 200,
+        "bytes_read": 100
+      }
+    }
+  ],
+  "limitations": [
+    "当前执行器：TeleAgent（按运行时路径识别）；PATH 中的 teleagent 可执行文件：未发现。",
+    "Skill 安装/注册状态以平台技能列表为准；公开分享、公共调用与内嵌预览需单独实测，本探针不覆盖。",
+    "HTML 预览与浏览器 JS 需单独实测，不能由本地文件生成推定平台支持。"
+  ]
+}

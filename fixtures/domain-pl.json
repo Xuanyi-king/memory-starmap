@@ -1,0 +1,1045 @@
+{
+  "schema_version": 4,
+  "workspace_id": "starmap-domain-pl",
+  "title": "Python 语言与并发（多领域验收夹具）",
+  "revision": 1,
+  "created_at": "2026-12-04T03:00:00Z",
+  "updated_at": "2026-12-04T03:00:00Z",
+  "nodes": [
+    {
+      "id": "p-dict",
+      "type": "concept",
+      "title": "Python dict 的顺序保证",
+      "aliases": [
+        "字典"
+      ],
+      "domain": "cs.python",
+      "summary": "dict 保留插入顺序；这是自 3.7 起的语言保证，而非实现细节。",
+      "blocks": [
+        {
+          "id": "b-a94348870e18",
+          "kind": "text",
+          "heading": "官方表述",
+          "text": "字典会保留插入顺序，这意味着键将以它们被添加的顺序在字典中依次产生。替换某个现有的键不会改变其顺序，但是移除某个键再重新插入则会将其添加到末尾而不会保留其原有位置。",
+          "source_refs": [
+            "src-py-datamodel"
+          ]
+        },
+        {
+          "id": "b-df95f9079954",
+          "kind": "text",
+          "heading": "版本边界",
+          "text": "在 3.7 版更改：在 Python 3.6 版之前字典不会保留插入顺序。在 CPython 3.6 中插入顺序会被保留，但这在当时被当作是一个实现细节而非确定的语言特性。",
+          "source_refs": [
+            "src-py-datamodel"
+          ]
+        },
+        {
+          "id": "b-e3e1e19b5db9",
+          "kind": "counterexample",
+          "heading": "常见误用",
+          "text": "「dict 有序是 CPython 的实现细节，不能依赖」——在 3.7 及以后这句话是错的，它已经是语言保证。",
+          "source_refs": [
+            "src-py-datamodel"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-py-datamodel"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "p-dict-impl",
+      "type": "mechanism",
+      "title": "CPython dict 的实现细节",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "紧凑字典把稀疏索引数组与紧凑条目数组分离；这是实现细节，不是语言保证。",
+      "blocks": [
+        {
+          "id": "b-070b13b1e1c0",
+          "kind": "text",
+          "heading": "结构",
+          "text": "indices：稀疏数组，只存指向 entries 的小整数下标；entries：紧凑数组，按插入顺序存放 (hash, key, value)。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-3f4133e3da93",
+          "kind": "text",
+          "heading": "推论",
+          "text": "查找走 indices（哈希定位），迭代走 entries（插入顺序），这解释了顺序保证的来源，也解释了内存节省。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-ea6a9440d0e1",
+          "kind": "text",
+          "heading": "核验状态",
+          "text": "上述结构描述来自二手资料与源码分析，本轮未核验官方文档原文；它属于 CPython 实现细节，其他实现（如 PyPy）不保证一致。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "p-hashable",
+      "type": "concept",
+      "title": "可哈希性",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "对象能否作为 dict 键或 set 成员，取决于它是否提供稳定的哈希值。",
+      "blocks": [
+        {
+          "id": "b-db53558dc037",
+          "kind": "text",
+          "heading": "规则",
+          "text": "不可变内建类型（int、str、tuple、frozenset）可哈希；可变内建类型（list、dict、set）不可哈希。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-bfb7a9b991d0",
+          "kind": "text",
+          "heading": "原因",
+          "text": "若键可变，其哈希值会变，查找时会算到不同槽位，条目等于「消失」。因此可变类型被排除在键之外。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-7bf2f5608204",
+          "kind": "example",
+          "heading": "推论",
+          "text": "d[[1,2]] = 'x' 抛 TypeError（键类型非法），而不是 KeyError（键不存在）。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "p-assign",
+      "type": "concept",
+      "title": "赋值即绑定",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "Python 的赋值语句不复制对象，只在名字与对象之间建立绑定。",
+      "blocks": [
+        {
+          "id": "b-d19f44dc25c7",
+          "kind": "text",
+          "heading": "官方表述",
+          "text": "Python 的赋值语句不复制对象，而是创建目标和对象的绑定关系。",
+          "source_refs": [
+            "src-py-copy"
+          ]
+        },
+        {
+          "id": "b-19fea1119314",
+          "kind": "text",
+          "heading": "推论",
+          "text": "b = a 之后 a 与 b 指向同一对象；对可变对象原地修改会同时影响两个名字。",
+          "source_refs": [
+            "src-py-copy",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-5f402838d387",
+          "kind": "counterexample",
+          "heading": "常见误用",
+          "text": "把 b = a 说成「把 a 复制给 b」是错的；这是理解拷贝语义的前提。",
+          "source_refs": [
+            "src-py-copy"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-py-copy"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "p-shallow-copy",
+      "type": "concept",
+      "title": "浅拷贝",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "构造新的复合对象，但把原对象中找到的子对象以引用方式插入。",
+      "blocks": [
+        {
+          "id": "b-4d94a6f88087",
+          "kind": "text",
+          "heading": "官方表述",
+          "text": "浅层复制构造一个新的复合对象，然后（在尽可能的范围内）将原始对象中找到的对象的引用插入其中。",
+          "source_refs": [
+            "src-py-copy"
+          ]
+        },
+        {
+          "id": "b-fe8cc9eb9c8b",
+          "kind": "text",
+          "heading": "后果",
+          "text": "顶层容器是新的，但内部子对象仍共享；修改子对象会同时影响两个容器。",
+          "source_refs": [
+            "src-py-copy",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-7ac094a16197",
+          "kind": "text",
+          "heading": "等价写法",
+          "text": "list.copy()、dict.copy()、set.copy()、sequence[:] 可生成浅拷贝；但这些方法在拷贝子类实例时可能创建基类型实例。",
+          "source_refs": [
+            "src-py-copy"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-py-copy"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "p-deep-copy",
+      "type": "concept",
+      "title": "深拷贝",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "构造新的复合对象，并递归插入原对象中子对象的副本。",
+      "blocks": [
+        {
+          "id": "b-5341bee88861",
+          "kind": "text",
+          "heading": "官方表述",
+          "text": "深层复制构造一个新的复合对象，然后，递归地将在原始对象里找到的对象的副本插入其中。",
+          "source_refs": [
+            "src-py-copy"
+          ]
+        },
+        {
+          "id": "b-7610ddb97cdc",
+          "kind": "text",
+          "heading": "两个已知问题",
+          "text": "① 递归对象可能导致递归循环；② 可能复制过多本应共享的数据。",
+          "source_refs": [
+            "src-py-copy"
+          ]
+        },
+        {
+          "id": "b-2aa4621c827b",
+          "kind": "text",
+          "heading": "memo 机制",
+          "text": "deepcopy() 通过保留已复制对象的 memo 字典避免递归循环，并允许用户自定义类重写复制行为。",
+          "source_refs": [
+            "src-py-copy"
+          ]
+        },
+        {
+          "id": "b-efb87d1d176b",
+          "kind": "text",
+          "heading": "边界",
+          "text": "copy 模块不会复制模块、方法、栈追踪、栈帧、文件、套接字等类型，而是原样返回。",
+          "source_refs": [
+            "src-py-copy"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-py-copy"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "p-mutable-default",
+      "type": "cause",
+      "title": "可变默认参数陷阱",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "函数默认参数在定义时求值一次并绑定，之后每次调用共享同一个对象。",
+      "blocks": [
+        {
+          "id": "b-95e1b9085caa",
+          "kind": "code",
+          "heading": "机制",
+          "text": "def f(x, acc=[]) 定义时创建一次列表；后续所有未传 acc 的调用共享它。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-54db646c554a",
+          "kind": "text",
+          "heading": "后果",
+          "text": "跨调用累积状态，导致「上一次调用的结果影响这一次」的隐蔽 bug。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-17891eac8532",
+          "kind": "text",
+          "heading": "与赋值即绑定的关系",
+          "text": "这正是「赋值即绑定」的直接后果：默认值是一次绑定，不是每次调用重新创建。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-ebfd0ee06f7b",
+          "kind": "text",
+          "heading": "核验状态",
+          "text": "Python 官方教程 Function Definitions 一节有明确警告，但本轮未抓取原文核对，故标为未核验；使用前建议核对官方教程。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "p-refcount",
+      "type": "concept",
+      "title": "引用计数与内存管理",
+      "aliases": [],
+      "domain": "cs.python",
+      "summary": "CPython 为每个对象维护引用计数，计数归零即回收；这使并发修改引用计数需要保护。",
+      "blocks": [
+        {
+          "id": "b-00ee020174b1",
+          "kind": "text",
+          "heading": "官方依据",
+          "text": "when two threads simultaneously increment the reference count of the same object, the reference count could end up being incremented only once instead of twice.",
+          "source_refs": [
+            "src-py-capi"
+          ]
+        },
+        {
+          "id": "b-04035cf81686",
+          "kind": "text",
+          "heading": "含义",
+          "text": "没有保护时引用计数会算错，可能提前释放仍在使用的对象。",
+          "source_refs": [
+            "src-py-capi",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-py-capi"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "p-gil",
+      "type": "mechanism",
+      "title": "全局解释器锁（GIL）",
+      "aliases": [],
+      "domain": "cs.concurrency",
+      "summary": "CPython 中线程访问 Python 对象前必须持有的全局锁；同一时刻只有一个线程执行 Python 代码。",
+      "blocks": [
+        {
+          "id": "b-6bcb030fec59",
+          "kind": "text",
+          "heading": "官方表述",
+          "text": "In CPython, due to the Global Interpreter Lock, only one thread can execute Python code at once (even though certain performance-oriented libraries might overcome this limitation).",
+          "source_refs": [
+            "src-py-thread"
+          ]
+        },
+        {
+          "id": "b-1c15068c7026",
+          "kind": "text",
+          "heading": "为什么需要它",
+          "text": "There's a global lock, called the global interpreter lock or GIL, that must be held by a thread before accessing Python objects. 官方文档举的例子正是引用计数的并发修改。",
+          "source_refs": [
+            "src-py-capi"
+          ]
+        },
+        {
+          "id": "b-d1963f8cf294",
+          "kind": "text",
+          "heading": "何时释放",
+          "text": "Additionally, the global interpreter lock is released around blocking I/O operations. 解释器也会在字节码指令之间尝试切换线程。",
+          "source_refs": [
+            "src-py-capi"
+          ]
+        },
+        {
+          "id": "b-e430a3e6cd48",
+          "kind": "text",
+          "heading": "边界",
+          "text": "GIL 是 CPython 的实现细节，不是 Python 语言规范；其他实现可能没有。",
+          "source_refs": [
+            "src-py-thread",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-py-thread",
+        "src-py-capi"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "p-cpu-bound",
+      "type": "concept",
+      "title": "CPU 密集与多线程",
+      "aliases": [],
+      "domain": "cs.concurrency",
+      "summary": "纯 Python 计算任务无法靠多线程加速，因为同一时刻只有一个线程执行字节码。",
+      "blocks": [
+        {
+          "id": "b-ac7da741adf0",
+          "kind": "text",
+          "heading": "官方表述",
+          "text": "The GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time.",
+          "source_refs": [
+            "src-py-thread"
+          ]
+        },
+        {
+          "id": "b-4e140ec94d6a",
+          "kind": "text",
+          "heading": "官方建议",
+          "text": "If you want your application to make better use of the computational resources of multi-core machines, you are advised to use multiprocessing or concurrent.futures.ProcessPoolExecutor.",
+          "source_refs": [
+            "src-py-thread"
+          ]
+        },
+        {
+          "id": "b-6cf89caeaaab",
+          "kind": "counterexample",
+          "heading": "误用纠正",
+          "text": "「Python 多线程完全没用」是错的——它对 I/O 密集任务仍然合适。",
+          "source_refs": [
+            "src-py-thread"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-py-thread"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "p-thread-io",
+      "type": "concept",
+      "title": "线程与 I/O 密集任务",
+      "aliases": [],
+      "domain": "cs.concurrency",
+      "summary": "线程在阻塞 I/O 期间会释放 GIL，因此多线程适合重叠 I/O 等待。",
+      "blocks": [
+        {
+          "id": "b-07ec38551f6d",
+          "kind": "text",
+          "heading": "官方表述",
+          "text": "However, threading is still an appropriate model if you want to run multiple I/O-bound tasks simultaneously.",
+          "source_refs": [
+            "src-py-thread"
+          ]
+        },
+        {
+          "id": "b-71a3ee47e707",
+          "kind": "text",
+          "heading": "机制",
+          "text": "GIL 在阻塞 I/O 操作期间被释放，等待中的线程不占用执行权。",
+          "source_refs": [
+            "src-py-capi"
+          ]
+        },
+        {
+          "id": "b-6810d7bc3dfe",
+          "kind": "text",
+          "heading": "注意",
+          "text": "GIL 不会让你的代码线程安全；共享状态仍需显式锁。",
+          "source_refs": [
+            "src-py-capi",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-py-thread",
+        "src-py-capi"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "p-free-threaded",
+      "type": "concept",
+      "title": "自由线程构建（无 GIL）",
+      "aliases": [],
+      "domain": "cs.concurrency",
+      "summary": "Python 3.13 起提供可禁用 GIL 的构建，使线程能真正并行；但这不是默认构建。",
+      "blocks": [
+        {
+          "id": "b-70ca0f749b86",
+          "kind": "text",
+          "heading": "官方表述",
+          "text": "As of Python 3.13, free-threaded builds can disable the GIL, enabling true parallel execution of threads, but this feature is not available by default (see PEP 703).",
+          "source_refs": [
+            "src-py-thread"
+          ]
+        },
+        {
+          "id": "b-0637efe4c85f",
+          "kind": "text",
+          "heading": "边界",
+          "text": "它是单独的构建而非默认行为；部分扩展仍需适配。本轮未核验具体版本的支持范围。",
+          "source_refs": [
+            "src-py-thread",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-py-thread"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-p01",
+      "from": "p-hashable",
+      "to": "p-dict",
+      "type": "prerequisite_for",
+      "predicate": "键必须可哈希，否则抛出 TypeError",
+      "reason": "dict 键的契约 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-p02",
+      "from": "p-dict-impl",
+      "to": "p-dict",
+      "type": "explains",
+      "predicate": "entries 数组按插入顺序追加，解释了顺序保证的来源",
+      "reason": "实现解释语言保证",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-p03",
+      "from": "p-assign",
+      "to": "p-shallow-copy",
+      "type": "prerequisite_for",
+      "predicate": "先理解赋值不复制，才能理解拷贝复制到什么程度",
+      "reason": "概念前提",
+      "status": "confirmed",
+      "source_refs": [
+        "src-py-copy"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-p04",
+      "from": "p-assign",
+      "to": "p-deep-copy",
+      "type": "prerequisite_for",
+      "predicate": "同上",
+      "reason": "概念前提",
+      "status": "confirmed",
+      "source_refs": [
+        "src-py-copy"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-p05",
+      "from": "p-shallow-copy",
+      "to": "p-deep-copy",
+      "type": "contrasts_with",
+      "predicate": "子对象是共享引用 vs 递归副本",
+      "reason": "官方文档直接对照",
+      "status": "confirmed",
+      "source_refs": [
+        "src-py-copy"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-p06",
+      "from": "p-mutable-default",
+      "to": "p-assign",
+      "type": "constrained_by",
+      "predicate": "默认参数在定义时求值一次并绑定，同一列表被多次调用共享",
+      "reason": "赋值即绑定的直接后果",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-p07",
+      "from": "p-refcount",
+      "to": "p-gil",
+      "type": "causes",
+      "predicate": "引用计数的并发修改需要全局锁保护，是 GIL 存在的主要理由之一",
+      "reason": "跨领域：语言 → 并发",
+      "status": "confirmed",
+      "source_refs": [
+        "src-py-capi"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-p08",
+      "from": "p-gil",
+      "to": "p-cpu-bound",
+      "type": "explains",
+      "predicate": "同一时刻只有一个线程执行字节码，故纯 Python 计算无法并行",
+      "reason": "机制解释现象",
+      "status": "confirmed",
+      "source_refs": [
+        "src-py-thread"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-p09",
+      "from": "p-thread-io",
+      "to": "p-cpu-bound",
+      "type": "contrasts_with",
+      "predicate": "I/O 等待释放 GIL 可重叠，纯计算不行",
+      "reason": "官方文档区分两类任务",
+      "status": "confirmed",
+      "source_refs": [
+        "src-py-thread"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-p10",
+      "from": "p-free-threaded",
+      "to": "p-cpu-bound",
+      "type": "resolves",
+      "predicate": "自由线程构建可真正并行执行线程，但非默认构建",
+      "reason": "官方文档提及 PEP 703",
+      "status": "confirmed",
+      "source_refs": [
+        "src-py-thread"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-p11",
+      "from": "p-gil",
+      "to": "p-thread-io",
+      "type": "explains",
+      "predicate": "GIL 在阻塞 I/O 期间释放，因此等待可以重叠",
+      "reason": "机制解释现象",
+      "status": "confirmed",
+      "source_refs": [
+        "src-py-capi"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-p12",
+      "from": "p-hashable",
+      "to": "p-dict-impl",
+      "type": "prerequisite_for",
+      "predicate": "实现必须保证键哈希稳定，否则条目会「消失」",
+      "reason": "实现约束",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-pg-hash",
+      "title": "PostgreSQL 13 官方文档 · 68.1 Hash Indexes Overview",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "68.1 Overview",
+      "url": "https://www.postgresql.org/docs/13/hash-intro.html",
+      "support": "Hash indexes support only the = operator, so WHERE clauses that specify range operations will not be able to take advantage of hash indexes. Each hash index tuple stores just the 4-byte hash value, not the actual column value. As a result, the absence of the column value also makes all hash index scans lossy. Hash indexes may be much smaller than B-trees when indexing longer data items such as UUIDs, URLs, etc.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-pg-iso",
+      "title": "PostgreSQL 官方文档 · 13.2 Transaction Isolation",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "13.2 Transaction Isolation / Table 13.1",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "support": "Read Committed is the default isolation level in PostgreSQL. In PostgreSQL, you can request any of the four standard transaction isolation levels, but internally only three distinct isolation levels are implemented, i.e., PostgreSQL's Read Uncommitted mode behaves like Read Committed. Table 13.1: Read committed — Dirty Read: Not possible; Nonrepeatable Read: Possible; Phantom Read: Possible; Serialization Anomaly: Possible. Repeatable read — Nonrepeatable Read: Not possible; Phantom Read: Allowed, but not in PG; Serialization Anomaly: Possible.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-copy",
+      "title": "Python 官方文档 · copy — 浅层及深层拷贝操作",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "copy — Shallow and deep copy operations",
+      "url": "https://docs.python.org/zh-cn/3/library/copy.html",
+      "support": "Python 的赋值语句不复制对象，而是创建目标和对象的绑定关系。 浅层复制构造一个新的复合对象，然后（在尽可能的范围内）将原始对象中找到的对象的引用插入其中。 深层复制构造一个新的复合对象，然后，递归地将在原始对象里找到的对象的副本插入其中。 deepcopy() 通过保留已复制对象的 memo 字典避免递归循环。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-thread",
+      "title": "Python 官方文档 · threading — Thread-based parallelism",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "threading / CPython implementation detail / GIL and performance considerations",
+      "url": "https://docs.python.org/3/library/threading.html",
+      "support": "In CPython, due to the Global Interpreter Lock, only one thread can execute Python code at once (even though certain performance-oriented libraries might overcome this limitation). The GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time. As of Python 3.13, free-threaded builds can disable the GIL, enabling true parallel execution of threads, but this feature is not available by default (see PEP 703).",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-capi",
+      "title": "Python 官方文档 · C API — Thread states and the global interpreter lock",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Thread states and the global interpreter lock",
+      "url": "https://docs.python.org/3/c-api/threads.html",
+      "support": "There's a global lock, called the global interpreter lock or GIL, that must be held by a thread before accessing Python objects. Without the lock, even the simplest operations could cause problems in a multi-threaded program: for example, when two threads simultaneously increment the reference count of the same object, the reference count could end up being incremented only once instead of twice. Additionally, the global interpreter lock is released around blocking I/O operations.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-datamodel",
+      "title": "Python 官方文档 · 3. 数据模型（3.9 中文版）",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "3. 数据模型 / 映射 / 字典",
+      "url": "https://docs.python.org/zh-cn/3.9/reference/datamodel.html",
+      "support": "字典会保留插入顺序，这意味着键将以它们被添加的顺序在字典中依次产生。替换某个现有的键不会改变其顺序，但是移除某个键再重新插入则会将其添加到末尾而不会保留其原有位置。 在 3.7 版更改：在 Python 3.6 版之前字典不会保留插入顺序。在 CPython 3.6 中插入顺序会被保留，但这在当时被当作是一个实现细节而非确定的语言特性。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-rfc9110",
+      "title": "RFC 9110 · HTTP Semantics · 9.2.2 Idempotent Methods",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Section 9.2.2 Idempotent Methods",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+      "support": "A request method is considered \"idempotent\" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request. Like the definition of safe, the idempotent property only applies to what has been explicitly requested by the user; a server is free to log each request separately, retain a revision history for each modification, or implement other non-idempotent actions for each idempotent request. Of the request methods defined by this specification, PUT, DELETE, and safe request methods are idempotent. 本轮已直接核对原文：RFC 9110 全文未定义 Idempotency-Key 请求头。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-mysql-rowformat",
+      "title": "MySQL 官方文档 · 17.10 InnoDB Row Formats",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "17.10 InnoDB Row Formats / 开头段落",
+      "url": "https://dev.mysql.com/doc/en/innodb-row-format.html",
+      "support": "The pages that make up each table are arranged in a tree data structure called a B-tree index. Table data and secondary indexes both use this type of structure. The B-tree index that represents an entire table is known as the clustered index, which is organized according to the primary key columns. The nodes of a clustered index data structure contain the values of all columns in the row. The nodes of a secondary index structure contain the values of index columns and primary key columns.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-sd-lln",
+      "title": "ScienceDirect Topics · Limit Theorem（弱大数定律与切比雪夫证明）",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Limit Theorem / Theorem 3.5.2",
+      "url": "https://www.sciencedirect.com/topics/mathematics/limit-theorem",
+      "support": "By Chebyshev's theorem, for any ε > 0, P(|Sn/n − μ| ≥ ε) ≤ σ²/(nε²). Thus, for any fixed ε, P(|Sn/n − μ| ≥ ε) → 0 as n → ∞. Equivalently, P(|Sn/n − μ| < ε) → 1 as n → ∞. A stronger version of this result is called the strong law of large numbers in which convergence is with probability 1.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-lancs-clt",
+      "title": "Lancaster University MATH230 · 25 The Central Limit Theorem",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Theorem 25.1 (The Central Limit Theorem)",
+      "url": "https://www.maths.lancs.ac.uk/~titman/MATH230/clt.html",
+      "support": "Theorem 25.1 (The Central Limit Theorem) Suppose X1,X2,… is a sequence of iid random variables with expectation μ and finite variance σ², then for any number −∞<x<∞, Pr(√n(X̄n−μ)/σ ≤ x) → Φ(x), n→∞, where X̄n=(1/n)ΣXi and Φ is the cdf of N(0,1). Whereas the WLLN only tells us that X̄n converges to μ the CLT gives us the stronger information that the deviations of X̄n from μ scaled by √n follow a N(0,σ²) distribution in the limit.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-cauchy-qa",
+      "title": "Cross Validated / Math StackExchange · 柯西分布期望不存在与样本均值不收敛",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Why does the Cauchy distribution have no mean?（含 E[X⁺]=+∞ 的显式推导）",
+      "url": "https://stats.stackexchange.com/a/43306",
+      "support": "If you average n independent Cauchy random variables, the result does not converge to 0 as n→∞ with probability 1. It stays a Cauchy distribution of the same size. 显式推导：E[X⁺·1_(0,L]] = ∫₀ᴸ x/(π(1+x²))dx = log(1+L²)/(2π) → +∞，故 E[X⁺]=+∞、E[X⁻]=−∞，E[X] 无定义。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-synthesis",
+      "title": "模型综合（本轮未核验）",
+      "kind": "model_synthesis",
+      "verification": "unverified",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "note": "由 Skill 在本轮构建中补充，没有可引用原文；使用前必须自行核验。",
+      "retrieved_at": "2026-12-04"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-p-user",
+      "title": "用户原话（虚构演示）",
+      "text": "我一直以为 b = a 是把 a 复制一份给 b，所以改 b 的时候 a 变了让我很困惑。",
+      "node_ids": [
+        "p-assign",
+        "p-shallow-copy"
+      ],
+      "scene": "learning",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "note-p-open",
+      "title": "尚未解决的问题（虚构演示）",
+      "text": "free-threaded 构建在 3.13 之后到底哪些版本算正式支持？扩展生态适配情况怎么样？",
+      "node_ids": [
+        "p-free-threaded"
+      ],
+      "scene": "open_question",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-build",
+      "type": "learning",
+      "title": "构建教学演示网络",
+      "at": "2026-12-04T03:00:00Z",
+      "base_revision": 0
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-pl-copy",
+      "title": "预测输出",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "p-shallow-copy"
+      ],
+      "dimension": "application",
+      "prompt": "不运行代码：a = [[1,2],[3,4]]；b = copy.copy(a)；b[0].append(9)；请给出 a 的值并说明为什么。",
+      "reference_answer": "a 变为 [[1,2,9],[3,4]]。copy.copy 只构造新的顶层列表，内部子列表仍以引用方式插入，因此 b[0] 与 a[0] 是同一个列表对象。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出浅拷贝只复制顶层",
+        "说明子列表是共享引用",
+        "给出正确的 a 值"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先问：copy.copy 复制到哪一层？"
+        },
+        {
+          "level": 2,
+          "text": "b[0] 和 a[0] 是同一个对象吗？"
+        },
+        {
+          "level": 3,
+          "text": "原地修改子列表会同时影响两个容器。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-pl-gil",
+      "title": "判断能否加速",
+      "kind": "transfer",
+      "node_ids": [
+        "p-cpu-bound"
+      ],
+      "dimension": "application",
+      "prompt": "一个纯 Python 的图像像素循环很慢，同事建议「开 8 个线程就能快 8 倍」。请判断这个建议是否成立，说明原因，并给出官方文档建议的替代方案。",
+      "reference_answer": "不成立。GIL 使同一时刻只有一个线程执行 Python 字节码，CPU 密集任务无法靠线程并行。官方建议使用 multiprocessing 或 concurrent.futures.ProcessPoolExecutor。若任务含大量阻塞 I/O，线程仍可重叠等待。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出 GIL 限制字节码并行",
+        "说明这是 CPU 密集而非 I/O 密集",
+        "给出多进程方案"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先区分：这是 CPU 密集还是 I/O 密集？"
+        },
+        {
+          "level": 2,
+          "text": "GIL 在什么情况下会被释放？"
+        },
+        {
+          "level": 3,
+          "text": "官方文档推荐用什么绕过 GIL？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-pl-default",
+      "title": "定位隐蔽 bug",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "p-mutable-default"
+      ],
+      "dimension": "understanding",
+      "prompt": "def add(x, acc=[]): acc.append(x); return acc。连续调用 add(1)、add(2) 后第二次返回什么？说明原因与修法。",
+      "reference_answer": "第二次返回 [1, 2]。默认列表在函数定义时只创建一次，被所有未传 acc 的调用共享。修法：默认参数用 None，在函数体内创建新列表。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出默认值只求值一次",
+        "给出第二次返回值 [1,2]",
+        "给出 None 兜底修法"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "默认参数是在什么时候求值的？"
+        },
+        {
+          "level": 2,
+          "text": "两次调用拿到的是同一个列表对象吗？"
+        },
+        {
+          "level": 3,
+          "text": "把默认值改成 None 再在函数里新建列表。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "attempts": [],
+  "review_state": [],
+  "job_requirements": [
+    {
+      "id": "job-pl-backend",
+      "title": "Python 后端实习（虚构教学 JD，不对应真实公司）",
+      "quote": "理解 Python 对象模型与拷贝语义，了解 GIL 对并发的影响并能选择合适的并发方案。",
+      "node_ids": [
+        "p-assign",
+        "p-shallow-copy",
+        "p-deep-copy",
+        "p-gil",
+        "p-cpu-bound"
+      ],
+      "state": "thin",
+      "source_refs": [
+        "src-demo"
+      ],
+      "scope": "虚构教学 JD，不对应真实公司",
+      "practice_required": true
+    }
+  ],
+  "evidence": [],
+  "conflicts": [],
+  "focus_questions": [
+    {
+      "id": "focus-pl",
+      "question": "为了能解释 Python 拷贝语义与 GIL 对并发方案选择的影响，我需要掌握什么？",
+      "node_ids": [
+        "p-assign",
+        "p-shallow-copy",
+        "p-deep-copy",
+        "p-gil",
+        "p-cpu-bound",
+        "p-thread-io"
+      ],
+      "status": "active"
+    }
+  ],
+  "layout": {},
+  "request_log": {},
+  "demo": true
+}

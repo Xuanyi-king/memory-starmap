@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memory-starmap.local/schema-v4.json",
+  "title": "忆星图 VNext workspace schema 4",
+  "type": "object",
+  "required": ["schema_version", "workspace_id", "revision", "nodes", "edges", "sources", "notes", "events", "exercises", "attempts", "review_state", "job_requirements", "evidence", "conflicts", "focus_questions"],
+  "properties": {
+    "schema_version": {"const": 4},
+    "workspace_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,95}$"},
+    "title": {"type": "string"},
+    "revision": {"type": "integer", "minimum": 0},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "notes": {"type": "array", "items": {"type": "object", "required": ["id", "title", "text", "node_ids"]}},
+    "events": {"type": "array", "items": {"type": "object", "required": ["id", "type", "title", "at"]}},
+    "exercises": {"type": "array", "items": {"$ref": "#/$defs/exercise"}},
+    "attempts": {"type": "array", "items": {"$ref": "#/$defs/attempt"}},
+    "review_state": {"type": "array", "items": {"$ref": "#/$defs/review"}},
+    "job_requirements": {"type": "array", "items": {"$ref": "#/$defs/requirement"}},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["id", "type", "title", "node_ids", "at"]}},
+    "conflicts": {"type": "array"},
+    "focus_questions": {"type": "array"},
+    "request_log": {"type": "object"},
+    "legacy_archive": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,95}$"},
+    "node": {
+      "type": "object", "required": ["id", "type", "title", "domain", "summary", "blocks", "source_refs", "status"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["concept", "mechanism", "algorithm", "comparison", "math", "engineering", "question", "cause", "skill"]},
+        "title": {"type": "string", "minLength": 1, "maxLength": 500},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "domain": {"type": "string", "minLength": 1},
+        "summary": {"type": "string", "maxLength": 10000},
+        "blocks": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "text"], "properties": {"id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["text", "code", "math", "table", "diagram", "example", "counterexample", "question"]}, "heading": {"type": "string"}, "text": {"type": "string", "maxLength": 100000}, "source_refs": {"type": "array", "items": {"$ref": "#/$defs/id"}}}}},
+        "source_refs": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "status": {"enum": ["active", "stub", "tombstone"]}
+      }
+    },
+    "edge": {
+      "type": "object", "required": ["id", "from", "to", "type", "predicate", "reason", "status", "source_refs"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "from": {"$ref": "#/$defs/id"}, "to": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["contains", "prerequisite_for", "implements", "explains", "causes", "contributes_to", "contrasts_with", "applies_to", "constrained_by", "resolves", "example_of", "tests", "supports", "refutes", "required_by"]},
+        "predicate": {"type": "string", "minLength": 1}, "reason": {"type": "string"}, "conditions": {"type": "string"},
+        "status": {"enum": ["confirmed", "candidate", "refuted"]}, "source_refs": {"type": "array", "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "source": {
+      "type": "object", "required": ["id", "title", "kind", "verification"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "title": {"type": "string"},
+        "kind": {"enum": ["user_material", "primary_source", "secondary_source", "model_synthesis"]},
+        "verification": {"enum": ["verified_support", "reachable_only", "unverified", "contradicted"]},
+        "url": {"type": "string", "pattern": "^https://"}, "locator": {"type": "string"}, "support": {"type": "string"}
+      }
+    },
+    "exercise": {
+      "type": "object", "required": ["id", "title", "kind", "node_ids", "dimension", "prompt", "reference_answer", "criteria", "rubric_version"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "title": {"type": "string"}, "kind": {"type": "string"},
+        "node_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "dimension": {"enum": ["memory", "understanding", "application"]}, "prompt": {"type": "string"},
+        "reference_answer": {"type": "string"}, "criteria": {"type": "array"}, "hints": {"type": "array"},
+        "rubric_version": {"type": "string"}, "version": {"type": "integer"}
+      }
+    },
+    "attempt": {
+      "type": "object", "required": ["id", "exercise_id", "node_id", "dimension", "response", "outcome", "hint_level", "evidence_type", "at"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "exercise_id": {"$ref": "#/$defs/id"}, "node_id": {"$ref": "#/$defs/id"},
+        "dimension": {"enum": ["memory", "understanding", "application"]}, "response": {"type": "string"},
+        "outcome": {"enum": ["correct", "incorrect", "partial", "unverified"]}, "hint_level": {"type": "integer", "minimum": 0, "maximum": 3},
+        "evidence_type": {"enum": ["self_report", "model_assessed_response", "deterministic_test", "user_artifact", "simulation_practice"]},
+        "assessor": {"type": "string"}, "rubric_version": {"type": "string"}, "criterion_results": {"type": "array"},
+        "independence": {"enum": ["independent", "assisted", "self_reported", "unverified"]}, "at": {"type": "string"}
+      }
+    },
+    "review": {
+      "type": "object", "required": ["id", "node_id", "dimension", "state"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "node_id": {"$ref": "#/$defs/id"},
+        "dimension": {"enum": ["memory", "understanding", "application"]},
+        "state": {"enum": ["unassessed", "needs_support", "demonstrated", "demonstrated_delayed"]},
+        "stage": {"type": "integer", "minimum": 0, "maximum": 4}, "due": {"type": "string"}, "evidence_refs": {"type": "array"}
+      }
+    },
+    "requirement": {
+      "type": "object", "required": ["id", "title", "quote", "node_ids", "state"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "title": {"type": "string"}, "quote": {"type": "string"},
+        "node_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "state": {"enum": ["covered", "thin", "gap", "unmapped"]}, "source_refs": {"type": "array"}
+      }
+    }
+  }
+}

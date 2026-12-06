@@ -1,0 +1,122 @@
+{
+  "browser": "chromium",
+  "checks": [
+    {
+      "name": "desktop_initial_graph",
+      "passed": true,
+      "seconds": 0.084,
+      "detail": {
+        "nodes": 10,
+        "visible_text": "Python 后端实习 · 字典到索引（教学演示） / Python 语言"
+      }
+    },
+    {
+      "name": "search_filters_real_nodes",
+      "passed": true,
+      "seconds": 0.127,
+      "detail": 1
+    },
+    {
+      "name": "node_drawer_full_content",
+      "passed": true,
+      "seconds": 0.124,
+      "detail": 7
+    },
+    {
+      "name": "drawer_has_all_relations_and_sources",
+      "passed": true,
+      "seconds": 0.004,
+      "detail": {
+        "relation_chips": 8,
+        "source_links": 2
+      }
+    },
+    {
+      "name": "global_view_has_cross_domain_edges",
+      "passed": true,
+      "seconds": 0.116,
+      "detail": 13
+    },
+    {
+      "name": "adjacency_list_reaches_all_visible",
+      "passed": true,
+      "seconds": 0.054,
+      "detail": 30
+    },
+    {
+      "name": "training_hides_reference_initially",
+      "passed": true,
+      "seconds": 0.457,
+      "detail": 0
+    },
+    {
+      "name": "hint_is_recorded",
+      "passed": true,
+      "seconds": 0.058,
+      "detail": "提示 1 / 2：先问范围查询需要什么能力：按键顺序遍历。"
+    },
+    {
+      "name": "reference_only_after_answer",
+      "passed": true,
+      "seconds": 0.002,
+      "detail": 1
+    },
+    {
+      "name": "offline_self_assessment_draft_saved",
+      "passed": true,
+      "seconds": 0.002,
+      "detail": 1
+    },
+    {
+      "name": "patch_records_self_report",
+      "passed": true,
+      "seconds": 0.0,
+      "detail": "self_report"
+    },
+    {
+      "name": "keyboard_search_shortcut",
+      "passed": true,
+      "seconds": 0.004,
+      "detail": "search"
+    },
+    {
+      "name": "mobile_390_layout",
+      "passed": true,
+      "seconds": 0.085,
+      "detail": 10
+    },
+    {
+      "name": "mobile_sidebar_import_export_available",
+      "passed": true,
+      "seconds": 0.403,
+      "detail": {
+        "import_x": 12,
+        "export_x": 12,
+        "snapshot_bytes": 65838,
+        "snapshot_nodes": 30,
+        "expanded": "true"
+      }
+    },
+    {
+      "name": "mobile_drawer_and_navigation",
+      "passed": true,
+      "seconds": 0.047,
+      "detail": 1
+    },
+    {
+      "name": "mobile_320_no_horizontal_overflow",
+      "passed": true,
+      "seconds": 0.003,
+      "detail": true
+    }
+  ],
+  "console_errors": [],
+  "external_requests": [],
+  "downloaded_patch": {
+    "request_id": "8a3d0fdb-5d73-46dd-bebb-c31df8b7d550",
+    "base_revision": 2,
+    "operations": 1
+  },
+  "passed": 16,
+  "failed": 0
+}

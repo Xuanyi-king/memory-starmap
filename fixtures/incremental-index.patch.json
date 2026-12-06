@@ -1,0 +1,43 @@
+{
+  "request_id": "req-demo-index-increment",
+  "base_revision": 1,
+  "event": {"type": "learning", "title": "增量融合：数据库索引与查询验证（教学演示）"},
+  "operations": [
+    {
+      "op": "upsert_node",
+      "value": {
+        "id": "n-query-pattern",
+        "type": "concept",
+        "title": "查询模式",
+        "domain": "cs.database",
+        "summary": "等值、范围、排序、连接和聚合是不同的访问模式；索引选型首先由查询模式决定。",
+        "blocks": [
+          {"id": "b-query-pattern-definition", "kind": "text", "heading": "定义", "text": "查询模式描述谓词、访问路径、返回顺序和数据量特征，而不是只描述表名。", "source_refs": ["src-demo"]},
+          {"id": "b-query-pattern-example", "kind": "example", "heading": "两个不同模式", "text": "WHERE id = ? 是键等值定位；WHERE created_at >= ? AND created_at < ? 是有序区间遍历。", "source_refs": ["src-pg-index"]}
+        ],
+        "source_refs": ["src-demo", "src-pg-index"],
+        "status": "active"
+      }
+    },
+    {
+      "op": "upsert_node",
+      "value": {
+        "id": "n-explain-compare",
+        "type": "algorithm",
+        "title": "索引假设验证",
+        "domain": "cs.database",
+        "summary": "提出选型假设，用执行计划与代表性数据验证；不能仅凭索引名称推断性能。",
+        "blocks": [
+          {"id": "b-explain-steps", "kind": "text", "heading": "验证步骤", "text": "固定查询与参数分布 → 查看执行计划 → 比较估计行数和实际行数 → 在代表性数据量复测。", "source_refs": ["src-demo"]},
+          {"id": "b-explain-boundary", "kind": "counterexample", "heading": "反例", "text": "空表上的顺序扫描并不证明生产环境不会使用索引；开发库计划不能直接外推。", "source_refs": ["src-demo"]}
+        ],
+        "source_refs": ["src-demo"],
+        "status": "active"
+      }
+    },
+    {"op": "add_edge", "value": {"id": "e-pattern-hash", "from": "n-query-pattern", "to": "n-hash-index", "type": "applies_to", "predicate": "为…选型提供输入", "reason": "等值模式可考虑哈希索引，范围模式不能据此假设支持", "status": "confirmed", "source_refs": ["src-pg-index"]}},
+    {"op": "add_edge", "value": {"id": "e-pattern-btree", "from": "n-query-pattern", "to": "n-btree", "type": "applies_to", "predicate": "为…选型提供输入", "reason": "有序范围与排序模式可考虑 B-tree", "status": "confirmed", "source_refs": ["src-pg-index"]}},
+    {"op": "add_edge", "value": {"id": "e-verify-explain", "from": "n-explain-compare", "to": "n-sql-explain", "type": "implements", "predicate": "通过…落地", "reason": "执行计划是验证索引假设的一种手段", "status": "confirmed", "source_refs": ["src-demo"]}},
+    {"op": "add_edge", "value": {"id": "e-pattern-cache", "from": "n-query-pattern", "to": "n-cache", "type": "contributes_to", "predicate": "决定…的命中策略", "reason": "重复等值查询可能适合缓存，但必须考虑失效与一致性", "status": "candidate", "source_refs": ["src-demo"]}}
+  ]
+}

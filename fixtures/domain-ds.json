@@ -1,0 +1,904 @@
+{
+  "schema_version": 4,
+  "workspace_id": "starmap-domain-ds",
+  "title": "数据结构与索引结构（多领域验收夹具）",
+  "revision": 1,
+  "created_at": "2026-12-04T03:00:00Z",
+  "updated_at": "2026-12-04T03:00:00Z",
+  "nodes": [
+    {
+      "id": "d-hash-table",
+      "type": "concept",
+      "title": "哈希表",
+      "aliases": [
+        "散列表",
+        "hash map"
+      ],
+      "domain": "cs.datastructure",
+      "summary": "通过哈希函数把键映射到槽位以获得平均 O(1) 查找的表结构。",
+      "blocks": [
+        {
+          "id": "b-e5e07daf1100",
+          "kind": "text",
+          "heading": "核心机制",
+          "text": "hash(key) → 槽位下标；查找时重算哈希并比较键，不必逐个比较。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-94b90d0dcc1c",
+          "kind": "text",
+          "heading": "复杂度条件",
+          "text": "平均 O(1) 成立的前提是哈希分布均匀且装载因子受控；最坏情况退化为 O(n)。写成「哈希表查找一定是 O(1)」是错的。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-ddf7f9cbd025",
+          "kind": "text",
+          "heading": "实现依赖",
+          "text": "冲突解决有开放寻址与链地址两大类；具体语言/库用哪一种属于实现细节，需核对。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "d-load-factor",
+      "type": "concept",
+      "title": "装载因子",
+      "aliases": [],
+      "domain": "cs.datastructure",
+      "summary": "已存元素数与槽位数之比；它同时决定冲突概率与扩容时机。",
+      "blocks": [
+        {
+          "id": "b-a908de695a34",
+          "kind": "math",
+          "heading": "定义",
+          "text": "α = n / m（n 为元素数，m 为槽位数）",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-2a6ae1ca5091",
+          "kind": "text",
+          "heading": "影响",
+          "text": "α 越高冲突概率越大、探测链越长；α 超过阈值通常触发扩容（rehash）。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-d9c9ac7fa153",
+          "kind": "text",
+          "heading": "权衡",
+          "text": "扩容换来的低冲突率要付出一次全量 rehash 的代价；阈值取值属于实现细节。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "d-collision",
+      "type": "mechanism",
+      "title": "哈希冲突",
+      "aliases": [],
+      "domain": "cs.datastructure",
+      "summary": "不同键映射到同一槽位的情况；冲突处理方式决定最坏性能与内存开销。",
+      "blocks": [
+        {
+          "id": "b-b2c2b9dcf663",
+          "kind": "text",
+          "heading": "成因",
+          "text": "键空间远大于槽位空间，鸽巢原理保证冲突必然存在。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-8b30c1b37b12",
+          "kind": "text",
+          "heading": "两类处理",
+          "text": "开放寻址：沿探测序列找下一个空槽；链地址：同一槽位挂一条链。两者在缓存友好性、删除难度、内存占用上各有取舍。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-67c4aaf5e655",
+          "kind": "text",
+          "heading": "与装载因子的关系",
+          "text": "冲突概率随 α 上升；因此装载因子是冲突的约束条件。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "d-btree",
+      "type": "concept",
+      "title": "B 树",
+      "aliases": [],
+      "domain": "cs.datastructure",
+      "summary": "多路平衡搜索树；内部节点与叶子节点都可以存放数据，所有叶子在同一层。",
+      "blocks": [
+        {
+          "id": "b-4f0f81586aa5",
+          "kind": "text",
+          "heading": "结构",
+          "text": "m 阶 B 树：每个节点最多 m−1 个键与 m 个子指针；除根外每个节点至少 ⌈m/2⌉−1 个键。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-4cf0717b4d2a",
+          "kind": "text",
+          "heading": "为什么适合磁盘",
+          "text": "节点大小对齐磁盘页，一次 I/O 读入多个键，降低树高。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-b38efde00c43",
+          "kind": "text",
+          "heading": "范围查询的短板",
+          "text": "数据可能存放在内部节点，范围扫描需要跨层跳跃，不如叶子链表顺序。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "d-bplus",
+      "type": "concept",
+      "title": "B+ 树",
+      "aliases": [],
+      "domain": "cs.datastructure",
+      "summary": "B 树的变体：数据只存放在叶子节点，叶子之间按顺序链接，范围扫描只需顺序遍历。",
+      "blocks": [
+        {
+          "id": "b-3414ffc0cd70",
+          "kind": "text",
+          "heading": "与 B 树的差异",
+          "text": "内部节点只存键与子指针用于导航；全部记录在叶子层；叶子按序链接。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-2be28cd418bc",
+          "kind": "text",
+          "heading": "带来的好处",
+          "text": "内部节点更小 → 扇出更大 → 树更矮 → I/O 次数更少；范围查询定位起点后顺序扫叶子即可。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-0479fb8f9991",
+          "kind": "text",
+          "heading": "待核验",
+          "text": "「叶子之间用双向链表还是单向链表」取决于具体存储引擎实现，本轮未核验，不要当成通用结论。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "d-clustered-index",
+      "type": "concept",
+      "title": "聚簇索引",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "按主键组织整张表数据的索引；其节点包含该行的全部列值。",
+      "blocks": [
+        {
+          "id": "b-f089c67e3809",
+          "kind": "text",
+          "heading": "官方定义",
+          "text": "The B-tree index that represents an entire table is known as the clustered index, which is organized according to the primary key columns. The nodes of a clustered index data structure contain the values of all columns in the row.",
+          "source_refs": [
+            "src-mysql-rowformat"
+          ]
+        },
+        {
+          "id": "b-9312ff0041f0",
+          "kind": "text",
+          "heading": "含义",
+          "text": "表本身就是一棵按主键组织的树；因此一张表只能有一个聚簇索引。",
+          "source_refs": [
+            "src-mysql-rowformat"
+          ]
+        },
+        {
+          "id": "b-732c0f48b8bb",
+          "kind": "text",
+          "heading": "措辞注意",
+          "text": "MySQL 官方文档用词是「B-tree index」，社区与教材普遍称 InnoDB 使用 B+ 树。面试作答时应说明这是措辞差异，而不是把两者说成不同结构。",
+          "source_refs": [
+            "src-mysql-rowformat",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-mysql-rowformat",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "d-secondary-index",
+      "type": "concept",
+      "title": "二级索引",
+      "aliases": [
+        "非聚簇索引",
+        "辅助索引"
+      ],
+      "domain": "cs.database",
+      "summary": "非主键列上的索引；其节点只包含索引列值与主键列值。",
+      "blocks": [
+        {
+          "id": "b-4caccd7d9f34",
+          "kind": "text",
+          "heading": "官方定义",
+          "text": "The nodes of a secondary index structure contain the values of index columns and primary key columns.",
+          "source_refs": [
+            "src-mysql-rowformat"
+          ]
+        },
+        {
+          "id": "b-a92450048ac1",
+          "kind": "text",
+          "heading": "推论",
+          "text": "通过二级索引查到主键后，若还需要其他列，必须回到聚簇索引再查一次。",
+          "source_refs": [
+            "src-mysql-rowformat",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-mysql-rowformat",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "d-bookmark-lookup",
+      "type": "mechanism",
+      "title": "回表",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "通过二级索引拿到主键后，再回到聚簇索引读取完整行的一次额外查找。",
+      "blocks": [
+        {
+          "id": "b-98a12b7ee65b",
+          "kind": "text",
+          "heading": "机制",
+          "text": "二级索引节点不含全部列值 → 需要完整行时必须再查聚簇索引。",
+          "source_refs": [
+            "src-mysql-rowformat",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-98fd2182439f",
+          "kind": "text",
+          "heading": "代价",
+          "text": "多一次树查找与可能的额外 I/O；这是二级索引查询的主要额外成本。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-mysql-rowformat",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "d-cover-index",
+      "type": "concept",
+      "title": "覆盖索引",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "查询所需的列全部包含在二级索引中，因此无需回表。",
+      "blocks": [
+        {
+          "id": "b-eef58a65586f",
+          "kind": "text",
+          "heading": "判定",
+          "text": "若查询涉及的所有列都在二级索引节点里（索引列 + 主键列），则不需要回表。",
+          "source_refs": [
+            "src-mysql-rowformat",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-df21bebcecca",
+          "kind": "text",
+          "heading": "价值",
+          "text": "把「一次二级索引查找 + 一次回表」压缩成一次查找。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-629287874ef4",
+          "kind": "counterexample",
+          "heading": "边界",
+          "text": "索引列过长会降低扇出、增大索引体积；覆盖索引不是越宽越好。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-mysql-rowformat",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "d-hash-vs-btree",
+      "type": "comparison",
+      "title": "哈希索引与 B 树索引的选择",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "按查询模式选择：等值为主的场景适合哈希索引，需要范围/排序时必须用 B 树索引。",
+      "blocks": [
+        {
+          "id": "b-d66fb0203776",
+          "kind": "text",
+          "heading": "官方依据",
+          "text": "Hash indexes support only the = operator, so WHERE clauses that specify range operations will not be able to take advantage of hash indexes.",
+          "source_refs": [
+            "src-pg-hash"
+          ]
+        },
+        {
+          "id": "b-7b6660bf2522",
+          "kind": "text",
+          "heading": "哈希索引的额外特性",
+          "text": "Each hash index tuple stores just the 4-byte hash value, not the actual column value. As a result, the absence of the column value also makes all hash index scans lossy. 对长值（如 UUID、URL）哈希索引可能比 B 树小很多。",
+          "source_refs": [
+            "src-pg-hash"
+          ]
+        },
+        {
+          "id": "b-0bf993d2f51c",
+          "kind": "text",
+          "heading": "选择条件",
+          "text": "等值查询为主 → 哈希索引可用；需要范围、排序、LIKE 前缀匹配 → B 树索引。",
+          "source_refs": [
+            "src-pg-hash",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-4c6f62d3d545",
+          "kind": "counterexample",
+          "heading": "误用纠正",
+          "text": "「B+ 树比哈希索引好」缺少查询模式条件，是错误表述；正确说法是按访问模式选择。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-pg-hash",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-d01",
+      "from": "d-load-factor",
+      "to": "d-hash-table",
+      "type": "explains",
+      "predicate": "决定冲突率与扩容时机，是哈希表性能的关键参数",
+      "reason": "性能分析必谈 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-d02",
+      "from": "d-hash-table",
+      "to": "d-collision",
+      "type": "causes",
+      "predicate": "不同键映射到同一槽位时产生冲突",
+      "reason": "鸽巢原理 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-d03",
+      "from": "d-collision",
+      "to": "d-load-factor",
+      "type": "constrained_by",
+      "predicate": "装载因子越高冲突概率越大",
+      "reason": "两者是同一性能权衡的两面 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-d04",
+      "from": "d-btree",
+      "to": "d-bplus",
+      "type": "prerequisite_for",
+      "predicate": "B+ 树是 B 树的变体，先理解 B 树才能理解差异",
+      "reason": "结构继承关系 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-d05",
+      "from": "d-bplus",
+      "to": "d-clustered-index",
+      "type": "implements",
+      "predicate": "InnoDB 用树结构组织聚簇索引；官方文档措辞为 B-tree index",
+      "reason": "跨领域：数据结构 → 数据库",
+      "status": "confirmed",
+      "source_refs": [
+        "src-mysql-rowformat"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-d06",
+      "from": "d-bplus",
+      "to": "d-secondary-index",
+      "type": "implements",
+      "predicate": "二级索引同样是树结构，但节点只含索引列与主键列",
+      "reason": "跨领域：数据结构 → 数据库",
+      "status": "confirmed",
+      "source_refs": [
+        "src-mysql-rowformat"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-d07",
+      "from": "d-clustered-index",
+      "to": "d-secondary-index",
+      "type": "contrasts_with",
+      "predicate": "前者节点含全部列值，后者只含索引列与主键列",
+      "reason": "官方文档直接对照",
+      "status": "confirmed",
+      "source_refs": [
+        "src-mysql-rowformat"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-d08",
+      "from": "d-secondary-index",
+      "to": "d-bookmark-lookup",
+      "type": "causes",
+      "predicate": "节点不含全部列值，需要完整行时必须再查聚簇索引",
+      "reason": "回表的直接成因",
+      "status": "confirmed",
+      "source_refs": [
+        "src-mysql-rowformat",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-d09",
+      "from": "d-cover-index",
+      "to": "d-bookmark-lookup",
+      "type": "resolves",
+      "predicate": "查询列全部在二级索引中时无需回表",
+      "reason": "覆盖索引消除回表",
+      "status": "confirmed",
+      "source_refs": [
+        "src-mysql-rowformat",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-d10",
+      "from": "d-hash-table",
+      "to": "d-hash-vs-btree",
+      "type": "applies_to",
+      "predicate": "哈希索引以哈希表为底层结构，桶页对应哈希表的桶",
+      "reason": "跨领域：数据结构 → 数据库",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-hash",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-d11",
+      "from": "d-bplus",
+      "to": "d-hash-vs-btree",
+      "type": "applies_to",
+      "predicate": "B 树索引支撑范围与排序，是与哈希索引分工的另一半",
+      "reason": "跨领域：数据结构 → 数据库",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-hash",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-d12",
+      "from": "d-hash-table",
+      "to": "d-bplus",
+      "type": "contrasts_with",
+      "predicate": "等值优先 vs 范围优先；结构差异决定适用查询模式",
+      "reason": "选择依据",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-hash",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-pg-hash",
+      "title": "PostgreSQL 13 官方文档 · 68.1 Hash Indexes Overview",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "68.1 Overview",
+      "url": "https://www.postgresql.org/docs/13/hash-intro.html",
+      "support": "Hash indexes support only the = operator, so WHERE clauses that specify range operations will not be able to take advantage of hash indexes. Each hash index tuple stores just the 4-byte hash value, not the actual column value. As a result, the absence of the column value also makes all hash index scans lossy. Hash indexes may be much smaller than B-trees when indexing longer data items such as UUIDs, URLs, etc.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-pg-iso",
+      "title": "PostgreSQL 官方文档 · 13.2 Transaction Isolation",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "13.2 Transaction Isolation / Table 13.1",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "support": "Read Committed is the default isolation level in PostgreSQL. In PostgreSQL, you can request any of the four standard transaction isolation levels, but internally only three distinct isolation levels are implemented, i.e., PostgreSQL's Read Uncommitted mode behaves like Read Committed. Table 13.1: Read committed — Dirty Read: Not possible; Nonrepeatable Read: Possible; Phantom Read: Possible; Serialization Anomaly: Possible. Repeatable read — Nonrepeatable Read: Not possible; Phantom Read: Allowed, but not in PG; Serialization Anomaly: Possible.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-copy",
+      "title": "Python 官方文档 · copy — 浅层及深层拷贝操作",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "copy — Shallow and deep copy operations",
+      "url": "https://docs.python.org/zh-cn/3/library/copy.html",
+      "support": "Python 的赋值语句不复制对象，而是创建目标和对象的绑定关系。 浅层复制构造一个新的复合对象，然后（在尽可能的范围内）将原始对象中找到的对象的引用插入其中。 深层复制构造一个新的复合对象，然后，递归地将在原始对象里找到的对象的副本插入其中。 deepcopy() 通过保留已复制对象的 memo 字典避免递归循环。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-thread",
+      "title": "Python 官方文档 · threading — Thread-based parallelism",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "threading / CPython implementation detail / GIL and performance considerations",
+      "url": "https://docs.python.org/3/library/threading.html",
+      "support": "In CPython, due to the Global Interpreter Lock, only one thread can execute Python code at once (even though certain performance-oriented libraries might overcome this limitation). The GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time. As of Python 3.13, free-threaded builds can disable the GIL, enabling true parallel execution of threads, but this feature is not available by default (see PEP 703).",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-capi",
+      "title": "Python 官方文档 · C API — Thread states and the global interpreter lock",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Thread states and the global interpreter lock",
+      "url": "https://docs.python.org/3/c-api/threads.html",
+      "support": "There's a global lock, called the global interpreter lock or GIL, that must be held by a thread before accessing Python objects. Without the lock, even the simplest operations could cause problems in a multi-threaded program: for example, when two threads simultaneously increment the reference count of the same object, the reference count could end up being incremented only once instead of twice. Additionally, the global interpreter lock is released around blocking I/O operations.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-datamodel",
+      "title": "Python 官方文档 · 3. 数据模型（3.9 中文版）",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "3. 数据模型 / 映射 / 字典",
+      "url": "https://docs.python.org/zh-cn/3.9/reference/datamodel.html",
+      "support": "字典会保留插入顺序，这意味着键将以它们被添加的顺序在字典中依次产生。替换某个现有的键不会改变其顺序，但是移除某个键再重新插入则会将其添加到末尾而不会保留其原有位置。 在 3.7 版更改：在 Python 3.6 版之前字典不会保留插入顺序。在 CPython 3.6 中插入顺序会被保留，但这在当时被当作是一个实现细节而非确定的语言特性。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-rfc9110",
+      "title": "RFC 9110 · HTTP Semantics · 9.2.2 Idempotent Methods",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Section 9.2.2 Idempotent Methods",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+      "support": "A request method is considered \"idempotent\" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request. Like the definition of safe, the idempotent property only applies to what has been explicitly requested by the user; a server is free to log each request separately, retain a revision history for each modification, or implement other non-idempotent actions for each idempotent request. Of the request methods defined by this specification, PUT, DELETE, and safe request methods are idempotent. 本轮已直接核对原文：RFC 9110 全文未定义 Idempotency-Key 请求头。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-mysql-rowformat",
+      "title": "MySQL 官方文档 · 17.10 InnoDB Row Formats",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "17.10 InnoDB Row Formats / 开头段落",
+      "url": "https://dev.mysql.com/doc/en/innodb-row-format.html",
+      "support": "The pages that make up each table are arranged in a tree data structure called a B-tree index. Table data and secondary indexes both use this type of structure. The B-tree index that represents an entire table is known as the clustered index, which is organized according to the primary key columns. The nodes of a clustered index data structure contain the values of all columns in the row. The nodes of a secondary index structure contain the values of index columns and primary key columns.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-sd-lln",
+      "title": "ScienceDirect Topics · Limit Theorem（弱大数定律与切比雪夫证明）",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Limit Theorem / Theorem 3.5.2",
+      "url": "https://www.sciencedirect.com/topics/mathematics/limit-theorem",
+      "support": "By Chebyshev's theorem, for any ε > 0, P(|Sn/n − μ| ≥ ε) ≤ σ²/(nε²). Thus, for any fixed ε, P(|Sn/n − μ| ≥ ε) → 0 as n → ∞. Equivalently, P(|Sn/n − μ| < ε) → 1 as n → ∞. A stronger version of this result is called the strong law of large numbers in which convergence is with probability 1.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-lancs-clt",
+      "title": "Lancaster University MATH230 · 25 The Central Limit Theorem",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Theorem 25.1 (The Central Limit Theorem)",
+      "url": "https://www.maths.lancs.ac.uk/~titman/MATH230/clt.html",
+      "support": "Theorem 25.1 (The Central Limit Theorem) Suppose X1,X2,… is a sequence of iid random variables with expectation μ and finite variance σ², then for any number −∞<x<∞, Pr(√n(X̄n−μ)/σ ≤ x) → Φ(x), n→∞, where X̄n=(1/n)ΣXi and Φ is the cdf of N(0,1). Whereas the WLLN only tells us that X̄n converges to μ the CLT gives us the stronger information that the deviations of X̄n from μ scaled by √n follow a N(0,σ²) distribution in the limit.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-cauchy-qa",
+      "title": "Cross Validated / Math StackExchange · 柯西分布期望不存在与样本均值不收敛",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Why does the Cauchy distribution have no mean?（含 E[X⁺]=+∞ 的显式推导）",
+      "url": "https://stats.stackexchange.com/a/43306",
+      "support": "If you average n independent Cauchy random variables, the result does not converge to 0 as n→∞ with probability 1. It stays a Cauchy distribution of the same size. 显式推导：E[X⁺·1_(0,L]] = ∫₀ᴸ x/(π(1+x²))dx = log(1+L²)/(2π) → +∞，故 E[X⁺]=+∞、E[X⁻]=−∞，E[X] 无定义。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-synthesis",
+      "title": "模型综合（本轮未核验）",
+      "kind": "model_synthesis",
+      "verification": "unverified",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "note": "由 Skill 在本轮构建中补充，没有可引用原文；使用前必须自行核验。",
+      "retrieved_at": "2026-12-04"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-d-user",
+      "title": "用户原话（虚构演示）",
+      "text": "我以前一直以为 B+ 树就是 B 树，两个是一回事，面试官问我区别我直接卡住了。",
+      "node_ids": [
+        "d-btree",
+        "d-bplus"
+      ],
+      "scene": "learning",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-build",
+      "type": "learning",
+      "title": "构建教学演示网络",
+      "at": "2026-12-04T03:00:00Z",
+      "base_revision": 0
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ds-index-choice",
+      "title": "按查询模式选索引",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "d-hash-vs-btree"
+      ],
+      "dimension": "application",
+      "prompt": "一张订单表有如下两类查询：① WHERE order_no = ?；② WHERE created_at BETWEEN ? AND ? ORDER BY created_at。请说明各自能否用哈希索引，为什么，并指出依据。",
+      "reference_answer": "①可以用哈希索引，因为只涉及 = 运算符；②不能用哈希索引，因为哈希索引只支持 = 运算符，范围条件无法利用它，需要 B 树索引（可按顺序取回数据）。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出哈希索引只支持 = 运算符",
+        "说明范围查询需要 B 树索引",
+        "给出依据（官方文档表述或等价理由）"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先想：哈希索引节点里存的是什么？它保留顺序吗？"
+        },
+        {
+          "level": 2,
+          "text": "范围查询需要按顺序访问，哈希索引能提供顺序吗？"
+        },
+        {
+          "level": 3,
+          "text": "结论：等值用哈希，范围/排序用 B 树。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-ds-cover",
+      "title": "判断是否回表",
+      "kind": "transfer",
+      "node_ids": [
+        "d-cover-index"
+      ],
+      "dimension": "application",
+      "prompt": "表有主键 id、二级索引 idx_user(user_id)，查询 SELECT user_id, id FROM orders WHERE user_id = 1001。请判断是否需要回表并说明理由；如果换成 SELECT user_id, amount 则结论如何变化？",
+      "reference_answer": "第一个查询不需要回表：所需列 user_id 与 id 都在二级索引节点中（索引列 + 主键列）。第二个查询需要回表：amount 不在二级索引节点中，必须回到聚簇索引读取。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出二级索引节点包含索引列与主键列",
+        "判断第一个查询无需回表",
+        "判断第二个查询需要回表"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先回忆：二级索引节点里存了哪些列？"
+        },
+        {
+          "level": 2,
+          "text": "id 是主键列，它会不会出现在二级索引节点里？"
+        },
+        {
+          "level": 3,
+          "text": "amount 不在索引里，所以必须再查一次聚簇索引。"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "attempts": [],
+  "review_state": [],
+  "job_requirements": [
+    {
+      "id": "job-ds-backend",
+      "title": "后端开发实习（虚构教学 JD，不对应真实公司）",
+      "quote": "熟悉常见数据结构与 MySQL 索引原理，能解释聚簇索引、二级索引与回表。",
+      "node_ids": [
+        "d-hash-table",
+        "d-bplus",
+        "d-clustered-index",
+        "d-secondary-index",
+        "d-bookmark-lookup"
+      ],
+      "state": "thin",
+      "source_refs": [
+        "src-demo"
+      ],
+      "scope": "虚构教学 JD，不对应真实公司",
+      "practice_required": true
+    }
+  ],
+  "evidence": [],
+  "conflicts": [],
+  "focus_questions": [
+    {
+      "id": "focus-ds",
+      "question": "为了能解释「为什么范围查询要用 B 树索引而不用哈希索引」，我需要掌握什么？",
+      "node_ids": [
+        "d-hash-table",
+        "d-btree",
+        "d-bplus",
+        "d-hash-vs-btree",
+        "d-clustered-index"
+      ],
+      "status": "active"
+    }
+  ],
+  "layout": {},
+  "request_log": {},
+  "demo": true
+}

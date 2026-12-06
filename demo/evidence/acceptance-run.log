@@ -1,0 +1,193 @@
+=== 忆星图 VNext 验收复现 2026-12-05（7 领域；压力夹具现场生成、测后清理） ===
+{"nodes": 28, "edges": 38, "exercises": 6}
+{"status": "ok", "revision": 1, "output_paths": ["C:\\Users\\xuanyi\\Desktop\\memory-starmap\\.temp\\pkg\\memory-starmap\\fixtures\\demo-installed.json"]}
+{"status": "ok", "revision": 2, "request_id": "req-demo-index-increment", "changed": {"added": 6, "updated": 0, "reused": 0, "retracted": 0}, "warnings": ["模型综合内容仍需用户核对来源状态"]}
+{"status": "ok", "revision": 2, "output_paths": ["C:\\Users\\xuanyi\\Desktop\\memory-starmap\\.temp\\pkg\\memory-starmap\\demo\\starmap.html", "C:\\Users\\xuanyi\\Desktop\\memory-starmap\\.temp\\pkg\\memory-starmap\\demo\\workspace.snapshot.json"], "network_requests": 0, "note": "外链仅在用户主动点击时打开；浏览器草稿需导出补丁后合并"}
+{"status": "ok", "revision": 3, "request_id": "8a3d0fdb-5d73-46dd-bebb-c31df8b7d550", "changed": {"added": 1, "updated": 0, "reused": 0, "retracted": 0}, "warnings": ["模型综合内容仍需用户核对来源状态"]}
+{"status": "ok", "revision": 3, "output_paths": ["C:\\Users\\xuanyi\\Desktop\\memory-starmap\\.temp\\pkg\\memory-starmap\\demo\\starmap.html", "C:\\Users\\xuanyi\\Desktop\\memory-starmap\\.temp\\pkg\\memory-starmap\\demo\\workspace.snapshot.json"], "network_requests": 0, "note": "外链仅在用户主动点击时打开；浏览器草稿需导出补丁后合并"}
+C:\Users\xuanyi\Desktop\memory-starmap\.temp\pkg\memory-starmap\design-system.html
+C:\Users\xuanyi\Desktop\memory-starmap\.temp\pkg\memory-starmap\demo\design-system.html
+{
+  "checks": [
+    {
+      "name": "space_overview_is_data_driven",
+      "passed": true,
+      "detail": {
+        "nodes": "30",
+        "domains": "5"
+      }
+    },
+    {
+      "name": "node_uses_domain_token",
+      "passed": true,
+      "detail": "rgb(38, 121, 110)"
+    },
+    {
+      "name": "search_empty_state",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "relation_chip_navigates",
+      "passed": true,
+      "detail": "词频统计"
+    },
+    {
+      "name": "drawer_accessibility_state",
+      "passed": true,
+      "detail": {
+        "hidden": "false",
+        "scrim": "drawer-scrim open"
+      }
+    },
+    {
+      "name": "modal_focus_and_escape",
+      "passed": true,
+      "detail": "modal-bg"
+    },
+    {
+      "name": "design_page_sections",
+      "passed": true,
+      "detail": 10
+    },
+    {
+      "name": "design_page_mobile_no_overflow",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "empty_workspace_has_guidance",
+      "passed": true,
+      "detail": {
+        "visible": true,
+        "guide": true
+      }
+    }
+  ],
+  "console_errors": [],
+  "external_requests": [],
+  "passed": 9,
+  "failed": 0
+}
+{"status": "ok", "revision": 3, "nodes": 30, "edges": 42, "domains": ["career.backend", "cs.data-structures", "cs.database", "cs.python", "cs.systems"], "cross_domain_edges": 13, "candidate_edges": 2, "unassessed_nodes": 29, "unverified_sources": 2}
+500 nodes / 800 edges validated
+{
+  "environment": "Windows 11 / headless Chromium / Playwright Python",
+  "checks": [
+    {
+      "fixture": "100_150",
+      "load_seconds": 0.239,
+      "global_ready_seconds": 0.375,
+      "nodes": 100,
+      "edges": 150,
+      "search_results": 1,
+      "list_reachable": 100,
+      "js_heap_mb": 3.26,
+      "errors": [],
+      "target_under_2s": true
+    },
+    {
+      "fixture": "500_800",
+      "load_seconds": 0.302,
+      "global_ready_seconds": 0.977,
+      "nodes": 500,
+      "edges": 800,
+      "search_results": 1,
+      "list_reachable": 500,
+      "js_heap_mb": 5.2,
+      "errors": [],
+      "target_under_2s": true
+    }
+  ]
+}
+=== 压力产物已清理，运行单元/接口/卫生测试 ===
+test_duplicate_semantic_edge_reused (test_core.GraphTests.test_duplicate_semantic_edge_reused) ... ok
+test_t01_fixture_is_deep_semantic_network (test_core.GraphTests.test_t01_fixture_is_deep_semantic_network) ... ok
+test_t03_incremental_reuses_id_and_atomic_apply (test_core.GraphTests.test_t03_incremental_reuses_id_and_atomic_apply) ... ok
+test_t04_cross_domain_edge_is_specific (test_core.GraphTests.test_t04_cross_domain_edge_is_specific) ... ok
+test_t05_multi_parent_and_general_cycle_allowed_prereq_cycle_rejected (test_core.GraphTests.test_t05_multi_parent_and_general_cycle_allowed_prereq_cycle_rejected) ... ok
+test_t06_no_18_edge_limit (test_core.GraphTests.test_t06_no_18_edge_limit) ... ok
+test_t07_same_title_different_meaning_not_auto_merged (test_core.GraphTests.test_t07_same_title_different_meaning_not_auto_merged) ... ok
+test_t08_malicious_html_is_data_and_bad_endpoint_rejected (test_core.GraphTests.test_t08_malicious_html_is_data_and_bad_endpoint_rejected) ... ok
+test_t09_request_id_different_payload_conflict (test_core.GraphTests.test_t09_request_id_different_payload_conflict) ... ok
+test_t09_stale_revision_conflict (test_core.GraphTests.test_t09_stale_revision_conflict) ... ok
+test_t10_export_import_roundtrip (test_core.GraphTests.test_t10_export_import_roundtrip) ... ok
+test_t10_migration_preserves_original_and_notes (test_core.GraphTests.test_t10_migration_preserves_original_and_notes) ... ok
+test_t11_exercise_public_hides_reference (test_core.GraphTests.test_t11_exercise_public_hides_reference) ... ok
+test_t12_atomic_attempt_and_schedule (test_core.GraphTests.test_t12_atomic_attempt_and_schedule) ... ok
+test_t12_hint_and_unverified_do_not_claim_delayed_mastery (test_core.GraphTests.test_t12_hint_and_unverified_do_not_claim_delayed_mastery) ... ok
+test_t12_review_plan_respects_budget (test_core.GraphTests.test_t12_review_plan_respects_budget) ... ok
+test_t13_jd_evidence_stays_thin_after_self_report (test_core.GraphTests.test_t13_jd_evidence_stays_thin_after_self_report) ... ok
+test_t19_compiled_html_escapes_script_data (test_core.GraphTests.test_t19_compiled_html_escapes_script_data) ... ok
+test_undo_restores_previous_snapshot (test_core.GraphTests.test_undo_restores_previous_snapshot) ... ok
+test_design_doc_forbids_fake_ai_panels (test_design.DesignSystemTests.test_design_doc_forbids_fake_ai_panels)
+静态 HTML 不得内嵌 AI 对话面板；规范必须写明这条边界。 ... ok
+test_design_doc_matches_runtime_tokens (test_design.DesignSystemTests.test_design_doc_matches_runtime_tokens)
+DESIGN-SYSTEM.md 必须记录当前运行时令牌值，防止文档与实现悄悄漂移。 ... ok
+test_design_page_is_self_contained (test_design.DesignSystemTests.test_design_page_is_self_contained) ... ok
+test_runtime_tokens_match_machine_readable_mirror (test_design.DesignSystemTests.test_runtime_tokens_match_machine_readable_mirror) ... ok
+test_all_domains_validate (test_domains.DomainFixtureTests.test_all_domains_validate) ... ok
+test_career_general_archive_and_report_cert_verified (test_domains.DomainFixtureTests.test_career_general_archive_and_report_cert_verified)
+报到证取消与严禁个人自带档案必须有政府原文支持。 ... ok
+test_career_general_keeps_external_attribution_candidate (test_domains.DomainFixtureTests.test_career_general_keeps_external_attribution_candidate)
+非技术岗复盘同样必须保留外部归因候选。 ... ok
+test_career_general_legal_basis_is_verified (test_domains.DomainFixtureTests.test_career_general_legal_basis_is_verified)
+跨专业夹具的法条节点必须绑定已核验原文，分档上限与次数限制不得缺失。 ... ok
+test_career_general_local_policy_stays_unverified (test_domains.DomainFixtureTests.test_career_general_local_policy_stays_unverified)
+地方补贴/企业隐性要求必须保持 unverified，相关边不得 confirmed。 ... ok
+test_career_general_star_exercise_requires_evidence_gaps (test_domains.DomainFixtureTests.test_career_general_star_exercise_requires_evidence_gaps)
+STAR 重写练习必须把 evidence_gaps 写进判据，不得鼓励编造结果。 ... ok
+test_confirmed_edges_require_verified_source (test_domains.DomainFixtureTests.test_confirmed_edges_require_verified_source)
+「已确认」必须意味着有可核对的原文支持，而不是模型觉得对。 ... ok
+test_engineering_fixture_corrects_rfc_misconception (test_domains.DomainFixtureTests.test_engineering_fixture_corrects_rfc_misconception)
+RFC 9110 未定义 Idempotency-Key 这一纠正必须真实存在于夹具中。 ... ok
+test_error_correction_pattern_preserves_original (test_domains.DomainFixtureTests.test_error_correction_pattern_preserves_original)
+纠错不得覆盖原文：用户错误原话与模型纠正必须能同时存在。 ... ok
+test_every_edge_predicate_is_a_statement (test_domains.DomainFixtureTests.test_every_edge_predicate_is_a_statement)
+谓词必须能读成命题；'相关' 这类空洞谓词不允许。 ... ok
+test_every_node_has_source_and_summary (test_domains.DomainFixtureTests.test_every_node_has_source_and_summary) ... ok
+test_every_workspace_has_cross_domain_edges (test_domains.DomainFixtureTests.test_every_workspace_has_cross_domain_edges)
+跨领域连接必须真实存在；否则跨主题融合能力无从验证。 ... ok
+test_exercises_are_bound_and_differentiated (test_domains.DomainFixtureTests.test_exercises_are_bound_and_differentiated)
+练习必须绑定节点、有 1–3 级提示、有判据，且各题提示不得雷同。 ... ok
+test_interview_fixture_keeps_external_attribution_candidate (test_domains.DomainFixtureTests.test_interview_fixture_keeps_external_attribution_candidate)
+面试复盘必须保留外部归因候选，且不得把候选写成结论。 ... ok
+test_job_requirements_map_to_existing_nodes (test_domains.DomainFixtureTests.test_job_requirements_map_to_existing_nodes) ... ok
+test_math_fixture_has_real_derivation_and_counterexample (test_domains.DomainFixtureTests.test_math_fixture_has_real_derivation_and_counterexample) ... ok
+test_no_mastery_claims_anywhere (test_domains.DomainFixtureTests.test_no_mastery_claims_anywhere)
+不得出现掌握度/评分主张字段。 ... ok
+test_no_orphan_nodes (test_domains.DomainFixtureTests.test_no_orphan_nodes)
+每个节点都必须参与至少一条语义关系，或被 focus/job 引用。 ... ok
+test_notes_are_user_words_and_reference_real_nodes (test_domains.DomainFixtureTests.test_notes_are_user_words_and_reference_real_nodes) ... ok
+test_relation_evidence_tiers_are_real (test_domains.DomainFixtureTests.test_relation_evidence_tiers_are_real)
+模型推断的关系必须标 candidate，不能与有依据的关系混为一谈。 ... ok
+test_unverified_content_is_not_presented_as_verified (test_domains.DomainFixtureTests.test_unverified_content_is_not_presented_as_verified)
+模型综合来源必须明确标 unverified，且不得作为 verified_support 使用。 ... ok
+test_verified_sources_carry_url_and_quote (test_domains.DomainFixtureTests.test_verified_sources_carry_url_and_quote) ... ok
+test_dimension_must_match_exercise (test_learning_audit.AuditFixTests.test_dimension_must_match_exercise) ... ok
+test_evidence_must_belong_to_exercise_node (test_learning_audit.AuditFixTests.test_evidence_must_belong_to_exercise_node) ... ok
+test_gap_when_no_mappable_knowledge (test_learning_audit.AuditFixTests.test_gap_when_no_mappable_knowledge) ... ok
+test_hint_level_cannot_exceed_exercise_hints (test_learning_audit.AuditFixTests.test_hint_level_cannot_exceed_exercise_hints) ... ok
+test_model_pass_requires_criterion_results (test_learning_audit.AuditFixTests.test_model_pass_requires_criterion_results) ... ok
+test_objective_pass_rejected_when_criterion_failed (test_learning_audit.AuditFixTests.test_objective_pass_rejected_when_criterion_failed) ... ok
+test_objective_pass_requires_real_execution_record (test_learning_audit.AuditFixTests.test_objective_pass_requires_real_execution_record) ... ok
+test_repeat_within_24h_does_not_grow_interval (test_learning_audit.AuditFixTests.test_repeat_within_24h_does_not_grow_interval) ... ok
+test_requirement_covered_requires_full_delayed_strong_application_evidence (test_learning_audit.AuditFixTests.test_requirement_covered_requires_full_delayed_strong_application_evidence) ... ok
+test_requirement_never_covered_by_self_report (test_learning_audit.AuditFixTests.test_requirement_never_covered_by_self_report) ... ok
+test_user_artifact_requires_reference (test_learning_audit.AuditFixTests.test_user_artifact_requires_reference) ... ok
+test_workspace_validation_rejects_mismatched_attempt (test_learning_audit.AuditFixTests.test_workspace_validation_rejects_mismatched_attempt) ... ok
+test_layout_hints_do_not_change_revision (test_learning_audit.LayoutHintTests.test_layout_hints_do_not_change_revision) ... ok
+test_return_correction_appends_block_without_rewriting_original (test_learning_audit.ReturnFlowTests.test_return_correction_appends_block_without_rewriting_original) ... ok
+test_return_marks_ai_content_unverified_and_keeps_user_words (test_learning_audit.ReturnFlowTests.test_return_marks_ai_content_unverified_and_keeps_user_words) ... ok
+test_return_rejects_capability_evidence_from_model (test_learning_audit.ReturnFlowTests.test_return_rejects_capability_evidence_from_model) ... ok
+test_return_rejects_duplicate_node_and_mastery_claim (test_learning_audit.ReturnFlowTests.test_return_rejects_duplicate_node_and_mastery_claim) ... ok
+test_return_rejects_objective_evidence_without_execution (test_learning_audit.ReturnFlowTests.test_return_rejects_objective_evidence_without_execution) ... ok
+test_generator_still_present_so_perf_test_is_reproducible (test_package_hygiene.PackageHygieneTests.test_generator_still_present_so_perf_test_is_reproducible) ... ok
+test_no_bulk_numbered_repeated_titles (test_package_hygiene.PackageHygieneTests.test_no_bulk_numbered_repeated_titles) ... ok
+test_synthetic_fixtures_are_not_shipped (test_package_hygiene.PackageHygieneTests.test_synthetic_fixtures_are_not_shipped) ... ok
+
+----------------------------------------------------------------------
+Ran 66 tests in 1.765s
+
+OK
+ACCEPTANCE COMPLETE: unit + browser + performance + incremental + attempt merge (7 domains)

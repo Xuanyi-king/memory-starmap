@@ -1,0 +1,960 @@
+{
+  "schema_version": 4,
+  "workspace_id": "starmap-domain-db",
+  "title": "数据库索引与事务隔离（多领域验收夹具）",
+  "revision": 1,
+  "created_at": "2026-12-04T03:00:00Z",
+  "updated_at": "2026-12-04T03:00:00Z",
+  "nodes": [
+    {
+      "id": "db-hash-table",
+      "type": "concept",
+      "title": "哈希表",
+      "aliases": [],
+      "domain": "cs.datastructure",
+      "summary": "通过哈希函数把键映射到槽位的表结构；数据库哈希索引以它为底层结构。",
+      "blocks": [
+        {
+          "id": "b-c6d38c96b974",
+          "kind": "text",
+          "heading": "核心",
+          "text": "hash(key) → 槽位；等值查找不需要逐个比较。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-de2f969d48d6",
+          "kind": "text",
+          "heading": "在索引中的对应",
+          "text": "哈希索引的「桶页」对应哈希表的桶；桶满时追加溢出页。",
+          "source_refs": [
+            "src-pg-hash",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis",
+        "src-pg-hash"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "db-hash-index",
+      "type": "concept",
+      "title": "哈希索引",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "只支持等值比较的索引类型；范围条件无法利用它。",
+      "blocks": [
+        {
+          "id": "b-d66fb0203776",
+          "kind": "text",
+          "heading": "官方依据",
+          "text": "Hash indexes support only the = operator, so WHERE clauses that specify range operations will not be able to take advantage of hash indexes.",
+          "source_refs": [
+            "src-pg-hash"
+          ]
+        },
+        {
+          "id": "b-74f6367dc9aa",
+          "kind": "text",
+          "heading": "lossy 特性",
+          "text": "Each hash index tuple stores just the 4-byte hash value, not the actual column value. As a result, the absence of the column value also makes all hash index scans lossy. 索引里不存原值，扫描后需要回表核对。",
+          "source_refs": [
+            "src-pg-hash"
+          ]
+        },
+        {
+          "id": "b-b9581e5ee1ff",
+          "kind": "text",
+          "heading": "体积优势",
+          "text": "Hash indexes may be much smaller than B-trees when indexing longer data items such as UUIDs, URLs, etc.",
+          "source_refs": [
+            "src-pg-hash"
+          ]
+        },
+        {
+          "id": "b-506ecd4463dd",
+          "kind": "text",
+          "heading": "限制",
+          "text": "只支持单列索引，不允许唯一性检查。",
+          "source_refs": [
+            "src-pg-hash"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-pg-hash"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "db-btree-index",
+      "type": "concept",
+      "title": "B 树索引",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "能处理等值与范围查询、并可按顺序取回数据的索引类型；是默认索引类型。",
+      "blocks": [
+        {
+          "id": "b-23fb64f50f03",
+          "kind": "text",
+          "heading": "能力",
+          "text": "可处理可排序数据上的等值查询与范围查询；BETWEEN、IN、IS NULL 等也可通过它实现。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-c93f8977f455",
+          "kind": "text",
+          "heading": "排序取回",
+          "text": "B 树索引也可用于按排序顺序取回数据；这不总比扫描加排序快，但常常有帮助。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-f5c9ef9e1678",
+          "kind": "text",
+          "heading": "前缀匹配",
+          "text": "模式为常量且锚定在字符串起始位置时，LIKE 'foo%' 可用索引；LIKE '%bar' 不能。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "db-range-query",
+      "type": "concept",
+      "title": "范围查询",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "按区间条件筛选行的查询；它要求索引保留键的顺序。",
+      "blocks": [
+        {
+          "id": "b-9123289c1737",
+          "kind": "text",
+          "heading": "形式",
+          "text": "WHERE col BETWEEN a AND b、col > a、col < b、ORDER BY col 等。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-efcac96ba7d7",
+          "kind": "text",
+          "heading": "对索引的要求",
+          "text": "必须能按顺序访问键；哈希结构不保留顺序，因此无法支撑。",
+          "source_refs": [
+            "src-pg-hash",
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-pg-hash",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "db-isolation",
+      "type": "concept",
+      "title": "事务隔离级别",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "控制并发事务之间可见性的级别；SQL 标准定义四级，PostgreSQL 内部只实现三种。",
+      "blocks": [
+        {
+          "id": "b-cc647256c8b9",
+          "kind": "text",
+          "heading": "标准四级",
+          "text": "SQL 标准定义四个隔离级别；最严格的是 Serializable。",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        },
+        {
+          "id": "b-e225e0c77845",
+          "kind": "text",
+          "heading": "PostgreSQL 的实现",
+          "text": "In PostgreSQL, you can request any of the four standard transaction isolation levels, but internally only three distinct isolation levels are implemented, i.e., PostgreSQL's Read Uncommitted mode behaves like Read Committed.",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        },
+        {
+          "id": "b-01c525bead28",
+          "kind": "text",
+          "heading": "默认级别",
+          "text": "Read Committed is the default isolation level in PostgreSQL.",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "db-read-committed",
+      "type": "concept",
+      "title": "读已提交（Read Committed）",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "PostgreSQL 默认级别；语句只能看到它开始前已提交的数据。",
+      "blocks": [
+        {
+          "id": "b-359974732574",
+          "kind": "text",
+          "heading": "官方表述",
+          "text": "When a transaction uses this isolation level, a SELECT query (without a FOR UPDATE/SHARE clause) sees only data committed before the query began; it never sees either uncommitted data or changes committed by concurrent transactions during the query's execution.",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        },
+        {
+          "id": "b-6da9451d9a7e",
+          "kind": "text",
+          "heading": "关键后果",
+          "text": "Also note that two successive SELECT commands can see different data, even though they are within a single transaction, if other transactions commit changes after the first SELECT starts and before the second SELECT starts.",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        },
+        {
+          "id": "b-0c64a3aeb909",
+          "kind": "text",
+          "heading": "允许的异常",
+          "text": "Table 13.1：Read committed 下不可重复读 Possible、幻读 Possible、序列化异常 Possible；脏读 Not possible。",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "db-repeatable-read",
+      "type": "concept",
+      "title": "可重复读（Repeatable Read）",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "事务内所有语句只能看到首个查询或数据修改语句执行前已提交的数据。",
+      "blocks": [
+        {
+          "id": "b-acb89cc0f009",
+          "kind": "text",
+          "heading": "官方表述",
+          "text": "REPEATABLE READ: All statements of the current transaction can only see rows committed before the first query or data-modification statement was executed in this transaction.",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        },
+        {
+          "id": "b-a4cbdf46b5e9",
+          "kind": "text",
+          "heading": "与标准的关系",
+          "text": "Table 13.1：Repeatable read 下不可重复读 Not possible；幻读标注为「Allowed, but not in PG」；序列化异常 Possible。",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        },
+        {
+          "id": "b-378dd88b0f97",
+          "kind": "counterexample",
+          "heading": "易错点",
+          "text": "「PostgreSQL 的可重复读允许幻读」是错的——标准允许，但 PostgreSQL 的实现不允许。",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "db-nonrepeatable",
+      "type": "concept",
+      "title": "不可重复读",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "同一事务内两次读取同一行，第二次发现数据已被其他已提交事务修改。",
+      "blocks": [
+        {
+          "id": "b-c23e84882b83",
+          "kind": "text",
+          "heading": "定义",
+          "text": "A transaction re-reads data it has previously read and finds that data has been modified by another transaction (that committed since the initial read).",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        },
+        {
+          "id": "b-910ef834c4df",
+          "kind": "text",
+          "heading": "在 PostgreSQL 中",
+          "text": "读已提交下可能发生；可重复读下不会发生。",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "db-phantom",
+      "type": "concept",
+      "title": "幻读",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "同一事务重新执行同一范围查询，返回的行集因其他已提交事务而改变。",
+      "blocks": [
+        {
+          "id": "b-9eab83717497",
+          "kind": "text",
+          "heading": "定义",
+          "text": "A transaction re-executes a query returning a set of rows that satisfy a search condition and finds that the set of rows satisfying the condition has changed due to another recently-committed transaction.",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        },
+        {
+          "id": "b-74a53764e8e5",
+          "kind": "text",
+          "heading": "在 PostgreSQL 中",
+          "text": "读已提交下可能发生；可重复读的实现不允许幻读（标准允许）。",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "db-mvcc",
+      "type": "mechanism",
+      "title": "多版本并发控制（MVCC）",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "通过保存行的多个版本实现隔离；PostgreSQL 的隔离级别建立在它之上。",
+      "blocks": [
+        {
+          "id": "b-c738c32f640f",
+          "kind": "text",
+          "heading": "官方依据",
+          "text": "PostgreSQL's Read Uncommitted mode behaves like Read Committed. This is because it is the only sensible way to map the standard isolation levels to PostgreSQL's multiversion concurrency control architecture.",
+          "source_refs": [
+            "src-pg-iso"
+          ]
+        },
+        {
+          "id": "b-38d597d8a572",
+          "kind": "text",
+          "heading": "含义",
+          "text": "读操作看到的是某一时刻的快照版本，因此读不阻塞写、写不阻塞读。",
+          "source_refs": [
+            "src-pg-iso",
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-84806ff3385b",
+          "kind": "text",
+          "heading": "边界",
+          "text": "MVCC 不自动消除所有并发异常；丢失更新仍需显式锁、版本校验或更高隔离级别。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-pg-iso",
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "db-lost-update",
+      "type": "cause",
+      "title": "丢失更新",
+      "aliases": [],
+      "domain": "cs.database",
+      "summary": "两个事务各自读-改-写同一行，后提交者覆盖先提交者的修改。",
+      "blocks": [
+        {
+          "id": "b-44be9f310552",
+          "kind": "text",
+          "heading": "典型场景",
+          "text": "SELECT 余额 → 计算新值 → UPDATE；两个事务都基于旧值计算，后写者覆盖前写者。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-7af1c0bb7013",
+          "kind": "text",
+          "heading": "为什么 MVCC 不够",
+          "text": "MVCC 保证读到一致快照，但「读-改-写」跨越多个语句，两个事务的快照可以同时有效，因此仍会丢失更新。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        },
+        {
+          "id": "b-8749df9be886",
+          "kind": "text",
+          "heading": "对策",
+          "text": "SELECT ... FOR UPDATE、乐观版本号校验、或提高到可重复读/串行化；本条对策为模型综合，具体效果需结合业务与数据库版本核验。",
+          "source_refs": [
+            "src-synthesis"
+          ]
+        }
+      ],
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "status": "active",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-db01",
+      "from": "db-hash-index",
+      "to": "db-hash-table",
+      "type": "implements",
+      "predicate": "哈希索引以哈希表为底层结构，桶页对应哈希表的桶",
+      "reason": "跨领域：数据库 → 数据结构",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-hash",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db02",
+      "from": "db-hash-index",
+      "to": "db-range-query",
+      "type": "constrained_by",
+      "predicate": "只支持 = 运算符，范围条件无法利用哈希索引",
+      "reason": "官方文档直接表述",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-hash"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db03",
+      "from": "db-btree-index",
+      "to": "db-range-query",
+      "type": "supports",
+      "predicate": "可按顺序存储键，等值与范围查询都能使用",
+      "reason": "与哈希索引形成分工 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db04",
+      "from": "db-hash-index",
+      "to": "db-btree-index",
+      "type": "contrasts_with",
+      "predicate": "等值专用 vs 等值与范围兼顾；体积与能力各有取舍",
+      "reason": "索引选择的核心对照",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-hash",
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db05",
+      "from": "db-isolation",
+      "to": "db-read-committed",
+      "type": "contains",
+      "predicate": "是标准四级之一，也是 PostgreSQL 默认级别",
+      "reason": "层级包含",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db06",
+      "from": "db-isolation",
+      "to": "db-repeatable-read",
+      "type": "contains",
+      "predicate": "是标准四级之一",
+      "reason": "层级包含",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db07",
+      "from": "db-read-committed",
+      "to": "db-nonrepeatable",
+      "type": "causes",
+      "predicate": "同一事务两次 SELECT 可能看到不同数据",
+      "reason": "官方文档明确说明",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db08",
+      "from": "db-read-committed",
+      "to": "db-phantom",
+      "type": "causes",
+      "predicate": "范围条件重新执行可能返回不同行集",
+      "reason": "Table 13.1 标注 Possible",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db09",
+      "from": "db-repeatable-read",
+      "to": "db-nonrepeatable",
+      "type": "refutes",
+      "predicate": "可重复读下不可重复读 Not possible",
+      "reason": "Table 13.1 直接标注",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db10",
+      "from": "db-repeatable-read",
+      "to": "db-phantom",
+      "type": "refutes",
+      "predicate": "PostgreSQL 的可重复读实现不允许幻读（标准允许）",
+      "reason": "Table 13.1「Allowed, but not in PG」",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db11",
+      "from": "db-mvcc",
+      "to": "db-isolation",
+      "type": "explains",
+      "predicate": "PostgreSQL 用多版本并发控制实现隔离级别",
+      "reason": "官方文档说明架构原因",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db12",
+      "from": "db-mvcc",
+      "to": "db-read-committed",
+      "type": "explains",
+      "predicate": "读已提交下每条语句取新快照，因此两次 SELECT 可能不同",
+      "reason": "机制解释现象",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db13",
+      "from": "db-nonrepeatable",
+      "to": "db-phantom",
+      "type": "contrasts_with",
+      "predicate": "前者是同一行两次读不同，后者是同一范围行集变化",
+      "reason": "两者常被混淆",
+      "status": "confirmed",
+      "source_refs": [
+        "src-pg-iso"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db14",
+      "from": "db-lost-update",
+      "to": "db-mvcc",
+      "type": "constrained_by",
+      "predicate": "MVCC 保证快照一致，但跨语句的读-改-写仍会丢失更新",
+      "reason": "MVCC 的边界 ｜ 无已核验来源支持，按依据分级降级为候选关系",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "e-db15",
+      "from": "db-lost-update",
+      "to": "db-isolation",
+      "type": "constrained_by",
+      "predicate": "是否发生取决于隔离级别与是否使用显式锁/版本校验",
+      "reason": "对策需结合业务",
+      "status": "candidate",
+      "source_refs": [
+        "src-synthesis"
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-pg-hash",
+      "title": "PostgreSQL 13 官方文档 · 68.1 Hash Indexes Overview",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "68.1 Overview",
+      "url": "https://www.postgresql.org/docs/13/hash-intro.html",
+      "support": "Hash indexes support only the = operator, so WHERE clauses that specify range operations will not be able to take advantage of hash indexes. Each hash index tuple stores just the 4-byte hash value, not the actual column value. As a result, the absence of the column value also makes all hash index scans lossy. Hash indexes may be much smaller than B-trees when indexing longer data items such as UUIDs, URLs, etc.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-pg-iso",
+      "title": "PostgreSQL 官方文档 · 13.2 Transaction Isolation",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "13.2 Transaction Isolation / Table 13.1",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "support": "Read Committed is the default isolation level in PostgreSQL. In PostgreSQL, you can request any of the four standard transaction isolation levels, but internally only three distinct isolation levels are implemented, i.e., PostgreSQL's Read Uncommitted mode behaves like Read Committed. Table 13.1: Read committed — Dirty Read: Not possible; Nonrepeatable Read: Possible; Phantom Read: Possible; Serialization Anomaly: Possible. Repeatable read — Nonrepeatable Read: Not possible; Phantom Read: Allowed, but not in PG; Serialization Anomaly: Possible.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-copy",
+      "title": "Python 官方文档 · copy — 浅层及深层拷贝操作",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "copy — Shallow and deep copy operations",
+      "url": "https://docs.python.org/zh-cn/3/library/copy.html",
+      "support": "Python 的赋值语句不复制对象，而是创建目标和对象的绑定关系。 浅层复制构造一个新的复合对象，然后（在尽可能的范围内）将原始对象中找到的对象的引用插入其中。 深层复制构造一个新的复合对象，然后，递归地将在原始对象里找到的对象的副本插入其中。 deepcopy() 通过保留已复制对象的 memo 字典避免递归循环。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-thread",
+      "title": "Python 官方文档 · threading — Thread-based parallelism",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "threading / CPython implementation detail / GIL and performance considerations",
+      "url": "https://docs.python.org/3/library/threading.html",
+      "support": "In CPython, due to the Global Interpreter Lock, only one thread can execute Python code at once (even though certain performance-oriented libraries might overcome this limitation). The GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time. As of Python 3.13, free-threaded builds can disable the GIL, enabling true parallel execution of threads, but this feature is not available by default (see PEP 703).",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-capi",
+      "title": "Python 官方文档 · C API — Thread states and the global interpreter lock",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Thread states and the global interpreter lock",
+      "url": "https://docs.python.org/3/c-api/threads.html",
+      "support": "There's a global lock, called the global interpreter lock or GIL, that must be held by a thread before accessing Python objects. Without the lock, even the simplest operations could cause problems in a multi-threaded program: for example, when two threads simultaneously increment the reference count of the same object, the reference count could end up being incremented only once instead of twice. Additionally, the global interpreter lock is released around blocking I/O operations.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-py-datamodel",
+      "title": "Python 官方文档 · 3. 数据模型（3.9 中文版）",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "3. 数据模型 / 映射 / 字典",
+      "url": "https://docs.python.org/zh-cn/3.9/reference/datamodel.html",
+      "support": "字典会保留插入顺序，这意味着键将以它们被添加的顺序在字典中依次产生。替换某个现有的键不会改变其顺序，但是移除某个键再重新插入则会将其添加到末尾而不会保留其原有位置。 在 3.7 版更改：在 Python 3.6 版之前字典不会保留插入顺序。在 CPython 3.6 中插入顺序会被保留，但这在当时被当作是一个实现细节而非确定的语言特性。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-rfc9110",
+      "title": "RFC 9110 · HTTP Semantics · 9.2.2 Idempotent Methods",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Section 9.2.2 Idempotent Methods",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+      "support": "A request method is considered \"idempotent\" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request. Like the definition of safe, the idempotent property only applies to what has been explicitly requested by the user; a server is free to log each request separately, retain a revision history for each modification, or implement other non-idempotent actions for each idempotent request. Of the request methods defined by this specification, PUT, DELETE, and safe request methods are idempotent. 本轮已直接核对原文：RFC 9110 全文未定义 Idempotency-Key 请求头。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-mysql-rowformat",
+      "title": "MySQL 官方文档 · 17.10 InnoDB Row Formats",
+      "kind": "primary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "17.10 InnoDB Row Formats / 开头段落",
+      "url": "https://dev.mysql.com/doc/en/innodb-row-format.html",
+      "support": "The pages that make up each table are arranged in a tree data structure called a B-tree index. Table data and secondary indexes both use this type of structure. The B-tree index that represents an entire table is known as the clustered index, which is organized according to the primary key columns. The nodes of a clustered index data structure contain the values of all columns in the row. The nodes of a secondary index structure contain the values of index columns and primary key columns.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-sd-lln",
+      "title": "ScienceDirect Topics · Limit Theorem（弱大数定律与切比雪夫证明）",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Limit Theorem / Theorem 3.5.2",
+      "url": "https://www.sciencedirect.com/topics/mathematics/limit-theorem",
+      "support": "By Chebyshev's theorem, for any ε > 0, P(|Sn/n − μ| ≥ ε) ≤ σ²/(nε²). Thus, for any fixed ε, P(|Sn/n − μ| ≥ ε) → 0 as n → ∞. Equivalently, P(|Sn/n − μ| < ε) → 1 as n → ∞. A stronger version of this result is called the strong law of large numbers in which convergence is with probability 1.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-lancs-clt",
+      "title": "Lancaster University MATH230 · 25 The Central Limit Theorem",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Theorem 25.1 (The Central Limit Theorem)",
+      "url": "https://www.maths.lancs.ac.uk/~titman/MATH230/clt.html",
+      "support": "Theorem 25.1 (The Central Limit Theorem) Suppose X1,X2,… is a sequence of iid random variables with expectation μ and finite variance σ², then for any number −∞<x<∞, Pr(√n(X̄n−μ)/σ ≤ x) → Φ(x), n→∞, where X̄n=(1/n)ΣXi and Φ is the cdf of N(0,1). Whereas the WLLN only tells us that X̄n converges to μ the CLT gives us the stronger information that the deviations of X̄n from μ scaled by √n follow a N(0,σ²) distribution in the limit.",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-cauchy-qa",
+      "title": "Cross Validated / Math StackExchange · 柯西分布期望不存在与样本均值不收敛",
+      "kind": "secondary_source",
+      "verification": "verified_support",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "locator": "Why does the Cauchy distribution have no mean?（含 E[X⁺]=+∞ 的显式推导）",
+      "url": "https://stats.stackexchange.com/a/43306",
+      "support": "If you average n independent Cauchy random variables, the result does not converge to 0 as n→∞ with probability 1. It stays a Cauchy distribution of the same size. 显式推导：E[X⁺·1_(0,L]] = ∫₀ᴸ x/(π(1+x²))dx = log(1+L²)/(2π) → +∞，故 E[X⁺]=+∞、E[X⁻]=−∞，E[X] 无定义。",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "src-synthesis",
+      "title": "模型综合（本轮未核验）",
+      "kind": "model_synthesis",
+      "verification": "unverified",
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z",
+      "note": "由 Skill 在本轮构建中补充，没有可引用原文；使用前必须自行核验。",
+      "retrieved_at": "2026-12-04"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-db-user",
+      "title": "用户原话（虚构演示）",
+      "text": "我以为可重复读就是「不会幻读」，但也听说标准里可重复读是允许幻读的，到底哪个对？",
+      "node_ids": [
+        "db-repeatable-read",
+        "db-phantom"
+      ],
+      "scene": "learning",
+      "origin": "user_material",
+      "at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-build",
+      "type": "learning",
+      "title": "构建教学演示网络",
+      "at": "2026-12-04T03:00:00Z",
+      "base_revision": 0
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-db-anomaly",
+      "title": "判断并发异常",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "db-read-committed"
+      ],
+      "dimension": "application",
+      "prompt": "PostgreSQL 默认隔离级别下，事务 A 先 SELECT 某账户余额为 100；事务 B 把余额改为 80 并提交；事务 A 再次 SELECT 同一行。请判断 A 第二次读到什么，这属于哪种异常，以及在可重复读下结果如何变化。",
+      "reference_answer": "读已提交下 A 第二次读到 80，属于不可重复读（同一行两次读不同）。可重复读下 A 第二次仍读到 100，因为事务内所有语句只看首个查询前已提交的数据。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出默认级别是读已提交",
+        "判断第二次读到 80 并命名为不可重复读",
+        "说明可重复读下仍为 100"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "PostgreSQL 的默认隔离级别是什么？"
+        },
+        {
+          "level": 2,
+          "text": "读已提交下每条语句用的是同一个快照还是新快照？"
+        },
+        {
+          "level": 3,
+          "text": "可重复读下快照取自什么时候？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    },
+    {
+      "id": "ex-db-hash-range",
+      "title": "解释索引失效",
+      "kind": "relation_rebuild",
+      "node_ids": [
+        "db-hash-index"
+      ],
+      "dimension": "understanding",
+      "prompt": "某表在 created_at 上建了哈希索引，查询 WHERE created_at > '2026-01-01' 仍然很慢。请解释原因，并指出官方文档的表述。",
+      "reference_answer": "哈希索引只支持 = 运算符，范围条件无法利用哈希索引；且哈希索引元组只存 4 字节哈希值不存原值，扫描是 lossy 的。范围查询应使用 B 树索引。",
+      "accepted_predicates": [],
+      "criteria": [
+        "指出哈希索引只支持 = 运算符",
+        "说明范围条件无法利用哈希索引",
+        "给出 B 树索引的替代"
+      ],
+      "rubric_version": "v1",
+      "scope": "仅评价本题对应维度",
+      "version": 1,
+      "hints": [
+        {
+          "level": 1,
+          "text": "先想：哈希索引保留了键的顺序吗？"
+        },
+        {
+          "level": 2,
+          "text": "官方文档怎么描述哈希索引支持的运算符？"
+        },
+        {
+          "level": 3,
+          "text": "哪种索引能按顺序取回数据？"
+        }
+      ],
+      "created_at": "2026-12-04T03:00:00Z",
+      "updated_at": "2026-12-04T03:00:00Z"
+    }
+  ],
+  "attempts": [],
+  "review_state": [],
+  "job_requirements": [
+    {
+      "id": "job-db-dba",
+      "title": "数据库开发实习（虚构教学 JD，不对应真实公司）",
+      "quote": "理解索引类型与事务隔离级别，能分析等值/范围查询的索引选择与并发异常。",
+      "node_ids": [
+        "db-hash-index",
+        "db-btree-index",
+        "db-isolation",
+        "db-read-committed",
+        "db-repeatable-read",
+        "db-mvcc"
+      ],
+      "state": "thin",
+      "source_refs": [
+        "src-demo"
+      ],
+      "scope": "虚构教学 JD，不对应真实公司",
+      "practice_required": true
+    }
+  ],
+  "evidence": [],
+  "conflicts": [],
+  "focus_questions": [
+    {
+      "id": "focus-db",
+      "question": "为了能解释「为什么范围查询不能用哈希索引」以及「默认隔离级别下会发生哪些并发异常」，我需要掌握什么？",
+      "node_ids": [
+        "db-hash-index",
+        "db-btree-index",
+        "db-range-query",
+        "db-isolation",
+        "db-read-committed",
+        "db-mvcc"
+      ],
+      "status": "active"
+    }
+  ],
+  "layout": {},
+  "request_log": {},
+  "demo": true
+}

@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>忆星图 · 知识空间</title><meta name="description" content="把学习、连接与真实作答变成可追溯的个人知识网络。"><meta name="theme-color" content="#f4f5f1"><style>/* 忆星图 VNext · Quiet Intelligence
+   设计令牌是唯一视觉事实源；组件不得写死主题色。见 DESIGN-SYSTEM.md。
+   浅色知识工作台：暖白背景、墨绿品牌、低饱和领域色、点阵画布。 */
+:root {
+  --color-bg: #fafaf7;
+  --color-canvas: #f0f3ef;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-subtle: #f6f7f3;
+  --color-ink: #263b38;
+  --color-ink-secondary: #4a5f5b;
+  --color-muted: #7b8c88;
+  --color-border: #dfe5df;
+  --color-border-strong: #c5d0c9;
+  --color-accent: #26796e;
+  --color-accent-hover: #1d6359;
+  --color-accent-soft: #e4f0ec;
+  --color-focus: #b7791f;
+  --color-danger: #a8483e;
+  --color-danger-soft: #f8e9e6;
+  --color-warning: #976221;
+  --color-warning-soft: #f7efdf;
+  --color-domain-1: #26796e;
+  --color-domain-2: #3f6f8f;
+  --color-domain-3: #a9773f;
+  --color-domain-4: #5f7d5a;
+  --color-domain-5: #7c6f8c;
+  --color-domain-6: #5a7a80;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(38 59 56 / 5%), 0 2px 8px rgb(38 59 56 / 4%);
+  --shadow-md: 0 8px 24px rgb(38 59 56 / 8%), 0 2px 6px rgb(38 59 56 / 4%);
+  --shadow-lg: 0 24px 64px rgb(30 50 46 / 18%);
+  --ease-standard: cubic-bezier(.2, .8, .2, 1);
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --topbar-height: 72px;
+  --sidebar-width: 252px;
+  --drawer-width: 460px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { font-family: var(--font-sans); font-size: var(--text-md); color: var(--color-ink); background: var(--color-bg); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-focus) 72%, white); outline-offset: 3px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+::selection { background: var(--color-accent-soft); color: var(--color-accent-hover); }
+* { scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; }
+.skip-link { position: fixed; top: -60px; left: var(--space-4); z-index: 100; padding: 10px 16px; border-radius: var(--radius-md); background: var(--color-ink); color: white; }
+.skip-link:focus { top: var(--space-3); }
+.app { height: 100%; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); grid-template-rows: var(--topbar-height) minmax(0, 1fr); }
+
+/* 顶栏：身份 → 定位 → 视图 → 数据动作 */
+.topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-3); min-width: 0; padding: 0 var(--space-6); border-bottom: 1px solid var(--color-border); background: color-mix(in srgb, var(--color-bg) 94%, transparent); backdrop-filter: blur(12px); z-index: 4; }
+.brand-lockup { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: white; background: var(--color-accent); box-shadow: var(--shadow-sm); }
+.brand { font-size: 19px; font-weight: 720; letter-spacing: .08em; white-space: nowrap; }
+.brand span { color: var(--color-accent); }
+.subtitle { color: var(--color-muted); font-size: var(--text-sm); border-left: 1px solid var(--color-border); padding-left: var(--space-3); margin-left: var(--space-1); white-space: nowrap; }
+.spacer { flex: 1; }
+.search { display: flex; align-items: center; gap: var(--space-2); width: clamp(200px, 22vw, 320px); min-width: 160px; padding: 9px var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); transition: border-color var(--duration-fast), box-shadow var(--duration-fast); }
+.search:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-soft); }
+.search-icon { color: var(--color-muted); font-size: 17px; line-height: 1; }
+.search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font-size: var(--text-md); }
+.search input::placeholder { color: var(--color-muted); }
+.search kbd { flex-shrink: 0; padding: 1px 5px; border: 1px solid var(--color-border); border-radius: 4px; color: var(--color-muted); background: var(--color-surface-subtle); font: 10px var(--font-sans); }
+.control, .btn { min-height: 36px; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius-md); padding: 7px var(--space-3); font-size: var(--text-md); white-space: nowrap; transition: background var(--duration-fast), border-color var(--duration-fast), transform var(--duration-fast); }
+.control:hover, .btn:hover { border-color: var(--color-border-strong); background: var(--color-surface-subtle); }
+.control:active, .btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--color-accent); border-color: var(--color-accent); color: white; font-weight: 600; box-shadow: 0 2px 5px rgb(38 121 110 / 18%); }
+.btn.primary:hover { background: var(--color-accent-hover); }
+.btn.subtle { background: transparent; border-color: transparent; color: var(--color-ink-secondary); }
+.btn.small { min-height: 30px; padding: 4px 10px; font-size: var(--text-sm); }
+.seg { display: flex; padding: 3px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-subtle); }
+.seg button { min-height: 28px; border: 0; border-radius: var(--radius-sm); padding: 4px var(--space-3); color: var(--color-ink-secondary); background: transparent; font-size: var(--text-md); }
+.seg button.active { color: var(--color-accent-hover); background: var(--color-surface); font-weight: 600; box-shadow: var(--shadow-sm); }
+.mobile-menu { display: none; }
+
+/* 侧栏：空间概览 + 领域 + 学习入口 */
+.sidebar { min-height: 0; overflow: auto; padding: var(--space-5) var(--space-3) var(--space-4); border-right: 1px solid var(--color-border); background: var(--color-bg); z-index: 7; }
+.space-card { margin: 0 var(--space-1) var(--space-6); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.space-card-top { display: flex; align-items: center; gap: var(--space-2); color: var(--color-accent); font-size: var(--text-xs); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.space-card h1 { margin: var(--space-2) 0 var(--space-1); font-size: var(--text-lg); line-height: 1.4; }
+.space-card p { margin: 0; color: var(--color-ink-secondary); font-size: var(--text-sm); line-height: 1.6; }
+.space-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-1); margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.space-metrics div { display: flex; flex-direction: column; gap: 2px; }
+.space-metrics strong { font-size: 18px; font-weight: 680; font-variant-numeric: tabular-nums; }
+.space-metrics span { color: var(--color-muted); font-size: 10px; }
+.side-title { display: flex; align-items: center; justify-content: space-between; margin: 0 var(--space-2) var(--space-2); color: var(--color-muted); font-size: 10px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+.domain { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 9px 10px; border: 1px solid transparent; border-radius: var(--radius-md); background: transparent; text-align: left; color: var(--color-ink-secondary); font-size: var(--text-md); transition: background var(--duration-fast), color var(--duration-fast); }
+.domain:hover { background: var(--color-surface-subtle); color: var(--color-ink); }
+.domain.active { border-color: color-mix(in srgb, var(--domain-color, var(--color-accent)) 18%, transparent); background: color-mix(in srgb, var(--domain-color, var(--color-accent)) 8%, var(--color-surface)); color: var(--color-ink); font-weight: 600; }
+.domain .dot { width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; background: var(--domain-color, var(--color-accent)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--domain-color, var(--color-accent)) 12%, transparent); }
+.domain .count { margin-left: auto; color: var(--color-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.side-divider { height: 1px; margin: var(--space-5) var(--space-2); background: var(--color-border); }
+.learning-card { margin: var(--space-2) var(--space-1) var(--space-3); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+.learning-card .eyebrow { color: var(--color-accent); font-size: 10px; font-weight: 650; letter-spacing: .1em; }
+.learning-card strong { display: block; margin: var(--space-2) 0 var(--space-1); font-size: var(--text-lg); }
+.learning-card p { margin: 0 0 var(--space-3); color: var(--color-ink-secondary); font-size: var(--text-sm); line-height: 1.6; }
+.learning-card .btn { width: 100%; }
+.side-action { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 38px; padding: 8px 10px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-ink-secondary); text-align: left; font-size: var(--text-sm); }
+.side-action:hover { background: var(--color-surface-subtle); color: var(--color-ink); }
+.sync { display: flex; align-items: flex-start; gap: var(--space-2); margin: var(--space-5) var(--space-1) 0; padding: var(--space-3) 10px 0; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: var(--text-xs); line-height: 1.6; }
+.sync::before { content: ""; width: 6px; height: 6px; flex: 0 0 auto; margin-top: 5px; border-radius: 50%; background: var(--color-accent); }
+.sync.pending { color: var(--color-warning); }
+.sync.pending::before { background: var(--color-warning); box-shadow: 0 0 0 3px var(--color-warning-soft); }
+
+/* 画布：点阵底、语义缩放、HTML 卡片 + SVG 关系 */
+.main { position: relative; min-width: 0; overflow: hidden; background-color: var(--color-canvas); background-image: radial-gradient(circle, color-mix(in srgb, var(--color-border-strong) 60%, transparent) .8px, transparent .9px); background-size: 24px 24px; }
+.canvas-head { position: absolute; top: var(--space-5); left: var(--space-6); right: var(--space-6); display: flex; align-items: flex-start; gap: var(--space-3); z-index: 3; pointer-events: none; }
+.canvas-head > * { pointer-events: auto; }
+.canvas-context { min-width: 0; padding: 10px var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-surface) 94%, transparent); box-shadow: var(--shadow-sm); backdrop-filter: blur(10px); }
+.canvas-eyebrow { margin-bottom: 3px; color: var(--color-muted); font-size: 10px; font-weight: 650; letter-spacing: .12em; }
+.breadcrumb { overflow: hidden; color: var(--color-ink-secondary); font-size: var(--text-sm); text-overflow: ellipsis; white-space: nowrap; }
+.breadcrumb b { color: var(--color-ink); font-weight: 650; }
+.legend { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+.legend .control { min-height: 34px; background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.chip { padding: 5px 9px; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-surface) 94%, transparent); color: var(--color-muted); font-size: var(--text-xs); white-space: nowrap; }
+.chip.level { color: var(--color-accent); border-color: color-mix(in srgb, var(--color-accent) 26%, var(--color-border)); font-weight: 600; }
+
+#graph { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; }
+#graph.dragging { cursor: grabbing; }
+.stage { position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; will-change: transform; }
+.stage-edges { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.stage-nodes { position: absolute; left: 0; top: 0; }
+.edge { fill: none; stroke: #8ea39c; stroke-width: 1.4; opacity: .62; transition: opacity var(--duration-fast), stroke var(--duration-fast); }
+.edge.cross { stroke: var(--color-domain-3); stroke-dasharray: 6 4; opacity: .62; }
+.edge.candidate { stroke-dasharray: 3 6; opacity: .42; }
+.edge.dim { opacity: .07; }
+.edge.highlight { stroke: var(--color-accent); stroke-width: 2.2; opacity: .95; }
+.edge-label { font-family: var(--font-sans); font-size: 10.5px; fill: var(--color-ink-secondary); paint-order: stroke; stroke: var(--color-canvas); stroke-width: 4px; stroke-linejoin: round; }
+.cluster-halo { fill: color-mix(in srgb, var(--cluster-color, var(--color-accent)) 9%, transparent); stroke: color-mix(in srgb, var(--cluster-color, var(--color-accent)) 30%, transparent); stroke-width: 1.2; stroke-dasharray: 5 5; }
+.cluster-label { position: absolute; padding: 3px 10px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-surface) 90%, transparent); color: var(--color-ink-secondary); font-size: var(--text-xs); font-weight: 650; letter-spacing: .04em; white-space: nowrap; transform: translate(-50%, -50%); box-shadow: var(--shadow-sm); pointer-events: none; }
+
+.node { position: absolute; cursor: pointer; outline: none; }
+.node .node-accent { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: var(--radius-md) 0 0 var(--radius-md); background: var(--node-color, var(--color-accent)); }
+.node.card { padding: 12px 14px 12px 18px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); transition: border-color var(--duration-fast), box-shadow var(--duration-fast), opacity var(--duration-fast); }
+.node.card:hover { border-color: var(--node-color, var(--color-accent)); box-shadow: var(--shadow-md); }
+.node.card.selected { border-color: var(--node-color, var(--color-accent)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--node-color, var(--color-accent)) 28%, transparent), var(--shadow-md); }
+.node.card.structure { padding: 9px 14px 9px 18px; }
+.node.card.structure .title { margin: 0; font-size: 20px; }
+.node.card.rich .summary { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.node.card.rich .node-block p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.node.card.compact .summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.node.card.external { border-style: dashed; background: color-mix(in srgb, var(--color-surface) 70%, var(--color-canvas)); }
+.node.dim { opacity: .22; }
+.node .kind { color: var(--node-color, var(--color-accent)); font-size: 9.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.node .title { margin: 3px 0 4px; color: var(--color-ink); font-size: 14px; font-weight: 650; line-height: 1.35; }
+.node .summary { margin: 0; color: var(--color-ink-secondary); font-size: var(--text-sm); line-height: 1.55; }
+.node .rel-count { position: absolute; right: 10px; top: 10px; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--color-surface-subtle); color: var(--color-muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.node .node-blocks { margin-top: 8px; display: grid; gap: 8px; }
+.node .node-block { padding: 8px 10px; border-radius: var(--radius-sm); background: var(--color-surface-subtle); }
+.node .node-block h4 { margin: 0 0 3px; color: var(--color-ink); font-size: var(--text-xs); font-weight: 680; }
+.node .node-block p { margin: 0; color: var(--color-ink-secondary); font-size: var(--text-xs); line-height: 1.6; white-space: pre-wrap; }
+.node .node-block pre { margin: 0; overflow: auto; color: var(--color-ink); font: 11px/1.6 var(--font-mono); white-space: pre-wrap; }
+.node .node-block.math { background: color-mix(in srgb, var(--color-domain-2) 8%, var(--color-surface)); font-family: var(--font-mono); }
+.node .node-block.counterexample { background: color-mix(in srgb, var(--color-danger) 7%, var(--color-surface)); }
+.node .node-block.table table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.node .node-block.table th, .node .node-block.table td { padding: 3px 5px; border-bottom: 1px solid var(--color-border); text-align: left; }
+.node .node-actions { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.node .node-sources { margin-top: 8px; color: var(--color-muted); font-size: 10.5px; line-height: 1.6; }
+
+.node.dot { width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--node-color, var(--color-accent)); border: 2px solid var(--color-surface); box-shadow: var(--shadow-sm); transition: transform var(--duration-fast), opacity var(--duration-fast); }
+.node.dot:hover, .node.dot.selected { transform: scale(1.25); border-color: var(--node-color, var(--color-accent)); }
+.node.dot .dot-label { position: absolute; padding: 1px 6px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--color-surface) 90%, transparent); color: var(--color-ink); font-size: 13px; font-weight: 600; line-height: 1.6; white-space: nowrap; pointer-events: none; }
+.node.dot .dot-label.hidden { opacity: 0; }
+.node.dot:hover .dot-label.hidden, .node.dot:focus .dot-label.hidden, .node.dot.selected .dot-label.hidden { opacity: 1; }
+
+.toolbar { position: absolute; right: var(--space-5); bottom: var(--space-5); display: flex; flex-direction: column; gap: 6px; z-index: 4; padding: 4px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-md); }
+.toolbar button { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-ink-secondary); font-size: 18px; }
+.toolbar button:hover { background: var(--color-surface-subtle); color: var(--color-accent); }
+.stats { position: absolute; left: var(--space-6); bottom: var(--space-5); display: flex; gap: var(--space-4); z-index: 4; padding: 10px var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-surface) 94%, transparent); box-shadow: var(--shadow-sm); color: var(--color-muted); font-size: var(--text-xs); backdrop-filter: blur(10px); }
+.stats span { display: flex; align-items: baseline; gap: 5px; }
+.stats b { color: var(--color-ink); font-size: var(--text-md); font-weight: 650; font-variant-numeric: tabular-nums; }
+.empty-state { position: absolute; inset: 100px var(--space-6) var(--space-6); display: none; place-items: center; z-index: 2; text-align: center; }
+.empty-state.visible { display: grid; }
+.empty-state-inner { max-width: 420px; padding: var(--space-8); border: 1px solid var(--color-border); border-radius: var(--radius-xl); background: var(--color-surface); box-shadow: var(--shadow-md); }
+.empty-orbit { position: relative; width: 72px; height: 72px; margin: 0 auto var(--space-5); border: 1px dashed var(--color-border-strong); border-radius: 50%; }
+.empty-orbit::before, .empty-orbit::after { content: ""; position: absolute; border-radius: 50%; background: var(--color-accent); }
+.empty-orbit::before { width: 14px; height: 14px; top: 8px; left: 10px; box-shadow: 34px 24px 0 -3px var(--color-domain-3); }
+.empty-orbit::after { width: 8px; height: 8px; left: 30px; top: 31px; box-shadow: 20px -22px 0 -1px var(--color-domain-2); }
+.empty-state h2 { margin: 0 0 var(--space-2); font-size: 22px; }
+.empty-state p { margin: 0 0 var(--space-5); color: var(--color-ink-secondary); line-height: 1.8; }
+.empty-state code { display: block; margin-top: var(--space-4); padding: var(--space-3); border-radius: var(--radius-sm); background: var(--color-surface-subtle); color: var(--color-ink-secondary); font: var(--text-xs)/1.7 var(--font-mono); text-align: left; }
+
+/* 详情抽屉：阅读优先，长内容可追溯 */
+.drawer-scrim { position: fixed; inset: var(--topbar-height) 0 0; z-index: 5; background: rgb(30 50 46 / 18%); opacity: 0; visibility: hidden; transition: opacity var(--duration-normal), visibility var(--duration-normal); }
+.drawer-scrim.open { opacity: 1; visibility: visible; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(var(--drawer-width), 94vw); display: flex; flex-direction: column; border-left: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-lg); z-index: 6; transform: translateX(102%); visibility: hidden; transition: transform var(--duration-normal) var(--ease-standard), visibility var(--duration-normal); }
+.drawer.open { transform: translateX(0); visibility: visible; }
+.drawer-head { flex: 0 0 auto; padding: var(--space-6) var(--space-6) var(--space-4); border-bottom: 1px solid var(--color-border); }
+.drawer-head h2 { margin: var(--space-3) 38px var(--space-2) 0; font-size: 25px; line-height: 1.3; letter-spacing: -.02em; }
+.drawer-head .meta:last-child { font-size: 10px; }
+.close { position: absolute; right: var(--space-4); top: var(--space-4); width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface); color: var(--color-ink-secondary); font-size: 20px; line-height: 1; }
+.close:hover { background: var(--color-surface-subtle); color: var(--color-ink); }
+.drawer-body { overflow: auto; padding: var(--space-5) var(--space-6) 56px; font-size: 14px; line-height: 1.85; }
+.drawer-lead { margin: 0 0 var(--space-5); color: var(--color-ink); font-size: 15px; line-height: 1.85; }
+.meta { display: flex; gap: 6px; flex-wrap: wrap; color: var(--color-muted); font-size: var(--text-xs); line-height: 1.7; }
+.tag { padding: 2px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface-subtle); color: var(--color-ink-secondary); font-size: var(--text-xs); }
+.tag.relation { cursor: pointer; }
+.tag.relation:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.block { margin: var(--space-6) 0; }
+.block h3 { margin: 0 0 var(--space-2); color: var(--color-ink); font-size: 14px; font-weight: 680; }
+.block p { margin: 0; color: var(--color-ink-secondary); }
+.block pre { overflow: auto; margin: var(--space-2) 0 0; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-ink); color: #e8f1ed; font: var(--text-sm)/1.75 var(--font-mono); white-space: pre-wrap; }
+.sources { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
+.sources h3 { margin: 0 0 var(--space-3); font-size: 14px; }
+.sources a { font-size: var(--text-sm); }
+.source-item { margin: var(--space-3) 0; padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-subtle); color: var(--color-ink-secondary); font-size: var(--text-sm); line-height: 1.7; }
+.evidence-box { margin-top: var(--space-6); padding: var(--space-4); border: 1px solid color-mix(in srgb, var(--color-accent) 20%, var(--color-border)); border-radius: var(--radius-md); background: var(--color-accent-soft); color: var(--color-ink-secondary); font-size: var(--text-sm); line-height: 1.8; }
+.evidence-box b { color: var(--color-accent-hover); }
+.empty { color: var(--color-muted); font-size: var(--text-sm); }
+
+/* 深入学习：上下文感知提示词 */
+.deep-panel { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
+.deep-head { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+.deep-head h3 { margin: 0; font-size: 15px; }
+.deep-guide { margin: 0 0 var(--space-3); padding: 10px var(--space-3); border-radius: var(--radius-md); background: var(--color-accent-soft); color: var(--color-accent-hover); font-size: var(--text-sm); line-height: 1.7; }
+.prompt-list { display: grid; gap: var(--space-3); }
+.prompt-card { padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.prompt-card-head { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+.prompt-card-head b { font-size: var(--text-md); }
+.mode-badge { padding: 1px 8px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 650; }
+.mode-badge.study { background: var(--color-accent-soft); color: var(--color-accent-hover); }
+.mode-badge.practice { background: var(--color-warning-soft); color: var(--color-warning); }
+.prompt-text { width: 100%; min-height: 190px; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-subtle); color: var(--color-ink-secondary); font: var(--text-xs)/1.75 var(--font-mono); resize: vertical; }
+.prompt-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-2); }
+.prompt-note { margin: var(--space-2) 0 0; color: var(--color-muted); font-size: var(--text-xs); line-height: 1.6; }
+.return-panel { margin-top: var(--space-6); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-subtle); }
+.return-panel h3 { margin: 0 0 var(--space-2); font-size: 14px; }
+.return-panel p { margin: 0 0 var(--space-3); color: var(--color-ink-secondary); font-size: var(--text-sm); line-height: 1.7; }
+
+/* 训练与反馈 */
+.modal-bg { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: var(--space-6); background: rgb(30 50 46 / 44%); backdrop-filter: blur(4px); z-index: 20; }
+.modal-bg.open { display: flex; }
+.modal { position: relative; width: min(700px, 100%); max-height: min(88vh, 880px); overflow: auto; padding: var(--space-8); border: 1px solid var(--color-border); border-radius: var(--radius-xl); background: var(--color-surface); box-shadow: var(--shadow-lg); animation: modal-in var(--duration-normal) var(--ease-standard); }
+.modal .close { top: var(--space-5); right: var(--space-5); }
+.modal-kicker { margin-bottom: var(--space-2); color: var(--color-accent); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.modal h2 { margin: 0 40px var(--space-2) 0; font-size: 25px; letter-spacing: -.02em; }
+.modal h3 { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-lg); }
+.modal p { color: var(--color-ink-secondary); font-size: var(--text-md); line-height: 1.75; }
+.exercise-list { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+.exercise-card { padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: var(--text-md); line-height: 1.75; transition: border-color var(--duration-fast), box-shadow var(--duration-fast); }
+.exercise-card:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-sm); }
+.exercise-card .exercise-meta { margin-bottom: var(--space-2); color: var(--color-accent); font-size: var(--text-xs); font-weight: 650; }
+.exercise-card button { margin-top: var(--space-3); }
+.answer { width: 100%; min-height: 150px; margin-top: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface-subtle); resize: vertical; line-height: 1.75; }
+.answer:focus { border-color: var(--color-accent); background: var(--color-surface); }
+.answer::placeholder { color: var(--color-muted); }
+.hint { margin: var(--space-3) 0; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--color-domain-3); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--color-warning-soft); color: var(--color-ink-secondary); font-size: var(--text-md); line-height: 1.7; }
+.reference { margin: var(--space-4) 0; padding: var(--space-4); border: 1px solid color-mix(in srgb, var(--color-accent) 18%, var(--color-border)); border-radius: var(--radius-md); background: var(--color-accent-soft); font-size: var(--text-md); line-height: 1.8; }
+.row { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; margin-top: var(--space-4); }
+.toast { position: fixed; left: 50%; bottom: max(var(--space-6), env(safe-area-inset-bottom)); max-width: min(520px, calc(100vw - 32px)); padding: 12px 18px; border: 1px solid rgb(255 255 255 / 14%); border-radius: var(--radius-md); background: var(--color-ink); color: white; box-shadow: var(--shadow-md); font-size: var(--text-md); line-height: 1.6; text-align: center; z-index: 40; opacity: 0; transform: translate(-50%, 16px); visibility: hidden; transition: opacity var(--duration-normal), transform var(--duration-normal), visibility var(--duration-normal); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); visibility: visible; }
+
+/* 邻接列表：画布的等价可访问入口 */
+.list-view { position: absolute; inset: 92px var(--space-6) var(--space-6); overflow: auto; padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); z-index: 4; }
+.list-view-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+.list-view-head h2 { margin: 0 0 var(--space-1); font-size: 21px; }
+.list-view-head p { margin: 0; }
+.list-view article { padding: var(--space-5) 0; border-bottom: 1px solid var(--color-border); }
+.list-view article:last-child { border-bottom: 0; }
+.list-view h3 { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
+.list-view p { margin: 0 0 var(--space-2); color: var(--color-ink-secondary); font-size: var(--text-sm); line-height: 1.7; }
+
+/* 设计规范页复用同一套组件 */
+.spec-page { height: 100%; overflow: auto; background: var(--color-bg); }
+.spec-shell { max-width: 1120px; margin: 0 auto; padding: 56px var(--space-6) 96px; }
+.spec-hero { max-width: 720px; margin-bottom: var(--space-8); }
+.spec-hero .modal-kicker { margin-bottom: var(--space-3); }
+.spec-hero h1 { margin: 0 0 var(--space-3); font-size: clamp(30px, 5vw, 46px); line-height: 1.15; letter-spacing: -.035em; }
+.spec-hero p { margin: 0; color: var(--color-ink-secondary); font-size: var(--text-lg); line-height: 1.8; }
+.spec-section { margin-top: var(--space-8); }
+.spec-section h2 { margin: 0 0 var(--space-2); font-size: 22px; }
+.spec-section > p { margin: 0 0 var(--space-5); color: var(--color-ink-secondary); line-height: 1.8; }
+.spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
+.spec-card { padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+.spec-card h3 { margin: 0 0 var(--space-3); font-size: var(--text-md); }
+.spec-card p { margin: 0; color: var(--color-ink-secondary); font-size: var(--text-sm); line-height: 1.75; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--space-3); }
+.swatch { overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.swatch-color { height: 64px; }
+.swatch-label { padding: var(--space-2) var(--space-3); font: var(--text-xs)/1.6 var(--font-mono); }
+.type-row { padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
+.type-row:last-child { border-bottom: 0; }
+.type-row small { display: block; margin-bottom: var(--space-1); color: var(--color-muted); }
+.spec-note { padding: var(--space-4); border-left: 3px solid var(--color-accent); background: var(--color-accent-soft); color: var(--color-ink-secondary); line-height: 1.8; }
+.spec-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.spec-table th, .spec-table td { padding: var(--space-3); border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.spec-table th { color: var(--color-muted); font-weight: 600; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
+
+/* 响应式：内容优先，触控目标不小于 40px */
+@media (max-width: 1180px) {
+  .subtitle { display: none; }
+  .topbar { gap: var(--space-2); padding: 0 var(--space-4); }
+  .search { width: clamp(170px, 20vw, 250px); }
+  .search kbd { display: none; }
+}
+@media (max-width: 900px) {
+  :root { --topbar-height: 60px; --sidebar-width: 264px; }
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--topbar-height) minmax(0, 1fr); }
+  .topbar { gap: var(--space-2); padding: 0 var(--space-3); }
+  .topbar .brand { font-size: 17px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
+  .subtitle, .search, .topbar > .control { display: none; }
+  .topbar > .mobile-menu { display: grid; place-items: center; width: 38px; padding: 0; }
+  #list-btn, #import-file { display: none; }
+  .seg button { min-height: 32px; padding: 4px 10px; }
+  .topbar .btn.primary { min-height: 38px; padding-inline: var(--space-3); }
+  .sidebar { position: absolute; top: var(--topbar-height); left: 0; bottom: 0; width: var(--sidebar-width); max-width: 86vw; transform: translateX(-102%); visibility: hidden; box-shadow: var(--shadow-lg); transition: transform var(--duration-normal) var(--ease-standard), visibility var(--duration-normal); }
+  .sidebar.open { transform: none; visibility: visible; }
+  .canvas-head { top: var(--space-3); left: var(--space-3); right: var(--space-3); }
+  .canvas-context { max-width: calc(100vw - 100px); padding: 8px var(--space-3); }
+  .canvas-eyebrow { display: none; }
+  .legend { display: none; }
+  .toolbar { right: var(--space-3); bottom: max(var(--space-3), env(safe-area-inset-bottom)); }
+  .toolbar button { width: 38px; height: 38px; }
+  .stats { left: var(--space-3); right: 76px; bottom: max(var(--space-3), env(safe-area-inset-bottom)); gap: var(--space-3); justify-content: space-between; padding: 9px var(--space-3); }
+  .stats span:last-child { display: none; }
+  .drawer { top: 0; width: 100%; border-left: 0; }
+  .drawer-head { padding-top: calc(var(--space-6) + env(safe-area-inset-top)); }
+  .drawer-body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  .drawer-scrim { inset: 0; }
+  .modal-bg { padding: 0; align-items: flex-end; }
+  .modal { width: 100%; max-height: 92vh; padding: var(--space-6) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom)); border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+  .modal h2 { font-size: 22px; }
+  .list-view { inset: 72px var(--space-3) calc(76px + env(safe-area-inset-bottom)); padding: var(--space-4); }
+  .list-view-head { display: block; }
+  .list-view-head .btn { margin-top: var(--space-3); }
+  .empty-state { inset: 80px var(--space-3) 80px; }
+  .empty-state-inner { padding: var(--space-6); }
+  .spec-shell { padding: var(--space-8) var(--space-4) 64px; }
+  .spec-section { margin-top: var(--space-6); }
+  .node.card { padding: 10px 12px 10px 16px; }
+  .node .title { font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .brand-lockup { gap: 6px; }
+  .topbar .brand { font-size: 15px; letter-spacing: .03em; }
+  .seg button { padding-inline: 8px; }
+  .topbar .btn.primary { padding-inline: 10px; font-size: var(--text-sm); }
+  .stats { font-size: 10px; }
+  .stats b { font-size: var(--text-sm); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+</style></head><body>
+<a class="skip-link" href="#graph">跳到知识画布</a>
+<div class="app">
+<header class="topbar"><button class="control mobile-menu" id="mobile-menu" aria-label="打开主题导航" aria-expanded="false" aria-controls="sidebar">☰</button><div class="brand-lockup"><div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 16.5 11.8 5l6.7 11.5M8.2 12h7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="16.5" r="2" fill="currentColor"/><circle cx="18.5" cy="16.5" r="2" fill="currentColor"/><circle cx="11.8" cy="5" r="1.8" fill="#9ed8ca"/></svg></div><div class="brand">忆<span>星图</span></div></div><div class="subtitle">知识实体网络 · 证据驱动</div><div class="spacer"></div><label class="search"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" placeholder="搜索实体、别名…" aria-label="搜索实体"><kbd>Ctrl K</kbd></label><div class="seg" role="group" aria-label="知识视图"><button id="global-btn" aria-pressed="false">全局</button><button id="topic-btn" class="active" aria-pressed="true">专题</button></div><button class="control" id="list-btn" aria-pressed="false" title="切换到可访问的结构化列表">邻接列表</button><button class="control" id="import-file">导入快照</button><input type="file" id="import-input" accept="application/json" hidden><button class="btn primary" id="export-patch" title="导出尚未同步的作答与批注">导出补丁</button></header>
+<aside class="sidebar" id="sidebar" aria-label="知识空间导航"><section class="space-card" aria-label="空间概览"><div class="space-card-top"><span aria-hidden="true">✦</span> 个人知识空间</div><h1 id="space-title">我的知识宇宙</h1><p id="space-description">让每一次学习，都连接到更大的图景。</p><div class="space-metrics"><div><strong id="metric-nodes">0</strong><span>知识实体</span></div><div><strong id="metric-domains">0</strong><span>知识领域</span></div><div><strong id="metric-due">0</strong><span>待复习</span></div></div></section><div class="side-title"><span>知识宇宙</span><span>领域</span></div><button class="domain active" id="all-domains"><span class="dot"></span>全部领域<span class="count" id="all-count">12</span></button><div id="domains"></div><div class="side-divider"></div><div class="side-title">学习与数据</div><section class="learning-card" aria-label="今日学习"><div class="eyebrow">TODAY · 主动提取</div><strong id="due-title">建立学习节奏</strong><p id="due-copy">先独立回忆，再核对答案。每次作答都会留下证据。</p><button class="btn" id="review-entry">开始训练</button></section><button class="side-action" id="export-snapshot"><span aria-hidden="true">↓</span>导出完整快照</button><button class="side-action" id="import-side"><span aria-hidden="true">↑</span>导入快照（预检）</button><button class="side-action" id="export-hints"><span aria-hidden="true">⌖</span>导出布局锚点</button><div class="sync" id="sync" role="status" aria-live="polite">本地快照</div></aside>
+<main class="main" id="main"><div class="canvas-head"><div class="canvas-context"><div class="canvas-eyebrow">KNOWLEDGE CANVAS</div><div class="breadcrumb" id="crumb"></div></div><div class="legend"><select class="control" id="edge-filter" aria-label="关系筛选"></select><span class="chip level" id="level-chip">语义层级 · 概念</span><span class="chip">点击阅读</span><span class="chip">双击进入专题</span></div></div><div id="graph" role="application" aria-label="知识语义网络；也可使用邻接列表访问"></div><div id="list-view" class="list-view" style="display:none"></div><section class="empty-state" id="empty-state" aria-labelledby="empty-title"><div class="empty-state-inner"><div class="empty-orbit" aria-hidden="true"></div><h2 id="empty-title">你的知识宇宙，等待第一颗星</h2><p>把一段笔记、一节课或一个岗位要求交给智能体。它会提炼实体、建立关系，并为下一步学习留下入口。</p><button class="btn primary" id="empty-guide">查看开始方式</button><code>“把今天的索引学习加入我的个人知识空间”</code></div></section><div class="stats" id="stats" aria-live="polite"></div><div class="toolbar" role="group" aria-label="画布控制"><button id="zoom-in" aria-label="放大" title="放大">+</button><button id="zoom-out" aria-label="缩小" title="缩小">−</button><button id="fit" aria-label="适应画布" title="适应画布">⤢</button></div></main>
+</div>
+<div class="drawer-scrim" id="drawer-scrim"></div>
+<aside class="drawer" id="drawer" aria-label="知识详情" aria-hidden="true"><div class="drawer-head" id="drawer-head"></div><div class="drawer-body" id="drawer-body"></div></aside>
+<div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><section class="modal"><button class="close" id="close-modal" aria-label="关闭">×</button><div class="modal-kicker">ACTIVE RECALL · 学习证据</div><h2 id="modal-title"></h2><div id="modal-body"></div></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="spec-note" style="position:fixed;inset:auto 16px 16px;z-index:50">交互画布需要启用 JavaScript；也可直接读取同目录的 workspace.snapshot.json。</div></noscript>
+<script id="workspace-data" type="application/json">{"schema_version": 4, "workspace_id": "starmap-domain-career-general", "title": "通用求职与就业合规（全专业示例）", "revision": 1, "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z", "nodes": [{"id": "cg-jd-decompose", "type": "mechanism", "title": "JD 要求拆解与三态映射", "aliases": [], "domain": "career.general", "summary": "把岗位 JD 原句拆成可学习、可验证的要求，逐条映射到知识空间并标记 covered/thin/gap/unmapped。", "blocks": [{"id": "b-b3ce60897ed2", "kind": "text", "heading": "拆解方法", "text": "保存 JD 原句与日期 → 逐条拆出知识要求（可补课）与非知识要求（经验年限、证书、到岗时间）→ 每条连接概念节点或实践任务。", "source_refs": ["src-synthesis"]}, {"id": "b-4972ea0d7f89", "kind": "text", "heading": "三态判定", "text": "covered：有证据且显示类型与局限；thin：有知识但证据不足或只有即时表现；gap：空间缺可映射知识；unmapped：歧义或非知识要求，待人工核对。", "source_refs": ["src-synthesis"]}, {"id": "b-ea3fbb5bfef1", "kind": "counterexample", "heading": "边界", "text": "「3 年经验」等非知识要求不得虚构可补课解决；禁止录取概率、胜任评分与无依据百分比。", "source_refs": ["src-synthesis"]}, {"id": "b-c4143f2b5bf3", "kind": "text", "heading": "核验状态", "text": "本方法为 Skill 协议综合，无单一权威原文；判定规则见 references/career-protocol.md。", "source_refs": ["src-synthesis"]}], "source_refs": ["src-synthesis"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "cg-star", "type": "concept", "title": "STAR 结构化表达", "aliases": ["STAR法则", "结构化面试表达"], "domain": "career.expression", "summary": "用情境（S）、任务（T）、行动（A）、结果（R）四要素组织经历叙述，让面试官能复核你做了什么。", "blocks": [{"id": "b-45d5a4d86f8c", "kind": "text", "heading": "四要素", "text": "S/T：背景与要解决的问题；A：你本人的具体行动（不是团队笼统动作）；R：可核验的结果与数据。", "source_refs": ["src-synthesis"]}, {"id": "b-d1975fe54666", "kind": "counterexample", "heading": "常见错误", "text": "只罗列职责（「负责公众号运营」）而没有行动与结果；把团队成果写成个人贡献；用形容词代替事实（「效果很好」）。", "source_refs": ["src-synthesis"]}, {"id": "b-2ab31c22cb6c", "kind": "text", "heading": "证据边界", "text": "结果未知或无数据时标 evidence_gaps，不编数字；模拟练习不包装成工作成果。", "source_refs": ["src-synthesis"]}, {"id": "b-5e1273aa9909", "kind": "text", "heading": "非技术岗适用", "text": "师范、机械、经管、高职等专业的实习、社团、课程项目同样可用 STAR；行动与结果换成教学、工艺改进、活动组织等本专业事实。", "source_refs": ["src-synthesis"]}], "source_refs": ["src-synthesis"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "cg-evidence-gaps", "type": "concept", "title": "经历证据缺口（evidence_gaps）", "aliases": [], "domain": "career.expression", "summary": "简历与面试叙述中缺少可核验事实的位置；必须显式标记，而不是用编造补齐。", "blocks": [{"id": "b-fe150cd8ab73", "kind": "text", "heading": "定义", "text": "结果数据缺失、个人贡献不明、时间线对不上、只有自述没有产物，都属于证据缺口。", "source_refs": ["src-synthesis"]}, {"id": "b-17761dff09ec", "kind": "text", "heading": "处理规则", "text": "未知进 evidence_gaps；用户确认的自述仍是自述，不是独立验证；补齐靠真实材料（作品、记录、证明），不靠措辞包装。", "source_refs": ["src-synthesis"]}, {"id": "b-fd90d8ad2b76", "kind": "text", "heading": "与 JD 映射的关系", "text": "只有自述的经历在 JD 映射中最多记 thin，不得升 covered。", "source_refs": ["src-synthesis"]}], "source_refs": ["src-synthesis"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "cg-probation-law", "type": "concept", "title": "试用期法定上限", "aliases": ["试用期规定", "劳动合同法第十九条"], "domain": "career.compliance", "summary": "试用期时长由劳动合同期限分档决定，全国统一的强制性规定；口头承诺不能突破。", "blocks": [{"id": "b-e3976038b2f4", "kind": "text", "heading": "法条原文（第十九条）", "text": "劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。", "source_refs": ["src-lcl-2012"]}, {"id": "b-a7f5a6df1039", "kind": "text", "heading": "次数与包含关系", "text": "同一用人单位与同一劳动者只能约定一次试用期；试用期包含在劳动合同期限内；劳动合同仅约定试用期的，试用期不成立，该期限为劳动合同期限。", "source_refs": ["src-lcl-2012"]}, {"id": "b-3b7a6f2143a0", "kind": "text", "heading": "不得约定试用期的情形", "text": "以完成一定工作任务为期限的劳动合同或者劳动合同期限不满三个月的，不得约定试用期。", "source_refs": ["src-lcl-2012"]}, {"id": "b-7272a93b4927", "kind": "text", "heading": "试用期工资（第二十条）", "text": "不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。", "source_refs": ["src-lcl-2012"]}], "source_refs": ["src-lcl-2012"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "cg-probation-trap", "type": "cause", "title": "辨析「试用期 6 个月但先签 1 年合同」", "aliases": [], "domain": "career.compliance", "summary": "HR 口头承诺「试用期 6 个月，先签 1 年合同，转正再重签」——该安排违反第十九条分档上限与次数限制。", "blocks": [{"id": "b-687fc4aa409b", "kind": "example", "heading": "案例（虚构演示）", "text": "某公司口头承诺试用期 6 个月，但先签 1 年期劳动合同，声称转正后再重签长期合同。", "source_refs": ["src-synthesis"]}, {"id": "b-1a398e47fab9", "kind": "text", "heading": "法律三段论", "text": "大前提：1 年期合同属「一年以上不满三年」，试用期不得超过二个月（第十九条）。小前提：约定 6 个月试用期。结论：超出法定上限，违法。「先签短合同再重签」不能规避：试用期包含在合同期限内，且同一单位只能约定一次试用期。", "source_refs": ["src-lcl-2012", "src-synthesis"]}, {"id": "b-97d1753791d6", "kind": "text", "heading": "救济（第八十三条）", "text": "依据第八十三条：违法约定的试用期由劳动行政部门责令改正；已经履行的，以试用期满月工资为标准，按已经履行的超过法定试用期的期间支付赔偿金。", "source_refs": ["src-lcl-2012"]}, {"id": "b-1f4fa3a5355f", "kind": "text", "heading": "边界", "text": "本节点是学习用途的法条辨析，不构成个案法律意见；具体争议咨询当地人社部门或申请劳动仲裁。", "source_refs": ["src-synthesis"]}], "source_refs": ["src-lcl-2012", "src-synthesis"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "cg-report-cert", "type": "concept", "title": "就业报到证取消", "aliases": ["报到证", "取消报到证"], "domain": "career.compliance", "summary": "2023 年起不再发放就业报到证，补办、改派手续取消，不再是招聘录用、落户、档案转递的必需材料。", "blocks": [{"id": "b-1c5e925d582f", "kind": "text", "heading": "政策原文", "text": "从2023年起，不再发放《全国普通高等学校本专科毕业生就业报到证》和《全国毕业研究生就业报到证》，取消就业报到证补办、改派手续，不再将就业报到证作为办理高校毕业生招聘录用、落户、档案接收转递等手续的必需材料。（国办发〔2022〕13号 第（十）条）", "source_refs": ["src-gov-2022-13"]}, {"id": "b-6e9e48362229", "kind": "text", "heading": "旧证处理", "text": "之前档案材料中的就业报到证应继续保存，缺失的无需补办。（2023 档案转递通知 第一条）", "source_refs": ["src-archive-2023"]}, {"id": "b-5af2bf2e9df6", "kind": "counterexample", "heading": "常见误解纠正", "text": "「毕业必须办报到证」「报到证丢了要补办」在 2023 年起均已不成立；替代环节是毕业去向登记制度。", "source_refs": ["src-gov-2022-13", "src-archive-2023"]}], "source_refs": ["src-gov-2022-13", "src-archive-2023"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "cg-archive-transfer", "type": "mechanism", "title": "毕业生档案转递规则", "aliases": ["档案转递", "毕业生档案"], "domain": "career.compliance", "summary": "档案按毕业去向转递到对应机构，通过机要通信或邮政特快专递转出，严禁个人自带。", "blocks": [{"id": "b-fddbf3732349", "kind": "text", "heading": "转递去向", "text": "到机关、国有企事业单位就业或定向招生就业的，转递至就业单位或定向单位；到非公单位就业的，转递至就业地或户籍地公共就业人才服务机构；暂未就业的，转递至户籍地公共就业人才服务机构。（国办发〔2022〕13号 第（十二）条）", "source_refs": ["src-gov-2022-13"]}, {"id": "b-c36c81f2db5c", "kind": "text", "heading": "转递渠道（硬约束）", "text": "高校填写《高等学校毕业生档案转递单》，明确就业单位名称、转递编号等信息，随档案材料密封后，按规定通过机要通信或邮政特快专递渠道转出档案。严禁个人自带档案。", "source_refs": ["src-archive-2023"]}, {"id": "b-681bfa7291c0", "kind": "text", "heading": "接收核验", "text": "档案管理服务机构可根据毕业生姓名和转递编号，在全国高校毕业生毕业去向登记系统查询核验；缺少关键材料的按告知承诺制处理。", "source_refs": ["src-archive-2023"]}, {"id": "b-abf48660d936", "kind": "counterexample", "heading": "常见误解纠正", "text": "「档案可以自己拿着去人才市场」是错的；个人自带档案违反转递规定，接收机构可拒收，且影响后续政审、职称、落户等手续。", "source_refs": ["src-archive-2023", "src-synthesis"]}], "source_refs": ["src-gov-2022-13", "src-archive-2023"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "cg-local-policy", "type": "concept", "title": "地方人才补贴与企业隐性要求", "aliases": [], "domain": "career.general", "summary": "各地当年的人才补贴、落户细则与企业隐性筛选条件；时效性强、地区差异大，本轮未核验。", "blocks": [{"id": "b-771ae0e4c15f", "kind": "text", "heading": "信息性质", "text": "唐山（或任何目标城市）当年的生活补贴、租房补贴、落户条件以当地最新官方公告为准；企业隐性要求（如院校层次、实习时长偏好）多来自经验总结，不是公开规则。", "source_refs": ["src-synthesis"]}, {"id": "b-2ba29be09650", "kind": "text", "heading": "核验状态", "text": "本节点全部内容为 model_synthesis + unverified，不得当作已确认事实；使用前检索「唐山市 人力资源和社会保障局 高校毕业生 补贴 公告」等关键词核对当年文件。", "source_refs": ["src-synthesis"]}, {"id": "b-096068b1e3f5", "kind": "text", "heading": "与法定规则的区别", "text": "试用期上限、档案转递是全国统一的强制性规定，可核验；地方补贴是时效性政策，必须查当年原文。两类信息的证据强度不同。", "source_refs": ["src-synthesis"]}], "source_refs": ["src-synthesis"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "cg-interview-q", "type": "question", "title": "面试问题：请讲一段你推动事情落地的实习经历", "aliases": [], "domain": "career.expression", "summary": "原始面试问题（虚构演示，非技术岗）：请举一个你在实习中通过沟通协调推动事情落地的例子。", "blocks": [{"id": "b-16ed32a7ac11", "kind": "text", "heading": "原始问法", "text": "「请举一个你在实习中通过沟通协调推动事情落地的例子，说说你具体做了什么、结果如何。」", "source_refs": ["src-synthesis"]}, {"id": "b-5b64f6f820b3", "kind": "text", "heading": "考察点", "text": "经历真实性、个人贡献边界、结构化表达与结果证据；不是技术知识。", "source_refs": ["src-synthesis"]}, {"id": "b-3ea737d69145", "kind": "text", "heading": "追问（虚构演示）", "text": "HR 追问「你觉得试用期应该多久」，考察对劳动就业基本规定的了解。", "source_refs": ["src-synthesis"]}], "source_refs": ["src-synthesis"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "cg-cause-expr", "type": "cause", "title": "候选归因：经历罗列而无 STAR 结构", "aliases": [], "domain": "career.expression", "summary": "原答只罗列职责，没有行动与结果，面试官无法判断真实贡献；属表达组织问题。", "blocks": [{"id": "b-8ffa8e63c0dd", "kind": "text", "heading": "候选证据", "text": "用户原答「负责公众号运营、写文章、组织活动」，被追问结果时答不出（见用户原话笔记）。", "source_refs": ["src-synthesis"]}, {"id": "b-840800f218cc", "kind": "text", "heading": "对应训练", "text": "用 STAR 重写该段经历，未知结果标 evidence_gaps；属表达缺口，不补新知识。", "source_refs": ["src-synthesis"]}, {"id": "b-97c9483a1f45", "kind": "text", "heading": "状态", "text": "归因候选，尚未经用户确认；不得直接写成结论。", "source_refs": ["src-synthesis"]}], "source_refs": ["src-synthesis"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "cg-cause-legal", "type": "cause", "title": "候选归因：不熟悉试用期法定上限", "aliases": [], "domain": "career.compliance", "summary": "被问「试用期应该多久」时回答「6 个月很正常」，暴露对第十九条分档上限的知识缺口。", "blocks": [{"id": "b-07fe29078f06", "kind": "text", "heading": "候选证据", "text": "用户原话：HR 问试用期多久，我说 6 个月很正常（见卡点笔记）。", "source_refs": ["src-synthesis"]}, {"id": "b-985871ab8a60", "kind": "text", "heading": "缺口映射", "text": "卡点映射到 cg-probation-law（试用期法定上限）；属知识缺口，需补法条原文与分档条件。", "source_refs": ["src-lcl-2012", "src-synthesis"]}, {"id": "b-8bd54699e1e9", "kind": "text", "heading": "状态", "text": "归因候选，尚未经用户确认。", "source_refs": ["src-synthesis"]}], "source_refs": ["src-lcl-2012", "src-synthesis"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "cg-external", "type": "cause", "title": "候选外部因素（与能力无关）", "aliases": [], "domain": "career.general", "summary": "岗位竞争强度、招聘计划变化、面试官偏好等外部因素；本轮无证据，不得推断为失败原因。", "blocks": [{"id": "b-5bcabe2ae67b", "kind": "text", "heading": "说明", "text": "一次面试失利不能自动归因于能力不足；外部因素候选必须保留，结果归因默认 undetermined。", "source_refs": ["src-synthesis"]}, {"id": "b-b6d5a2838979", "kind": "text", "heading": "状态", "text": "无证据，仅作为候选保留。", "source_refs": ["src-synthesis"]}], "source_refs": ["src-synthesis"], "status": "active", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}], "edges": [{"id": "e-cg01", "from": "cg-star", "to": "cg-evidence-gaps", "type": "constrained_by", "predicate": "STAR 的 R（结果）必须用可核验事实；结果未知标 evidence_gaps，不编数字", "reason": "表达结构的证据约束", "status": "candidate", "source_refs": ["src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg02", "from": "cg-jd-decompose", "to": "cg-star", "type": "applies_to", "predicate": "JD 的「沟通表达」要求拆解后，用 STAR 结构准备经历证据与答法", "reason": "跨领域：通用求职 → 结构化表达", "status": "candidate", "source_refs": ["src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg03", "from": "cg-probation-law", "to": "cg-probation-trap", "type": "prerequisite_for", "predicate": "第十九条分档上限是判定该约定违法的大前提", "reason": "由法条原文直接推出：1 年期合同试用期不得超过二个月", "status": "confirmed", "source_refs": ["src-lcl-2012"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg04", "from": "cg-probation-law", "to": "cg-interview-q", "type": "prerequisite_for", "predicate": "回答 HR 的试用期追问需要先掌握法定分档上限", "reason": "缺口映射到问题", "status": "confirmed", "source_refs": ["src-lcl-2012", "src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg05", "from": "cg-cause-legal", "to": "cg-interview-q", "type": "explains", "predicate": "候选归因：卡点源于不熟悉试用期法定上限", "reason": "归因候选，未确认", "status": "candidate", "source_refs": ["src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg06", "from": "cg-cause-expr", "to": "cg-interview-q", "type": "explains", "predicate": "候选归因：经历罗列而无 STAR 结构，结果证据缺失", "reason": "归因候选，未确认", "status": "candidate", "source_refs": ["src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg07", "from": "cg-external", "to": "cg-interview-q", "type": "explains", "predicate": "候选外部因素：岗位竞争与招聘计划变化，与能力无关，本轮无证据", "reason": "外部候选必须保留", "status": "candidate", "source_refs": ["src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg08", "from": "cg-star", "to": "cg-cause-expr", "type": "resolves", "predicate": "STAR 重写是对应表达缺口的训练方式", "reason": "表达问题不补新知识", "status": "candidate", "source_refs": ["src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg09", "from": "cg-cause-expr", "to": "cg-cause-legal", "type": "contrasts_with", "predicate": "前者是表达组织问题，后者是知识缺口，补强方式不同", "reason": "两类缺口需分开处理", "status": "candidate", "source_refs": ["src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg10", "from": "cg-report-cert", "to": "cg-archive-transfer", "type": "causes", "predicate": "取消报到证后，档案转递不再以它为必需材料，改凭转递单与去向登记核验", "reason": "跨领域：政策 → 手续；两份原文直接衔接", "status": "confirmed", "source_refs": ["src-gov-2022-13", "src-archive-2023"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg11", "from": "cg-local-policy", "to": "cg-jd-decompose", "type": "applies_to", "predicate": "JD 映射时地方补贴与企业隐性要求属未核验信息，标 candidate 并提示查当年官方公告", "reason": "证据强度约束映射", "status": "candidate", "source_refs": ["src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg12", "from": "cg-evidence-gaps", "to": "cg-jd-decompose", "type": "constrained_by", "predicate": "只有自述的经历在 JD 映射中最多记 thin，不得升 covered", "reason": "证据边界约束三态判定", "status": "candidate", "source_refs": ["src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg13", "from": "cg-star", "to": "cg-interview-q", "type": "prerequisite_for", "predicate": "答好该题需要用 STAR 组织经历并给出结果证据", "reason": "缺口映射到问题", "status": "candidate", "source_refs": ["src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "e-cg14", "from": "cg-local-policy", "to": "cg-probation-law", "type": "contrasts_with", "predicate": "法定上限全国统一、可核验；地方补贴随地区与年份变化、本轮未核验——两类信息证据强度不同", "reason": "跨领域：通用求职 → 就业合规", "status": "candidate", "source_refs": ["src-synthesis"], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}], "sources": [{"id": "src-lcl-2012", "title": "中华人民共和国劳动合同法（2012修正）· 第十九条、第二十条、第八十三条", "kind": "primary_source", "verification": "verified_support", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z", "locator": "第十九条（试用期上限与次数）、第二十条（试用期工资）、第八十三条（违法约定试用期的赔偿金）；江苏省国资委政府门户全文转载", "url": "https://jsgzw.jiangsu.gov.cn/art/2017/12/29/art_61380_7706032.html", "support": "第十九条 劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。同一用人单位与同一劳动者只能约定一次试用期。以完成一定工作任务为期限的劳动合同或者劳动合同期限不满三个月的，不得约定试用期。试用期包含在劳动合同期限内。劳动合同仅约定试用期的，试用期不成立，该期限为劳动合同期限。第二十条 劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。第八十三条 用人单位违反本法规定与劳动者约定试用期的，由劳动行政部门责令改正；违法约定的试用期已经履行的，由用人单位以劳动者试用期满月工资为标准，按已经履行的超过法定试用期的期间向劳动者支付赔偿金。", "retrieved_at": "2026-12-05"}, {"id": "src-gov-2022-13", "title": "国务院办公厅关于进一步做好高校毕业生等青年就业创业工作的通知（国办发〔2022〕13号）", "kind": "primary_source", "verification": "verified_support", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z", "locator": "（十）稳妥有序推动取消就业报到证；（十二）积极稳妥转递档案", "url": "https://www.gov.cn/zhengce/content/2022-05/13/content_5690111.htm", "support": "（十）从2023年起，不再发放《全国普通高等学校本专科毕业生就业报到证》和《全国毕业研究生就业报到证》（以下统称就业报到证），取消就业报到证补办、改派手续，不再将就业报到证作为办理高校毕业生招聘录用、落户、档案接收转递等手续的必需材料。（十二）到机关、国有企事业单位就业或定向招生就业的，转递至就业单位或定向单位；到非公单位就业的，转递至就业地或户籍地公共就业人才服务机构；暂未就业的，转递至户籍地公共就业人才服务机构。档案涉密的应通过机要通信或派专人转递。", "retrieved_at": "2026-12-05"}, {"id": "src-archive-2023", "title": "人力资源社会保障部办公厅 教育部办公厅关于积极稳妥做好高校毕业生档案转递接收工作的通知（2023-06-13）", "kind": "primary_source", "verification": "verified_support", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z", "locator": "二、规范档案转出手续；一、全面落实取消就业报到证政策要求", "url": "https://app.www.gov.cn/govdata/gov/202306/16/504303/article.html", "support": "根据毕业去向登记信息，认真填写《高等学校毕业生档案转递单》，明确就业单位名称、转递编号等信息，随档案材料密封后，按规定通过机要通信或邮政特快专递渠道转出档案。严禁个人自带档案。之前档案材料中的就业报到证应继续保存，缺失的无需补办。档案管理服务机构在办理档案接收手续时，可根据高校毕业生姓名和转递编号，在全国高校毕业生毕业去向登记系统查询核验毕业去向登记信息。", "retrieved_at": "2026-12-05"}, {"id": "src-synthesis", "title": "模型综合（本轮未核验）", "kind": "model_synthesis", "verification": "unverified", "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z", "note": "由 Skill 在本轮构建中补充，没有可引用原文；使用前必须自行核验。", "retrieved_at": "2026-12-05"}], "notes": [{"id": "note-cg-answer", "title": "我的原答（虚构演示，用户原话）", "text": "我说我负责公众号运营、写文章、组织活动，面试官问「具体拿到了什么结果」，我答不上来。", "node_ids": ["cg-interview-q", "cg-cause-expr", "cg-evidence-gaps"], "scene": "interview", "origin": "user_material", "at": "2026-12-04T03:00:00Z"}, {"id": "note-cg-stuck", "title": "明确卡点（虚构演示，用户原话）", "text": "HR 问「你觉得试用期应该多久」，我说 6 个月很正常，对方笑了笑没接话。", "node_ids": ["cg-probation-law", "cg-cause-legal"], "scene": "interview", "origin": "user_material", "at": "2026-12-04T03:00:00Z"}, {"id": "note-cg-user-learning", "title": "用户原话（虚构演示）", "text": "我一直以为报到证是毕业必须办的，档案也可以自己拿着走，今天才知道都不对。", "node_ids": ["cg-report-cert", "cg-archive-transfer"], "scene": "learning", "origin": "user_material", "at": "2026-12-04T03:00:00Z"}, {"id": "note-cg-open", "title": "尚未解决的问题（虚构演示）", "text": "唐山今年的人才补贴和落户细则具体是什么？我还没查最新官方公告，不敢写进简历材料。", "node_ids": ["cg-local-policy"], "scene": "open_question", "origin": "user_material", "at": "2026-12-04T03:00:00Z"}], "events": [{"id": "event-build", "type": "learning", "title": "构建教学演示网络", "at": "2026-12-04T03:00:00Z", "base_revision": 0}], "exercises": [{"id": "ex-cg-probation-hr", "title": "辨析 HR 口头承诺", "kind": "relation_rebuild", "node_ids": ["cg-probation-trap"], "dimension": "application", "prompt": "HR 口头承诺「试用期 6 个月，但先签 1 年合同，转正后再重签长期合同」。请用《劳动合同法》逐条判断该安排是否合法，并给出你当场可以说的回应。", "reference_answer": "① 1 年期合同属「一年以上不满三年」，试用期不得超过二个月，约定 6 个月违法（第十九条）；② 试用期包含在劳动合同期限内，「先签短合同再重签」不能规避上限；③ 同一用人单位与同一劳动者只能约定一次试用期，重签后再约定试用期也违法；④ 违法约定的试用期已经履行的，可按第八十三条以试用期满月工资为标准，就超过法定试用期的已履行期间主张赔偿金。当场回应：礼貌指出法定上限并要求书面更正。", "accepted_predicates": [], "criteria": ["指出 1 年期合同试用期上限为二个月", "说明试用期包含在合同期内且只能约定一次", "给出第八十三条救济或当场回应"], "rubric_version": "v1", "scope": "仅评价本题对应维度", "version": 1, "hints": [{"level": 1, "text": "先查第十九条：合同期限「一年以上不满三年」对应哪一档上限？"}, {"level": 2, "text": "「先签 1 年再重签」能绕开上限吗？想想试用期与合同期限的包含关系和次数限制。"}, {"level": 3, "text": "违法约定已经履行了怎么办？第八十三条给了什么救济？"}], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "ex-cg-star-rewrite", "title": "用 STAR 重写非技术岗实习经历", "kind": "transfer", "node_ids": ["cg-star"], "dimension": "application", "prompt": "简历原句（虚构演示）：「负责学生会公众号运营，写过文章，帮忙组织过活动。」请用 STAR 重写这段经历，并把无法核验的事实显式标为 evidence_gaps。", "reference_answer": "S/T：交代学期背景与要解决的问题（如公众号阅读量停滞——若用户未提供则标 gap，不虚构背景）；A：只写用户本人做过的具体行动（选题、排版、宣传渠道等，以用户提供事实为准）；R：可核验结果（阅读量、粉丝数等）——没有数据就标 evidence_gaps，不编数字。重写示例必须附缺口清单：结果数据缺失、个人贡献边界待确认。", "accepted_predicates": [], "criteria": ["S/T/A/R 四要素齐全", "只使用已提供事实，未知结果标 evidence_gaps", "不编造数据、不把模拟任务包装成工作成果"], "rubric_version": "v1", "scope": "仅评价本题对应维度", "version": 1, "hints": [{"level": 1, "text": "先分清：这句话里哪些是职责罗列，哪些是你本人的具体行动？"}, {"level": 2, "text": "结果（R）有可核验的数据吗？没有就该标 evidence_gaps，而不是写「效果很好」。"}, {"level": 3, "text": "检查每一句：事实是用户提供的，还是你替他补的？补的必须标出来。"}], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}, {"id": "ex-cg-archive-judge", "title": "档案与报到证常识辨析", "kind": "node_occlusion", "node_ids": ["cg-archive-transfer"], "dimension": "understanding", "prompt": "同学说：「毕业后我自己把档案拿去就业地人才市场，顺便把报到证补办一下。」请指出这句话的两处错误，并给出正确流程。", "reference_answer": "错误①：严禁个人自带档案，应由高校按毕业去向登记信息填写《高等学校毕业生档案转递单》，密封后通过机要通信或邮政特快专递渠道转出；错误②：2023 年起不再发放就业报到证，补办、改派手续已取消，它不再是档案转递的必需材料，档案中旧证继续保存、缺失无需补办。正确流程：毕业去向登记 → 高校填转递单密封转出 → 按就业情况转至对应机构 → 接收机构凭姓名与转递编号在全国登记系统核验。", "accepted_predicates": [], "criteria": ["指出严禁个人自带档案", "指出报到证已取消且不再补办", "给出正确转递渠道或接收核验方式"], "rubric_version": "v1", "scope": "仅评价本题对应维度", "version": 1, "hints": [{"level": 1, "text": "档案转递的法定渠道是什么？个人能自己拿吗？"}, {"level": 2, "text": "2023 年起报到证政策发生了什么变化？"}, {"level": 3, "text": "接收机构靠什么核验档案归属？"}], "created_at": "2026-12-04T03:00:00Z", "updated_at": "2026-12-04T03:00:00Z"}], "attempts": [], "review_state": [], "job_requirements": [{"id": "job-cg-operations", "title": "运营管理培训生（虚构教学 JD，不对应真实公司）", "quote": "具备良好的沟通表达与跨部门协调能力；能在结构化面试中清晰描述实习经历；了解劳动用工与高校毕业生就业基本政策。", "node_ids": ["cg-star", "cg-evidence-gaps", "cg-jd-decompose", "cg-probation-law", "cg-report-cert", "cg-archive-transfer"], "state": "thin", "source_refs": ["src-demo"], "scope": "虚构教学 JD，不对应真实公司", "practice_required": true}], "evidence": [], "conflicts": [], "focus_questions": [{"id": "focus-cg", "question": "为了在非技术岗面试中讲清实习经历并正确回答试用期与档案政策问题，我需要补什么？", "node_ids": ["cg-star", "cg-evidence-gaps", "cg-probation-law", "cg-probation-trap", "cg-report-cert", "cg-archive-transfer", "cg-interview-q"], "status": "active"}], "layout": {}, "request_log": {}, "demo": true}</script><script>/* 忆星图 VNext：关系驱动的知识网络 + 语义缩放专题画板 + 上下文学习指令。
+   原生 SVG/DOM，无外部请求。浏览器仅持有临时草稿，导出补丁后才可提交。 */
+const DATA = JSON.parse(document.getElementById('workspace-data').textContent);
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const nodeMap = new Map(DATA.nodes.map(n => [n.id, n]));
+const byId = id => nodeMap.get(id);
+const domainNames = { 'cs.python': 'Python 语言', 'cs.data-structures': '数据结构与机制', 'cs.database': '数据库与索引',
+  'cs.systems': '系统与缓存', 'career.backend': '就业与验证', 'math.linear-algebra': '线性代数',
+  'math.probability': '概率与统计', 'cs.algorithms': '算法与复杂度', 'lang.javascript': 'JavaScript 运行时',
+  'eng.distributed': '工程与分布式', 'interview.review': '面试复盘', 'legacy.general': '迁移知识',
+  'cs.datastructure': '数据结构', 'cs.concurrency': '并发与运行时', 'cs.ml': '机器学习', 'se.system': '系统设计',
+  'career.interview': '面试复盘', 'career.general': '通用求职与政策', 'career.compliance': '就业权益与政策',
+  'career.expression': '结构化面试表达' };
+const domainLabel = d => domainNames[d] || d;
+const state = { mode: 'topic', domain: null, selected: null, scale: 1, x: 0, y: 0, level: 1, edgeFilter: 'all',
+  search: '', pending: [], list: false, hintLevel: 0, autoFit: true, drawerOpen: false, currentExercise: null };
+let layout = null, edgeEls = [], nodeEls = new Map(), stageEl, edgesEl, nodesEl, graphEl;
+const draftKey = `starmap-draft-${DATA.workspace_id}-${DATA.revision}`;
+const LEVELS = ['结构', '概念', '富内容', '详情'];
+const LEVEL_AT = [0.42, 0.8, 1.3];
+
+/* ---------- 确定性工具 ---------- */
+function hash32(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function color(i) { return getComputedStyle(document.documentElement).getPropertyValue('--color-domain-' + (i % 6 + 1)).trim() || '#26796e'; }
+const domainOrder = [...new Set(DATA.nodes.map(n => n.domain))];
+const domainColor = d => color(Math.max(0, domainOrder.indexOf(d)));
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('show'), 3200); }
+function saveDraft() { const count = state.pending.length; try { localStorage.setItem(draftKey, JSON.stringify({ pending: state.pending, at: new Date().toISOString() })); $('#sync').textContent = `未同步 · ${count} 项本地草稿`; } catch { $('#sync').textContent = '未同步 · 浏览器禁用本地存储，请及时导出'; } $('#sync').classList.toggle('pending', count > 0); }
+function dueItems() { const now = Date.now(); return DATA.review_state.filter(r => !r.due || new Date(r.due).getTime() <= now); }
+function stateName(s) { return { unassessed: '未评估', needs_support: '需加强', demonstrated: '本题独立通过', demonstrated_delayed: '延迟独立通过' }[s] || s; }
+
+/* ---------- 图结构与权重 ---------- */
+function edgeWeight(e) { return e.status === 'candidate' ? 0.35 : 1; }
+function buildGraph(nodes, edges) {
+  const ids = new Set(nodes.map(n => n.id));
+  const adj = new Map(nodes.map(n => [n.id, new Map()]));
+  const deg = new Map(nodes.map(n => [n.id, 0]));
+  const used = [];
+  for (const e of edges) {
+    if (!ids.has(e.from) || !ids.has(e.to)) continue;
+    const w = edgeWeight(e);
+    adj.get(e.from).set(e.to, (adj.get(e.from).get(e.to) || 0) + w);
+    adj.get(e.to).set(e.from, (adj.get(e.to).get(e.from) || 0) + w);
+    deg.set(e.from, deg.get(e.from) + w);
+    deg.set(e.to, deg.get(e.to) + w);
+    used.push(e);
+  }
+  return { adj, deg, edges: used };
+}
+function importance(n, deg) {
+  const d = deg.get(n.id) || 0;
+  const focus = (DATA.focus_questions || []).some(f => (f.node_ids || []).includes(n.id)) ? 2.5 : 0;
+  const ex = DATA.exercises.some(e => e.node_ids.includes(n.id)) ? 1.2 : 0;
+  const blocks = Math.min(3, (n.blocks || []).length) * 0.4;
+  return d + focus + ex + blocks;
+}
+
+/* ---------- 关系驱动聚类（贪心模块度，确定性） ---------- */
+function detectClusters(nodes, g) {
+  const m = g.edges.reduce((s, e) => s + edgeWeight(e), 0);
+  const comm = new Map(nodes.map(n => [n.id, n.id]));
+  if (!m) return comm;
+  const tot = new Map(nodes.map(n => [n.id, g.deg.get(n.id) || 0]));
+  const order = nodes.map(n => n.id).sort();
+  const gain = (id, cid) => {
+    let w = 0;
+    for (const [o, wv] of g.adj.get(id)) if (comm.get(o) === cid) w += wv;
+    return w - (tot.get(cid) || 0) * (g.deg.get(id) || 0) / (2 * m);
+  };
+  let improved = true, rounds = 0;
+  while (improved && rounds < 12) {
+    improved = false; rounds++;
+    for (const id of order) {
+      const cur = comm.get(id), ki = g.deg.get(id) || 0;
+      tot.set(cur, (tot.get(cur) || 0) - ki);
+      let best = cur, bestGain = gain(id, cur);
+      const seen = new Set([cur]);
+      for (const [o] of g.adj.get(id)) {
+        const oc = comm.get(o);
+        if (seen.has(oc)) continue;
+        seen.add(oc);
+        const gv = gain(id, oc);
+        if (gv > bestGain + 1e-9) { bestGain = gv; best = oc; }
+      }
+      comm.set(id, best);
+      tot.set(best, (tot.get(best) || 0) + ki);
+      if (best !== cur) improved = true;
+    }
+  }
+  // 孤立小簇并入边权最高的邻居簇，避免出现无意义的游离点。
+  const size = new Map();
+  for (const [, c] of comm) size.set(c, (size.get(c) || 0) + 1);
+  for (const id of order) {
+    const c = comm.get(id);
+    if ((size.get(c) || 0) > 1) continue;
+    let best = null, bw = 0;
+    for (const [o, wv] of g.adj.get(id)) { if (comm.get(o) !== c && wv > bw) { bw = wv; best = comm.get(o); } }
+    if (best) { comm.set(id, best); size.set(c, 0); size.set(best, (size.get(best) || 0) + 1); }
+  }
+  return comm;
+}
+
+/* ---------- 力导向布局（网格加速 + 碰撞消解 + 锚点稳定） ---------- */
+function resolveCollisions(nodes, gap, passes) {
+  let maxDim = 0;
+  for (const n of nodes) maxDim = Math.max(maxDim, n.w, n.h);
+  const cell = Math.max(120, maxDim + gap);
+  for (let p = 0; p < passes; p++) {
+    const grid = new Map();
+    for (const n of nodes) {
+      const key = Math.floor(n.x / cell) + ',' + Math.floor(n.y / cell);
+      let arr = grid.get(key); if (!arr) { arr = []; grid.set(key, arr); } arr.push(n);
+    }
+    for (const n of nodes) {
+      const cx = Math.floor(n.x / cell), cy = Math.floor(n.y / cell);
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        const arr = grid.get((cx + dx) + ',' + (cy + dy));
+        if (!arr) continue;
+        for (const o of arr) {
+          if (o === n) continue;
+          const ox = (n.w + o.w) / 2 + gap - Math.abs(n.x - o.x);
+          const oy = (n.h + o.h) / 2 + gap - Math.abs(n.y - o.y);
+          if (ox > 0 && oy > 0) {
+            if (ox < oy) { const s = (n.x < o.x ? -1 : 1) * ox / 2; n.x += s; o.x -= s; }
+            else { const s = (n.y < o.y ? -1 : 1) * oy / 2; n.y += s; o.y -= s; }
+          }
+        }
+      }
+    }
+  }
+}
+function forceLayout(nodes, edges, opts) {
+  const n = nodes.length;
+  if (!n) return;
+  const idx = new Map(nodes.map((v, i) => [v.id, i]));
+  const k = opts.k || Math.sqrt((opts.area || 100000) / n);
+  let temp = opts.temp || k * 0.9;
+  const iters = opts.iterations;
+  for (let it = 0; it < iters; it++) {
+    const cell = Math.max(k * 1.6, 90);
+    const grid = new Map();
+    for (const v of nodes) {
+      const key = Math.floor(v.x / cell) + ',' + Math.floor(v.y / cell);
+      let arr = grid.get(key); if (!arr) { arr = []; grid.set(key, arr); } arr.push(v);
+    }
+    for (const v of nodes) { v.fx = 0; v.fy = 0; }
+    for (const v of nodes) {
+      const cx = Math.floor(v.x / cell), cy = Math.floor(v.y / cell);
+      for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) {
+        const arr = grid.get((cx + dx) + ',' + (cy + dy));
+        if (!arr) continue;
+        for (const o of arr) {
+          if (o === v) continue;
+          let ddx = v.x - o.x, ddy = v.y - o.y, d2 = ddx * ddx + ddy * ddy;
+          if (d2 < 1e-4) { const h = hash32(v.id + '|' + o.id); ddx = ((h % 7) - 3) * 0.13 || 0.13; ddy = (((h >> 3) % 7) - 3) * 0.13 || 0.13; d2 = ddx * ddx + ddy * ddy; }
+          const d = Math.sqrt(d2);
+          const rep = (k * k) / d * opts.repulsion * (0.6 + 0.4 * Math.min(3, o.mass));
+          v.fx += ddx / d * rep; v.fy += ddy / d * rep;
+        }
+      }
+    }
+    for (const e of edges) {
+      const a = nodes[idx.get(e.from)], b = nodes[idx.get(e.to)];
+      if (!a || !b) continue;
+      const ddx = b.x - a.x, ddy = b.y - a.y, d = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+      const f = (d * d) / k * (e._w != null ? e._w : edgeWeight(e)) * opts.attraction;
+      a.fx += ddx / d * f; a.fy += ddy / d * f; b.fx -= ddx / d * f; b.fy -= ddy / d * f;
+    }
+    for (const v of nodes) {
+      if (v.cx != null) { v.fx += (v.cx - v.x) * opts.gravity; v.fy += (v.cy - v.y) * opts.gravity; }
+      if (v.anchor) { v.fx += (v.anchor.x - v.x) * opts.anchor; v.fy += (v.anchor.y - v.y) * opts.anchor; }
+    }
+    for (const v of nodes) {
+      const f = Math.sqrt(v.fx * v.fx + v.fy * v.fy) || 1;
+      const step = Math.min(f, temp) / Math.max(1, v.mass);
+      v.x += v.fx / f * step; v.y += v.fy / f * step;
+    }
+    temp *= opts.cooling;
+    if (it % 3 === 0) resolveCollisions(nodes, opts.gap, 1);
+  }
+  resolveCollisions(nodes, opts.gap, 4);
+}
+
+/* ---------- 标签避碰（全局视图） ---------- */
+function placeLabels(nodes) {
+  const placed = [];
+  const overlaps = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  const sorted = [...nodes].sort((a, b) => b.imp - a.imp || a.id.localeCompare(b.id));
+  for (const n of sorted) {
+    const w = n.labelW, h = 16;
+    const cands = [
+      { cls: '', x: n.x + 12, y: n.y - h / 2 },
+      { cls: 'left', x: n.x - 12 - w, y: n.y - h / 2 },
+      { cls: 'below', x: n.x - w / 2, y: n.y + 12 },
+      { cls: 'above', x: n.x - w / 2, y: n.y - 12 - h }];
+    let chosen = null;
+    for (const c of cands) {
+      const rect = { x: c.x, y: c.y, w, h };
+      if (placed.some(p => overlaps(rect, p))) continue;
+      if (nodes.some(o => o !== n && overlaps(rect, { x: o.x - 9, y: o.y - 9, w: 18, h: 18 }))) continue;
+      chosen = c; placed.push(rect); break;
+    }
+    if (!chosen) { n.label = { cls: 'hidden', x: n.x + 12, y: n.y - h / 2 }; placed.push({ x: n.x + 12, y: n.y - h / 2, w, h }); }
+    else n.label = chosen;
+  }
+}
+
+/* ---------- 画布空间利用：按视口比例压缩过长的轴，再消解碰撞 ---------- */
+function itemsBounds(items) {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const v of items) {
+    minX = Math.min(minX, v.x - v.w / 2); maxX = Math.max(maxX, v.x + v.w / 2);
+    minY = Math.min(minY, v.y - v.h / 2); maxY = Math.max(maxY, v.y + v.h / 2);
+  }
+  return { x: minX, y: minY, w: Math.max(1, maxX - minX), h: Math.max(1, maxY - minY) };
+}
+function compactToAspect(items, target, gap, tolerance) {
+  for (let guard = 0; guard < 14; guard++) {
+    const b = itemsBounds(items), a = b.w / b.h;
+    if (a < target * (1 - tolerance)) {
+      const f = clamp(a / target, 0.6, 1), cy = b.y + b.h / 2;
+      for (const v of items) v.y = cy + (v.y - cy) * f;
+    } else if (a > target * (1 + tolerance)) {
+      const f = clamp(target / a, 0.6, 1), cx = b.x + b.w / 2;
+      for (const v of items) v.x = cx + (v.x - cx) * f;
+    } else break;
+    resolveCollisions(items, gap, 6);
+  }
+}
+
+/* ---------- 布局入口（带缓存与锚点） ---------- */
+const layoutCache = new Map();
+function measureLabel(text, font) {
+  if (!measureLabel.ctx) measureLabel.ctx = document.createElement('canvas').getContext('2d');
+  measureLabel.ctx.font = font;
+  return Math.ceil(measureLabel.ctx.measureText(text).width);
+}
+function computeLayout(footprint) {
+  const nodes = visibleNodes();
+  const vb = graphEl ? graphEl.getBoundingClientRect() : { width: 1200, height: 760 };
+  const targetAspect = clamp((vb.width - 72) / Math.max(200, vb.height - 178), 0.6, 3.2);
+  const key = [state.mode, state.domain || '-', state.search, footprint, nodes.length,
+    hash32(nodes.map(n => n.id).join(',')), DATA.revision, Math.round(targetAspect * 8)].join('|');
+  if (layoutCache.has(key)) return layoutCache.get(key);
+  const ids = new Set(nodes.map(n => n.id));
+  const edges = DATA.edges.filter(e => ids.has(e.from) && ids.has(e.to));
+  const g = buildGraph(nodes, edges);
+  const comm = detectClusters(nodes, g);
+  const anchors = (DATA.layout && DATA.layout.positions) || {};
+  const anchored = nodes.filter(n => anchors[n.id]).length;
+  const clusterIds = [...new Set([...comm.values()])].sort();
+  const clusterInfo = clusterIds.map((cid, i) => {
+    const members = nodes.filter(n => comm.get(n.id) === cid);
+    return { id: cid, index: i, members, size: members.length,
+      domains: [...new Set(members.map(n => n.domain))],
+      label: members.length > 1 ? (domainLabel(members[0].domain) + ' · ' + members.length) : members[0].title };
+  });
+  // 簇图：簇间边权决定多中心结构，而不是按领域排成大圆。
+  const cIndex = new Map(clusterInfo.map(c => [c.id, c]));
+  const inter = new Map();
+  for (const e of edges) {
+    const a = comm.get(e.from), b = comm.get(e.to);
+    if (a === b) continue;
+    const k2 = a < b ? a + '|' + b : b + '|' + a;
+    inter.set(k2, (inter.get(k2) || 0) + edgeWeight(e));
+  }
+  const clusterEdges = [...inter.entries()].map(([k2, w]) => { const [a, b] = k2.split('|'); return { from: a, to: b, w }; });
+  const order = [...clusterInfo].sort((a, b) => b.size - a.size || a.id.localeCompare(b.id));
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  const clusterSpread = clamp(60 + Math.sqrt(nodes.length) * 20, 100, 320);
+  const cNodes = order.map((c, i) => {
+    const r = Math.sqrt(i + 0.6) * clusterSpread;
+    return { id: c.id, x: Math.cos(i * golden) * r, y: Math.sin(i * golden) * r,
+      w: 90 + c.size * 16, h: 90 + c.size * 16, mass: 1 + c.size * 0.3, imp: c.size };
+  });
+  forceLayout(cNodes, clusterEdges.map(e => ({ from: e.from, to: e.to, _w: e.w })), {
+    k: clusterSpread, iterations: 200, temp: clusterSpread * 0.8, cooling: 0.985,
+    repulsion: 1.0, attraction: 0.1, gravity: 0.8, anchor: 0, gap: 40 });
+  const cPos = new Map(cNodes.map(c => [c.id, c]));
+  // 节点初始位置：簇中心 + 确定性散布；已有锚点的节点保持原位。
+  const rand = rng(hash32(nodes.map(n => n.id).join(',')) + DATA.revision);
+  const items = nodes.map(n => {
+    const c = cPos.get(comm.get(n.id));
+    const imp = importance(n, g.deg);
+    const a = anchors[n.id];
+    const spread = Math.min(170, 24 + Math.sqrt(clusterInfo.find(x => x.id === comm.get(n.id)).size) * 30);
+    const ang = rand() * Math.PI * 2, rad = Math.sqrt(rand()) * spread;
+    return { id: n.id, node: n, imp, mass: 1 + Math.min(3, imp / 3),
+      x: a ? a.x : c.x + Math.cos(ang) * rad, y: a ? a.y : c.y + Math.sin(ang) * rad,
+      anchor: a ? { x: a.x, y: a.y } : null, cx: c.x, cy: c.y,
+      w: 18, h: 18, cluster: comm.get(n.id) };
+  });
+  const itemById = new Map(items.map(v => [v.id, v]));
+  if (footprint === 'dot') {
+    for (const v of items) {
+      const r = clamp(5 + Math.sqrt(v.imp) * 2.2, 6, 15);
+      v.w = v.h = r * 2; v.r = r;
+      v.labelW = measureLabel(v.node.title, '600 13px "Segoe UI", "Microsoft YaHei", sans-serif');
+    }
+  } else {
+    for (const v of items) { const s = sizeFor(v.node, footprint); v.w = s.w; v.h = s.h; }
+  }
+  const gap = footprint === 'dot' ? 16 : 26;
+  const stable = anchored / Math.max(1, nodes.length) > 0.8;
+  const avgW = items.reduce((s, v) => s + v.w, 0) / Math.max(1, items.length);
+  const avgH = items.reduce((s, v) => s + v.h, 0) / Math.max(1, items.length);
+  const kNode = footprint === 'dot' ? 40 : clamp(Math.max(avgW, avgH) * 0.5, 100, 240);
+  forceLayout(items, edges, {
+    k: kNode,
+    iterations: stable ? 70 : (nodes.length > 220 ? 110 : nodes.length > 90 ? 170 : 260),
+    temp: stable ? kNode * 0.25 : kNode * 0.85, cooling: 0.985,
+    repulsion: 1.0, attraction: footprint === 'dot' ? 0.09 : 0.06,
+    gravity: footprint === 'dot' ? 0.7 : 0.75, anchor: 0.4, gap });
+  compactToAspect(items, targetAspect, gap, stable ? 0.45 : 0.22);
+  if (footprint === 'dot') placeLabels(items);
+  const result = { items, itemById, edges, clusters: clusterInfo.map(c => ({ ...c, x: cPos.get(c.id).x, y: cPos.get(c.id).y })),
+    footprint, stable, anchored };
+  layoutCache.set(key, result);
+  return result;
+}
+
+/* ---------- 卡片尺寸（先渲染测量，再布局） ---------- */
+const sizeCache = new Map();
+function sizeFor(node, footprint) {
+  const key = node.id + '|' + footprint;
+  if (sizeCache.has(key)) return sizeCache.get(key);
+  const w = footprint === 'detail' ? 400 : footprint === 'rich' ? 340 : footprint === 'structure' ? 300 : 240;
+  const probe = document.createElement('div');
+  probe.className = 'node card';
+  probe.style.cssText = `position:absolute;visibility:hidden;left:-9999px;top:0;width:${w}px`;
+  probe.innerHTML = cardHTML(node, footprint, true);
+  document.body.appendChild(probe);
+  const h = Math.ceil(probe.getBoundingClientRect().height) || 80;
+  probe.remove();
+  const size = { w, h };
+  sizeCache.set(key, size);
+  return size;
+}
+
+/* ---------- 卡片内容（语义缩放决定信息量） ---------- */
+function blockHTML(b) {
+  const kind = b.kind === 'code' ? 'code' : b.kind;
+  const body = b.kind === 'code' ? `<pre>${esc(b.text)}</pre>`
+    : b.kind === 'table' ? tableHTML(b.text)
+    : `<p>${esc(b.text)}</p>`;
+  return `<div class="node-block ${esc(kind)}"><h4>${esc(b.heading || b.kind)}</h4>${body}</div>`;
+}
+function tableHTML(text) {
+  const rows = text.split('\n').filter(r => r.trim().startsWith('|'));
+  if (rows.length < 2) return `<p>${esc(text)}</p>`;
+  const cells = rows.map(r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+  const head = cells[0], body = cells.slice(1).filter(r => !r.every(c => /^[-:]+$/.test(c)));
+  return `<table><thead><tr>${head.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function relCount(node) { return DATA.edges.filter(e => e.from === node.id || e.to === node.id).length; }
+function cardHTML(node, footprint, measuring) {
+  const kind = `<div class="kind">${esc(node.type)}${node.external ? ' · 外部领域' : ''}</div>`;
+  const title = `<div class="title">${esc(node.title)}</div>`;
+  if (footprint === 'structure') return `${title}`;
+  if (footprint === 'compact') return `${kind}${title}<p class="summary">${esc(node.summary)}</p>`;
+  const blocks = node.blocks || [];
+  const shown = footprint === 'rich' ? blocks.slice(0, 2) : blocks;
+  const parts = [kind, title, `<p class="summary">${esc(node.summary)}</p>`];
+  if (shown.length) parts.push(`<div class="node-blocks">${shown.map(blockHTML).join('')}</div>`);
+  if (footprint === 'detail' && !measuring) {
+    const sources = (node.source_refs || []).map(sid => DATA.sources.find(s => s.id === sid)).filter(Boolean);
+    if (sources.length) parts.push(`<div class="node-sources">来源：${sources.map(s => `${esc(s.title)}（${esc(s.verification)}）`).join('；')}</div>`);
+    parts.push(`<div class="node-actions"><button class="btn small primary" data-open-node="${esc(node.id)}">打开详情与学习指令</button><button class="btn small" data-practice-node="${esc(node.id)}">针对此节点练习</button></div>`);
+  }
+  return parts.join('');
+}
+
+/* ---------- 视图与渲染 ---------- */
+function visibleNodes() {
+  let ns = DATA.nodes;
+  if (state.mode === 'topic' && state.domain && !state.search) {
+    const inDomain = ns.filter(n => n.domain === state.domain);
+    const ids = new Set(inDomain.map(n => n.id));
+    const external = new Set();
+    DATA.edges.forEach(e => { if (ids.has(e.from) && !ids.has(e.to)) external.add(e.to); if (ids.has(e.to) && !ids.has(e.from)) external.add(e.from); });
+    ns = inDomain.concat(ns.filter(n => external.has(n.id)).map(n => ({ ...n, external: true })));
+  }
+  if (state.search) {
+    const q = state.search;
+    ns = ns.filter(n => (n.title + ' ' + n.id + ' ' + (n.aliases || []).join(' ') + ' ' + (n.summary || '')).toLowerCase().includes(q));
+  }
+  return ns;
+}
+function footprintForLevel(lv) { return state.mode === 'global' ? 'dot' : (lv >= 3 ? 'detail' : lv === 2 ? 'rich' : lv === 0 ? 'structure' : 'compact'); }
+function footprintFor() { return footprintForLevel(state.level); }
+function paddedBounds(items) {
+  const b = itemsBounds(items);
+  const pad = state.mode === 'global' ? 90 : 40;
+  return { x: b.x - pad, y: b.y - pad, w: b.w + pad * 2, h: b.h + pad * 2 };
+}
+function fit() {
+  if (!DATA.nodes.length) return;
+  const v = viewportBox();
+  let chosen = 0, chosenScale = 0.2;
+  for (let lv = 3; lv >= 0; lv--) {
+    const lay = computeLayout(footprintForLevel(lv));
+    if (!lay.items.length) continue;
+    const b = paddedBounds(lay.items);
+    const s = clamp(Math.min(v.availW / b.w, v.availH / b.h), 0.2, 1.25);
+    const lower = lv === 0 ? 0.2 : LEVEL_AT[lv - 1];
+    if (s >= lower || lv === 0) { chosen = lv; chosenScale = s; break; }
+  }
+  state.level = chosen;
+  render();
+  const b = bounds();
+  state.scale = chosenScale;
+  state.x = (v.rect.width - v.drawerW) / 2 - (b.x + b.w / 2) * state.scale;
+  state.y = v.top + v.availH / 2 - (b.y + b.h / 2) * state.scale;
+  state.autoFit = true;
+  applyTransform(); updateLevelChip();
+}
+function levelFromScale(s) {
+  const cur = state.level;
+  const up = (i) => s >= LEVEL_AT[i] + (cur > i ? -0.04 : 0.04);
+  let lv = 0;
+  for (let i = 0; i < LEVEL_AT.length; i++) if (up(i)) lv = i + 1;
+  return lv;
+}
+function ensureStage() {
+  if (stageEl) return;
+  graphEl = $('#graph');
+  graphEl.innerHTML = '<div class="stage" id="stage"><svg class="stage-edges" id="stage-edges" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8fa39c"/></marker></defs><g id="edges"></g><g id="edge-labels"></g></svg><div class="stage-nodes" id="stage-nodes"></div></div>';
+  stageEl = $('#stage'); edgesEl = $('#edges'); nodesEl = $('#stage-nodes');
+}
+function render() {
+  ensureStage();
+  const fp = footprintFor();
+  layout = computeLayout(fp);
+  const items = layout.items;
+  $('#crumb').innerHTML = `<b>${esc(DATA.title)}</b> ${state.mode === 'global' ? '/ 全局知识宇宙' : state.domain ? '/ ' + esc(domainLabel(state.domain)) : '/ 专题空间'}`;
+  nodesEl.innerHTML = '';
+  nodeEls = new Map();
+  const halos = [];
+  if (state.mode === 'global') {
+    for (const c of layout.clusters) {
+      if (c.size < 2) continue;
+      const r = 60 + Math.sqrt(c.size) * 46;
+      halos.push(`<circle class="cluster-halo" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${r.toFixed(1)}" style="--cluster-color:${domainColor(c.members[0].domain)}"></circle>`);
+    }
+  }
+  const svgEl = $('#stage-edges');
+  svgEl.innerHTML = `<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8fa39c"/></marker></defs><g id="edges">${halos.join('')}</g><g id="edge-labels"></g>`;
+  edgesEl = $('#edges');
+  for (const v of items) {
+    const n = v.node;
+    const el = document.createElement('div');
+    el.dataset.node = n.id;
+    el.style.setProperty('--node-color', domainColor(n.domain));
+    if (fp === 'dot') {
+      el.className = 'node dot' + (n.external ? ' external' : '');
+      el.style.cssText = `left:${v.x.toFixed(1)}px;top:${v.y.toFixed(1)}px;width:${v.w}px;height:${v.h}px;margin:${(-v.h / 2).toFixed(1)}px 0 0 ${(-v.w / 2).toFixed(1)}px`;
+      const showLabel = state.level >= 2 || v.imp >= 6 || v.id === state.selected;
+      el.innerHTML = `<span class="dot-label ${v.label.cls}${showLabel ? '' : ' hidden'}" style="left:${(v.label.x - v.x).toFixed(1)}px;top:${(v.label.y - v.y).toFixed(1)}px">${esc(n.title)}</span>`;
+    } else {
+      el.className = 'node card ' + fp + (n.external ? ' external' : '');
+      el.style.cssText = `left:${(v.x - v.w / 2).toFixed(1)}px;top:${(v.y - v.h / 2).toFixed(1)}px;width:${v.w}px`;
+      el.innerHTML = `<span class="node-accent"></span>${fp !== 'structure' ? `<span class="rel-count">${relCount(n)}</span>` : ''}${cardHTML(n, fp, false)}`;
+    }
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', n.title + '，查看详情与学习指令');
+    el.addEventListener('click', ev => {
+      const open = ev.target.closest('[data-open-node]');
+      const practice = ev.target.closest('[data-practice-node]');
+      state.selected = n.id; renderSelection();
+      if (practice) { openExercises(n.id); return; }
+      showNode(n.id);
+    });
+    el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); state.selected = n.id; showNode(n.id); } });
+    nodesEl.appendChild(el);
+    nodeEls.set(n.id, el);
+  }
+  if (state.mode === 'global') {
+    for (const c of layout.clusters) {
+      if (c.size < 2) continue;
+      const lab = document.createElement('div');
+      lab.className = 'cluster-label';
+      lab.style.cssText = `left:${c.x.toFixed(1)}px;top:${(c.y - (60 + Math.sqrt(c.size) * 46) - 14).toFixed(1)}px`;
+      lab.textContent = c.label;
+      nodesEl.appendChild(lab);
+    }
+  }
+  $('#empty-state').classList.toggle('visible', !items.length);
+  $('#graph').style.visibility = items.length ? 'visible' : 'hidden';
+  renderEdges(); applyTransform(); renderSelection(); renderList(); updateStats();
+}
+function clipToRect(v, tx, ty) {
+  const dx = tx - v.x, dy = ty - v.y;
+  if (!dx && !dy) return { x: v.x, y: v.y };
+  const hw = v.w / 2 + 2, hh = v.h / 2 + 2;
+  const sx = dx ? hw / Math.abs(dx) : Infinity, sy = dy ? hh / Math.abs(dy) : Infinity;
+  const s = Math.min(sx, sy, 1);
+  return { x: v.x + dx * s, y: v.y + dy * s };
+}
+function renderEdges() {
+  if (!layout) return;
+  const labels = $('#edge-labels');
+  edgesEl.innerHTML = '';
+  if (labels) labels.innerHTML = '';
+  edgeEls = [];
+  const filter = e => state.edgeFilter === 'all' || e.type === state.edgeFilter;
+  layout.edges.filter(filter).forEach((e, i) => {
+    const a = layout.itemById.get(e.from), b = layout.itemById.get(e.to);
+    if (!a || !b) return;
+    const p1 = clipToRect(a, b.x, b.y), p2 = clipToRect(b, a.x, a.y);
+    const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+    const nx = -(p2.y - p1.y), ny = (p2.x - p1.x), len = Math.hypot(nx, ny) || 1;
+    const bend = ((i % 5) - 2) * 0.06;
+    const cx = mx + nx / len * len * bend, cy = my + ny / len * len * bend;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const cross = a.node.domain !== b.node.domain;
+    path.setAttribute('d', `M${p1.x.toFixed(1)},${p1.y.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`);
+    path.setAttribute('class', 'edge' + (cross ? ' cross' : '') + (e.status === 'candidate' ? ' candidate' : ''));
+    path.setAttribute('marker-end', 'url(#arrow)');
+    path.dataset.id = e.id;
+    edgesEl.appendChild(path);
+    edgeEls.push({ el: path, e });
+    const near = state.selected === e.from || state.selected === e.to;
+    if (labels && (near || state.level >= 2)) {
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('class', 'edge-label');
+      t.setAttribute('x', cx.toFixed(1)); t.setAttribute('y', cy.toFixed(1));
+      t.setAttribute('text-anchor', 'middle');
+      t.textContent = e.predicate;
+      labels.appendChild(t);
+    }
+  });
+  renderSelection();
+}
+function renderSelection() {
+  const sel = state.selected;
+  nodeEls.forEach((el, id) => {
+    el.classList.toggle('selected', id === sel);
+    const near = !sel || id === sel || DATA.edges.some(e => (e.from === sel && e.to === id) || (e.to === sel && e.from === id));
+    el.classList.toggle('dim', !!sel && !near);
+  });
+  edgeEls.forEach(({ el, e }) => {
+    const near = !sel || e.from === sel || e.to === sel;
+    el.classList.toggle('dim', !!sel && !near);
+    el.classList.toggle('highlight', !!sel && near);
+  });
+}
+function applyTransform() { if (stageEl) stageEl.style.transform = `translate(${state.x.toFixed(1)}px,${state.y.toFixed(1)}px) scale(${state.scale.toFixed(4)})`; }
+function bounds() {
+  const items = layout ? layout.items : [];
+  if (!items.length) return { x: 0, y: 0, w: 800, h: 600 };
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const v of items) {
+    minX = Math.min(minX, v.x - v.w / 2); maxX = Math.max(maxX, v.x + v.w / 2);
+    minY = Math.min(minY, v.y - v.h / 2); maxY = Math.max(maxY, v.y + v.h / 2);
+  }
+  const pad = state.mode === 'global' ? 90 : 40;
+  return { x: minX - pad, y: minY - pad, w: maxX - minX + pad * 2, h: maxY - minY + pad * 2 };
+}
+function viewportBox() {
+  const rect = graphEl.getBoundingClientRect();
+  const drawerW = state.drawerOpen && rect.width > 900 ? Math.min(460, rect.width * 0.4) : 0;
+  const top = rect.width < 900 ? 74 : 104, bottom = 74;
+  return { rect, drawerW, top, bottom, availW: Math.max(120, rect.width - drawerW - 72), availH: Math.max(120, rect.height - top - bottom) };
+}
+function updateLevelChip() { const chip = $('#level-chip'); if (chip) chip.textContent = `语义层级 · ${LEVELS[state.level]}`; }
+function focusNode(id, minScale) {
+  const v = layout && layout.itemById.get(id);
+  if (!v) return;
+  const box = viewportBox();
+  if (minScale) state.scale = Math.max(state.scale, minScale);
+  state.x = (box.rect.width - box.drawerW) / 2 - v.x * state.scale;
+  state.y = box.top + box.availH / 2 - v.y * state.scale;
+  state.autoFit = false;
+  applyTransform(); syncLevel();
+}
+function zoom(f) {
+  const r = graphEl.getBoundingClientRect(), mx = r.width / 2, my = r.height / 2;
+  const old = state.scale, next = clamp(old * f, 0.18, 3.2);
+  state.x = mx - (mx - state.x) * next / old; state.y = my - (my - state.y) * next / old;
+  state.scale = next; state.autoFit = false;
+  applyTransform(); syncLevel();
+}
+function syncLevel() {
+  const next = levelFromScale(state.scale);
+  if (next === state.level) { updateLevelChip(); return; }
+  const focus = state.selected;
+  state.level = next;
+  render();
+  updateLevelChip();
+  if (focus && layout.itemById.get(focus)) focusNode(focus);
+}
+function updateStats() {
+  $('#stats').innerHTML = `<span><b>${layout.items.length}</b>可见实体</span><span><b>${layout.edges.length}</b>语义关系</span><span><b>${DATA.nodes.length} / ${DATA.edges.length}</b>全图实体 / 关系</span>`;
+}
+function setMode() {
+  $('#global-btn').classList.toggle('active', state.mode === 'global');
+  $('#topic-btn').classList.toggle('active', state.mode === 'topic');
+  $('#global-btn').setAttribute('aria-pressed', String(state.mode === 'global'));
+  $('#topic-btn').setAttribute('aria-pressed', String(state.mode === 'topic'));
+  $$('.domain').forEach(b => { const active = b.dataset.domain === state.domain; b.classList.toggle('active', active); b.setAttribute('aria-current', active ? 'true' : 'false'); });
+}
+function closeSidebar() { $('#sidebar').classList.remove('open'); $('#mobile-menu').setAttribute('aria-expanded', 'false'); }
+
+/* ---------- 上下文感知学习指令 ---------- */
+const DIRECTIONS = {
+  system: { title: '系统讲解', mode: 'study', ask: '请按「它解决什么问题 → 核心机制 → 适用边界 → 常见误解」的结构系统讲解，并给出 2 个具体例子和 1 个反例。', fact: 'counterexamples' },
+  principle: { title: '底层原理', mode: 'study', ask: '请讲清底层原理：从输入到输出的每一步、关键不变量、为什么这样设计、什么条件下会失效。', fact: 'constrainedBy' },
+  derive: { title: '公式推导', mode: 'study', ask: '请逐步推导相关公式或结论：写出符号定义、假设、每一步依据，并指出常见误用条件。', fact: 'math' },
+  read: { title: '原文精读与核验', mode: 'study', ask: '请基于我列出的参考资料核验并精读：区分哪些结论有原文支持、哪些仍需核验，并给出可检索的定位信息。', fact: 'sources' },
+  algo: { title: '算法演示', mode: 'practice', ask: '请用带中间状态的逐步演示讲解该算法，每一步先让我预测下一步，再揭示结果。', fact: 'steps' },
+  code: { title: '编程实践', mode: 'practice', ask: '请给我一个贴合该知识点的可独立完成的编程任务；我先写，你再评审，不要直接给参考实现。', fact: 'code' },
+  compare: { title: '概念辨析', mode: 'practice', ask: '请构造 3 组易混淆情境让我判断，我作答后再指出判别依据；不要先给结论。', fact: 'contrasts' },
+  interview: { title: '面试专项', mode: 'practice', ask: '请模拟一轮由浅入深的 3 问面试追问，我回答后再点评事实错误、表达结构与缺失点。', fact: 'jobs' },
+  transfer: { title: '知识迁移', mode: 'practice', ask: '请设计一个我没见过的新场景，要求我迁移该知识点；我作答后再评估迁移质量与边界。', fact: 'dependents' },
+  drill: { title: '实践训练', mode: 'practice', ask: '请按主动提取方式训练我：先出题并隐藏答案，我作答后再按要点评价，并记录我使用了几级提示。', fact: 'exercises' },
+  qa: { title: '答疑（我的问题）', mode: 'practice', ask: '请针对我记录的问题逐条解答：先澄清我的具体卡点，再给最小必要解释。', fact: 'openQuestions' }
+};
+// 基础分：知识性质决定优先方向
+const TYPE_BASE = {
+  concept: { system: 3, compare: 2, interview: 1 },
+  mechanism: { principle: 3, system: 2 },
+  algorithm: { algo: 3, code: 2 },
+  math: { derive: 3, system: 2 },
+  comparison: { compare: 3, transfer: 2 },
+  engineering: { code: 3, transfer: 2, interview: 1 },
+  question: { interview: 3, compare: 2 },
+  cause: { principle: 3, interview: 2 },
+  skill: { interview: 3, code: 2 }
+};
+// 稳定排序用的固定次序，避免同分时顺序漂移
+const DIRECTION_ORDER = ['system', 'principle', 'derive', 'read', 'algo', 'code', 'compare', 'interview', 'transfer', 'drill', 'qa'];
+
+function nodeFacts(node) {
+  const out = DATA.edges.filter(e => e.from === node.id || e.to === node.id);
+  const titles = ids => [...new Set(ids.map(id => byId(id)?.title).filter(Boolean))];
+  const notes = DATA.notes.filter(n => (n.node_ids || []).includes(node.id));
+  const blocks = node.blocks || [];
+  const sources = (node.source_refs || []).map(sid => DATA.sources.find(s => s.id === sid)).filter(Boolean);
+  return {
+    prereqs: titles(out.filter(e => e.to === node.id && e.type === 'prerequisite_for').map(e => e.from)),
+    dependents: titles(out.filter(e => e.from === node.id && e.type === 'prerequisite_for').map(e => e.to)),
+    contrasts: titles(out.filter(e => e.type === 'contrasts_with').map(e => (e.from === node.id ? e.to : e.from))),
+    constrainedBy: titles(out.filter(e => e.from === node.id && e.type === 'constrained_by').map(e => e.to)),
+    counterexamples: blocks.filter(b => b.kind === 'counterexample').map(b => b.heading || b.text.slice(0, 24)),
+    math: blocks.filter(b => b.kind === 'math').map(b => b.heading || b.text.slice(0, 24)),
+    code: blocks.filter(b => b.kind === 'code').map(b => b.heading || b.text.slice(0, 24)),
+    steps: blocks.filter(b => b.kind === 'diagram').map(b => b.heading || b.text.slice(0, 24)),
+    sources: sources.map(s => `${s.title}（${s.verification}）`),
+    unverified: sources.some(s => s.verification !== 'verified_support'),
+    notes: notes.map(n => n.title),
+    openQuestions: notes.filter(n => n.scene === 'open_question').map(n => String(n.text).slice(0, 90)),
+    exercises: DATA.exercises.filter(e => e.node_ids.includes(node.id)).map(e => e.title),
+    jobs: DATA.job_requirements.filter(j => j.node_ids.includes(node.id)).map(j => j.quote.slice(0, 90)),
+    reviews: DATA.review_state.filter(r => r.node_id === node.id),
+    degree: out.length
+  };
+}
+function scoreDirections(node, f) {
+  const score = { ...(TYPE_BASE[node.type] || { system: 3, compare: 2 }) };
+  const add = (k, v) => { score[k] = (score[k] || 0) + v; };
+  if (f.unverified) add('read', 3);
+  if (f.notes.length) add('qa', 3);
+  if (f.openQuestions.length) add('qa', 2);
+  if (f.reviews.some(r => r.state === 'needs_support')) add('drill', 3);
+  if (f.reviews.some(r => r.state.startsWith('demonstrated'))) add('transfer', 3);
+  if (f.exercises.length) add('drill', 2);
+  if (f.math.length) add('derive', 2);
+  if (f.code.length) add('code', 2);
+  if (f.steps.length) add('algo', 2);
+  if (f.counterexamples.length) add('compare', 2);
+  if (f.contrasts.length) add('compare', 2);
+  if (f.constrainedBy.length) add('principle', 2);
+  if (f.dependents.length) add('transfer', 2);   // 是别人的前置 → 练迁移
+  if (f.prereqs.length) add('system', 1);         // 自己有前置 → 先补整体
+  if (f.jobs.length) add('interview', 3);
+  if (f.degree >= 5) add('transfer', 1);         // 网络枢纽
+  return score;
+}
+function factLine(key, f) {
+  const pick = f[DIRECTIONS[key].fact];
+  if (!Array.isArray(pick) || !pick.length) return '';
+  const label = { counterexamples: '本节点已记录的反例', constrainedBy: '本节点记录的约束条件', math: '本节点已有公式块',
+    sources: '本节点参考资料与核验状态', steps: '本节点已有流程/图示块', code: '本节点已有代码块', contrasts: '本节点已有对比关系',
+    jobs: '与本节点相关的岗位要求原句', dependents: '把本节点当作前置的下游概念', exercises: '本节点已有练习',
+    openQuestions: '我尚未解决的问题' }[DIRECTIONS[key].fact] || '本节点要点';
+  return `\n\n【${label}】\n${pick.map(x => `· ${x}`).join('\n')}`;
+}
+function contextBlock(node) {
+  const lines = [`知识空间：${DATA.title}（版本 r${DATA.revision}）`,
+    `目标节点：${node.title}（类型 ${node.type}，领域 ${domainLabel(node.domain)}，稳定 ID ${node.id}）`];
+  if (node.summary) lines.push(`一句话定义：${node.summary}`);
+  const headings = (node.blocks || []).map(b => b.heading).filter(Boolean);
+  if (headings.length) lines.push(`已整理内容块：${headings.join('、')}`);
+  const pre = DATA.edges.filter(e => e.to === node.id && e.type === 'prerequisite_for').map(e => byId(e.from)?.title).filter(Boolean);
+  if (pre.length) lines.push(`前置知识：${pre.join('、')}`);
+  const rel = DATA.edges.filter(e => e.from === node.id || e.to === node.id).slice(0, 6)
+    .map(e => `${byId(e.from)?.title} —${e.predicate}→ ${byId(e.to)?.title}`);
+  if (rel.length) lines.push(`相关语义关系：${rel.join('；')}`);
+  const src = (node.source_refs || []).map(sid => DATA.sources.find(s => s.id === sid)).filter(Boolean)
+    .map(s => `${s.title}（${s.verification}）`);
+  if (src.length) lines.push(`参考资料与核验状态：${src.join('；')}`);
+  const notes = DATA.notes.filter(n => (n.node_ids || []).includes(node.id));
+  if (notes.length) lines.push(`我的原始记录：${notes.map(n => `${n.title}：${String(n.text).slice(0, 140)}`).join('｜')}`);
+  const rs = DATA.review_state.filter(r => r.node_id === node.id);
+  if (rs.length) lines.push(`当前掌握证据：${rs.map(r => `${r.dimension}=${stateName(r.state)}`).join('，')}`);
+  const ex = DATA.exercises.filter(e => e.node_ids.includes(node.id));
+  if (ex.length) lines.push(`已有练习：${ex.map(e => e.title).join('、')}`);
+  return lines.join('\n');
+}
+function buildPrompts(node) {
+  const f = nodeFacts(node);
+  const score = scoreDirections(node, f);
+  const ranked = Object.keys(score)
+    .filter(k => score[k] > 0 && DIRECTIONS[k])
+    .sort((a, b) => (score[b] - score[a]) || (DIRECTION_ORDER.indexOf(a) - DIRECTION_ORDER.indexOf(b)))
+    .slice(0, 5);
+  const ctx = contextBlock(node);
+  return ranked.map(key => {
+    const d = DIRECTIONS[key];
+    const mode = d.mode === 'study'
+      ? '本轮为资料学习模式：可以给出完整讲解，但请明确标注哪些是通用结论、哪些依赖具体实现或版本。'
+      : '本轮为实践训练模式：请先让我独立尝试，采用三级提示（方向 → 关键点 → 接近答案），我作答后再给完整反馈；不要一开始就给完整答案。';
+    const text = `我在忆星图知识空间中学习「${node.title}」，请带我做一次「${d.title}」。\n\n【已有上下文】\n${ctx}\n\n【本轮任务】\n${d.ask}${factLine(key, f)}\n\n【模式要求】\n${mode}\n\n【结束时】\n请把本轮新增知识、新发现的关系、对原有知识的纠错、我自己的理解、尚未解决的问题和练习结果整理成一份学习回流，交给忆星图合并；不要替我声明已经掌握。`;
+    return { key, title: d.title, mode: d.mode, text };
+  });
+}
+
+/* ---------- 详情抽屉 ---------- */
+let lastModalFocus = null;
+function openModal(title, kicker, body) {
+  lastModalFocus = document.activeElement;
+  $('#modal-title').textContent = title;
+  $('.modal-kicker').textContent = kicker || 'STARMAP · 知识空间';
+  $('#modal-body').innerHTML = body;
+  $('#modal').classList.add('open');
+  $('#close-modal').focus();
+}
+function closeModal() { if (!$('#modal').classList.contains('open')) return; $('#modal').classList.remove('open'); if (lastModalFocus?.isConnected) lastModalFocus.focus(); }
+function copyText(text) {
+  window.__lastCopied = text;
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(() => fallback());
+  }
+  return Promise.resolve(fallback());
+}
+function showNode(id) {
+  const n = byId(id);
+  if (!n) return;
+  const reviews = DATA.review_state.filter(r => r.node_id === id);
+  const incoming = DATA.edges.filter(e => e.to === id), outgoing = DATA.edges.filter(e => e.from === id);
+  const sources = (n.source_refs || []).map(sid => DATA.sources.find(s => s.id === sid)).filter(Boolean);
+  const prompts = buildPrompts(n);
+  $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#drawer-scrim').classList.add('open');
+  state.drawerOpen = true;
+  $('#drawer-head').innerHTML = `<button class="close" id="drawer-x" aria-label="关闭">×</button><div class="meta"><span class="tag">${esc(n.type)}</span><span class="tag">${esc(domainLabel(n.domain))}</span><span class="tag">${esc(n.status)}</span></div><h2>${esc(n.title)}</h2><div class="meta">稳定 ID · ${esc(n.id)}</div>`;
+  $('#drawer-x').onclick = closeDrawer;
+  const relations = [...outgoing.map(e => ({ arrow: '→', target: e.to, label: byId(e.to)?.title, predicate: e.predicate })),
+    ...incoming.map(e => ({ arrow: '←', target: e.from, label: byId(e.from)?.title, predicate: e.predicate }))];
+  $('#drawer-body').innerHTML = `<p class="drawer-lead">${esc(n.summary)}</p>${(n.blocks || []).map(b => `<section class="block"><h3>${esc(b.heading || b.kind)}</h3>${b.kind === 'code' ? `<pre>${esc(b.text)}</pre>` : b.kind === 'table' ? tableHTML(b.text) : `<p>${esc(b.text).replace(/\n/g, '<br>')}</p>`}</section>`).join('')}
+    <section class="block"><h3>全部语义关系 · ${relations.length}</h3><div class="meta">${relations.map(r => `<button class="tag relation" data-target="${esc(r.target)}" title="打开 ${esc(r.label)}">${r.arrow} ${esc(r.label)} · ${esc(r.predicate)}</button>`).join('') || '<span class="empty">暂无关系</span>'}</div></section>
+    <section class="evidence-box"><b>个人学习证据</b><br>${reviews.length ? reviews.map(r => `${esc(r.dimension)}：${esc(stateName(r.state))}${r.due ? ' · 到期 ' + esc(r.due) : ''}`).join('<br>') : '<span class="empty">未评估。浏览知识不等于已经掌握。</span>'}</section>
+    <section class="deep-panel" aria-label="深入学习"><div class="deep-head"><h3>深入了解</h3></div>
+      <p class="deep-guide">复制学习指令，在 TeleAgent 新建会话中继续学习。本页只提供学习指令预览与复制，不包含 AI 聊天面板。</p>
+      <div class="prompt-list">${prompts.map((p, i) => `<article class="prompt-card"><div class="prompt-card-head"><b>${esc(p.title)}</b><span class="mode-badge ${p.mode}">${p.mode === 'study' ? '资料学习' : '实践训练'}</span></div>
+        <textarea class="prompt-text" id="prompt-${i}" aria-label="${esc(p.title)} 学习指令">${esc(p.text)}</textarea>
+        <div class="prompt-actions"><button class="btn small primary" data-copy="${i}">复制学习指令</button><button class="btn small" data-reset="${i}" data-default="${esc(p.text)}">恢复默认</button></div></article>`).join('')}</div>
+      <div class="prompt-actions"><button class="btn small" id="copy-all-prompts">复制全部指令</button><button class="btn small" id="export-prompts">导出学习指令 (.md)</button></div>
+      <p class="prompt-note">指令已携带本节点的前置知识、语义关系、来源状态与个人记录，可在新会话中独立使用。</p></section>
+    <section class="return-panel"><h3>本轮学习回流</h3><p>学习结束后，把你的原话交给智能体整理回流；这里不代替 TeleAgent 生成总结。</p>
+      <textarea id="return-understanding" class="answer" placeholder="我自己的理解（原话，不会被改写）" aria-label="我的理解"></textarea>
+      <textarea id="return-questions" class="answer" style="min-height:90px" placeholder="尚未解决的问题" aria-label="尚未解决的问题"></textarea>
+      <div class="row"><button class="btn primary" id="save-return">加入本地补丁</button><button class="btn" id="export-return">导出回流草稿</button></div></section>
+    <div class="row"><button class="btn primary" id="node-practice">针对此节点练习</button><button class="btn" id="node-note">记录我的问题</button></div><div id="note-area"></div>
+    <section class="sources"><h3>来源与核验状态</h3>${sources.map(s => `<div class="source-item"><b>${esc(s.title)}</b><br>${esc(s.kind)} · ${esc(s.verification)}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">主动打开原文 ↗</a>` : ''}<br>${esc(s.locator || '')} ${esc(s.note || '')}</div>`).join('')}</section>`;
+  $('#drawer-body').querySelectorAll('[data-target]').forEach(b => b.onclick = () => { state.selected = b.dataset.target; showNode(b.dataset.target); renderSelection(); });
+  $('#drawer-body').querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
+    const text = $('#prompt-' + b.dataset.copy).value;
+    copyText(text).then(ok => toast(ok ? '已复制学习指令，可在 TeleAgent 新建会话粘贴' : '浏览器禁止复制，请手动选中复制'));
+  });
+  $('#drawer-body').querySelectorAll('[data-reset]').forEach(b => b.onclick = () => { $('#prompt-' + b.dataset.reset).value = b.dataset.default; toast('已恢复默认指令'); });
+  $('#copy-all-prompts').onclick = () => {
+    const all = prompts.map((p, i) => `## ${p.title}（${p.mode === 'study' ? '资料学习' : '实践训练'}）\n\n${$('#prompt-' + i).value}`).join('\n\n---\n\n');
+    copyText(all).then(ok => toast(ok ? '已复制全部学习指令' : '浏览器禁止复制，请使用导出'));
+  };
+  $('#export-prompts').onclick = () => {
+    const md = `# ${n.title} · 学习指令\n\n> 复制学习指令，在 TeleAgent 新建会话中继续学习。\n\n` + prompts.map((p, i) => `## ${p.title}（${p.mode === 'study' ? '资料学习' : '实践训练'}）\n\n${$('#prompt-' + i).value}`).join('\n\n---\n\n');
+    downloadText(`learning-prompts-${n.id}.md`, md, 'text/markdown');
+    toast('已导出学习指令');
+  };
+  $('#node-practice').onclick = () => openExercises(id);
+  $('#save-return').onclick = () => saveReturnDraft(n.id, false);
+  $('#export-return').onclick = () => saveReturnDraft(n.id, true);
+  $('#node-note').onclick = () => {
+    $('#note-area').innerHTML = `<textarea id="note-text" class="answer" placeholder="你的原话，不会由 AI 自动改写" aria-label="记录我的问题"></textarea><div class="row"><button class="btn primary" id="save-note">加入本地补丁</button></div>`;
+    $('#save-note').onclick = () => {
+      const text = $('#note-text').value.trim();
+      if (!text) { toast('请先写下你的问题'); return; }
+      state.pending.push({ request_id: crypto.randomUUID(), base_revision: DATA.revision, event: { type: 'annotation', title: '个人问题' },
+        operations: [{ op: 'add_note', value: { id: 'note-' + crypto.randomUUID(), title: '我的问题', text, node_ids: [id], scene: 'learning', origin: 'user_material' } }] });
+      saveDraft(); toast('已加入未同步补丁；导出后交回智能体合并'); $('#note-area').innerHTML = '';
+    };
+    $('#note-text').focus();
+  };
+  focusNode(id, 0.85);
+}
+function closeDrawer() {
+  $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); $('#drawer-scrim').classList.remove('open');
+  state.drawerOpen = false;
+  if (state.autoFit) fit();
+}
+function saveReturnDraft(nodeId, asFile) {
+  const understanding = ($('#return-understanding')?.value || '').trim();
+  const questions = ($('#return-questions')?.value || '').trim();
+  if (!understanding && !questions) { toast('请先写下你的理解或未解决问题'); return; }
+  const ops = [];
+  if (understanding) ops.push({ op: 'add_note', value: { id: 'note-' + crypto.randomUUID(), title: '我的理解（学习回流）', text: understanding, node_ids: [nodeId], scene: 'learning_return', origin: 'user_material' } });
+  if (questions) ops.push({ op: 'add_note', value: { id: 'note-' + crypto.randomUUID(), title: '尚未解决的问题', text: questions, node_ids: [nodeId], scene: 'open_question', origin: 'user_material' } });
+  state.pending.push({ request_id: crypto.randomUUID(), base_revision: DATA.revision, event: { type: 'learning_return', title: '学习回流（用户原话）' }, operations: ops });
+  saveDraft();
+  if (asFile) {
+    download('learning-return.draft.json', { schema: 'starmap.learning-return.v1', workspace_id: DATA.workspace_id, revision: DATA.revision,
+      node_id: nodeId, created_at: new Date().toISOString(),
+      user_understanding: understanding ? [{ node_id: nodeId, text: understanding }] : [],
+      open_questions: questions ? [{ node_id: nodeId, text: questions }] : [],
+      note: '本文件只包含用户原话。AI 总结需由 Skill 在 TeleAgent 会话结束时生成，并通过 return-patch 校验后合并。' });
+    toast('已导出回流草稿与本地补丁');
+  } else toast('已加入未同步补丁；导出后交回智能体合并');
+}
+
+/* ---------- 训练与复习 ---------- */
+function openExercises(nodeId) {
+  const exercises = DATA.exercises.filter(e => !nodeId || e.node_ids.includes(nodeId));
+  openModal('主动提取训练', 'ACTIVE RECALL · 先答后看',
+    `<p>先作答，再核对。离线自评只记为 self_report，不会自动变成独立能力证明；参考答案存在于文件中，不是防作弊环境。</p><div class="exercise-list">${exercises.map(e => `<article class="exercise-card"><div class="exercise-meta">${esc(e.dimension)}</div><b>${esc(e.title)}</b><div>${esc(e.prompt)}</div><button class="btn primary" data-ex="${esc(e.id)}">开始作答</button></article>`).join('')}</div>${exercises.length ? '' : '<p class="empty">此节点暂无练习。</p>'}<div class="row"><button class="btn" id="open-plan">查看复习计划</button></div>`);
+  $('#modal-body').querySelectorAll('[data-ex]').forEach(b => b.onclick = () => startExercise(b.dataset.ex));
+  $('#open-plan').onclick = showPlan;
+}
+function startExercise(id) {
+  const e = DATA.exercises.find(x => x.id === id);
+  state.currentExercise = e;
+  state.hintLevel = 0; // 提示状态按题隔离，避免跨练习残留
+  $('#modal-body').innerHTML = `<button class="control" id="back-ex">← 返回题目</button><h3 style="margin-top:18px">${esc(e.title)}</h3><p>${esc(e.prompt)}</p><textarea id="response" class="answer" placeholder="先独立写下答案；不要参考其他节点。"></textarea><div id="hint-box"></div><div class="row"><button class="btn" id="hint-btn">请求提示</button><button class="btn primary" id="submit-answer">提交自评</button></div><div id="feedback"></div>`;
+  $('#back-ex').onclick = () => openExercises(e.node_ids[0]);
+  $('#hint-btn').onclick = () => {
+    const max = e.hints.length;
+    if (state.hintLevel >= max) { toast(`本题只有 ${max} 级提示`); return; }
+    state.hintLevel += 1;
+    const hint = e.hints.find(h => h.level === state.hintLevel);
+    $('#hint-box').innerHTML = `<div class="hint">提示 ${state.hintLevel} / ${max}：${esc(hint?.text || '')}</div>`;
+  };
+  $('#submit-answer').onclick = () => submitSelfAssessment(e);
+  $('#response').focus();
+}
+function submitSelfAssessment(e) {
+  const response = $('#response').value.trim();
+  if (!response) { toast('请先写下作答'); return; }
+  const choices = [['correct', '独立答对'], ['partial', '部分正确 / 提示后'], ['incorrect', '答错'], ['unverified', '未能可靠判断']];
+  $('#feedback').innerHTML = `<div class="reference"><b>参考作答（提交后显示）</b><br>${esc(e.reference_answer)}</div><p>离线自评记录，不是模型评分或客观测试。</p><div class="row">${choices.map(([v, t]) => `<button class="btn" data-result="${v}">${t}</button>`).join('')}</div>`;
+  $('#feedback').querySelectorAll('[data-result]').forEach(b => b.onclick = () => {
+    const outcome = b.dataset.result;
+    const value = { request_id: crypto.randomUUID(), exercise_id: e.id, node_id: e.node_ids[0], dimension: e.dimension,
+      response, outcome, hint_level: state.hintLevel, evidence_type: 'self_report', assessor: 'user_self_report',
+      criterion_results: [], feedback: '离线自评；需返回智能体复核', title: e.title };
+    state.pending.push({ request_id: value.request_id, base_revision: DATA.revision, event: { type: 'practice', title: '离线主动提取自评' },
+      operations: [{ op: 'record_attempt', value }] });
+    state.hintLevel = 0;
+    saveDraft(); toast('作答与提示已加入未同步补丁'); closeModal();
+  });
+}
+function showPlan() {
+  const items = DATA.review_state.filter(r => !r.due || new Date(r.due) <= new Date()).sort((a, b) => (a.due || '').localeCompare(b.due || ''));
+  $('#modal-body').innerHTML = `<h3>到期复习</h3><p>确定性优先级：到期 → 需加强 → 节点 ID。浏览不升级。</p>${items.length ? items.map(r => `<article class="exercise-card"><b>${esc(byId(r.node_id)?.title || r.node_id)}</b> · ${esc(stateName(r.state))}<br>到期：${esc(r.due || '未安排')}</article>`).join('') : '<p class="empty">暂无到期项目；可以主动选择新变式。</p>'}<div class="row"><button class="btn" id="plan-back">返回训练</button></div>`;
+  $('#plan-back').onclick = () => openExercises();
+}
+
+/* ---------- 邻接列表、导入导出 ---------- */
+function renderList() {
+  const el = $('#list-view');
+  if (!layout) return;
+  el.innerHTML = '<div class="list-view-head"><div><h2>结构化邻接列表</h2><p class="empty">每一条关系均可通过键盘与列表访问，不依赖画布缩放。</p></div><button class="btn" id="back-canvas">返回画布</button></div>' +
+    layout.items.map(v => {
+      const n = v.node;
+      const es = layout.edges.filter(e => e.from === n.id || e.to === n.id);
+      return `<article><h3><button class="btn subtle" data-list-node="${esc(n.id)}">${esc(n.title)} ↗</button></h3><p>${esc(n.summary)}</p><div class="meta">${es.map(e => `<span class="tag">${esc(byId(e.from)?.title)} —${esc(e.predicate)}→ ${esc(byId(e.to)?.title)}</span>`).join('') || '<span class="empty">暂无关系</span>'}</div></article>`;
+    }).join('');
+  $('#back-canvas').onclick = () => $('#list-btn').click();
+  el.querySelectorAll('[data-list-node]').forEach(b => b.onclick = () => { state.selected = b.dataset.listNode; showNode(b.dataset.listNode); renderSelection(); });
+}
+function download(name, obj) { downloadText(name, JSON.stringify(obj, null, 2), 'application/json'); }
+function downloadText(name, text, type) {
+  const blob = new Blob([text], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportPatch() {
+  if (!state.pending.length) { toast('暂无本地草稿'); return; }
+  download('workspace.patch.json', state.pending[0]);
+  toast('已导出第一个补丁；智能体合并后可继续导出其余草稿');
+}
+function exportSnapshot() { download('starmap.snapshot.json', DATA); toast('已导出完整快照；请勿把本地草稿当已保存'); }
+function exportLayoutHints() {
+  if (!layout) return;
+  const positions = {};
+  for (const v of layout.items) positions[v.id] = { x: Math.round(v.x * 100) / 100, y: Math.round(v.y * 100) / 100 };
+  download('layout-hints.json', { algorithm: 'relation-cluster-force', footprint: layout.footprint, positions });
+  toast('已导出布局锚点；合并后增量更新会尽量保持现有布局');
+}
+function importSnapshot() {
+  const f = $('#import-input').files[0];
+  if (!f) return;
+  if (f.size > 24_000_000) { toast('文件超过 24 MB'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const d = JSON.parse(reader.result);
+      if (d.schema_version !== 4 || !Array.isArray(d.nodes) || !Array.isArray(d.edges)) throw Error('schema');
+      window.location.hash = 'imported';
+      openModal('快照预检通过', 'IMPORT · 不覆盖真相源', '<p>浏览器只展示临时副本，不覆盖真相源。完整导入请使用 CLI：</p><pre>python scripts/workspace.py import --input 你的快照.json --workspace 新目录/workspace.json</pre>');
+    } catch { toast('快照结构无效，未导入'); }
+  };
+  reader.readAsText(f);
+  $('#import-input').value = '';
+}
+function restoreDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(draftKey) || 'null');
+    if (d) { state.pending = d.pending || []; saveDraft(); toast(`恢复 ${state.pending.length} 项未同步本地草稿`); }
+  } catch { /* 忽略损坏草稿 */ }
+}
+
+/* ---------- 侧栏与事件 ---------- */
+function buildSidebar() {
+  const groups = {};
+  DATA.nodes.forEach(n => (groups[n.domain] ??= []).push(n));
+  const due = dueItems().length;
+  $('#space-title').textContent = DATA.demo ? 'Python 后端 · 教学演示' : (DATA.title || '我的知识宇宙');
+  $('#space-description').textContent = DATA.demo ? '虚构教学数据，用于体验完整学习闭环。' : '让每一次学习，都连接到更大的图景。';
+  $('#metric-nodes').textContent = DATA.nodes.length;
+  $('#metric-domains').textContent = Object.keys(groups).length;
+  $('#metric-due').textContent = due;
+  $('#due-title').textContent = due ? `${due} 项学习等待回忆` : '建立你的学习节奏';
+  $('#due-copy').textContent = due ? '先独立作答，再核对参考。提示会被如实记录。' : '先独立回忆，再核对答案。每次作答都会留下证据。';
+  $('#domains').innerHTML = Object.entries(groups).map(([d, ns], i) => `<button class="domain" data-domain="${esc(d)}" style="--domain-color:${color(i)}"><span class="dot"></span>${esc(domainLabel(d))}<span class="count">${ns.length}</span></button>`).join('');
+  $('#domains').addEventListener('click', e => {
+    const b = e.target.closest('[data-domain]');
+    if (!b) return;
+    state.domain = b.dataset.domain; state.mode = 'topic'; state.selected = null;
+    closeDrawer(); closeSidebar(); setMode(); render(); fit();
+  });
+  $('#all-domains').onclick = () => { state.domain = null; state.mode = 'global'; state.selected = null; closeDrawer(); closeSidebar(); setMode(); render(); fit(); };
+  $('#review-entry').onclick = () => { closeSidebar(); openExercises(); };
+  $('#import-side').onclick = () => { closeSidebar(); $('#import-input').click(); };
+  $('#export-hints').onclick = () => { closeSidebar(); exportLayoutHints(); };
+}
+function buildFilters() {
+  const types = [...new Set(DATA.edges.map(e => e.type))];
+  $('#edge-filter').innerHTML = '<option value="all">全部关系</option>' + types.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+}
+function bind() {
+  $('#search').addEventListener('input', e => { state.search = e.target.value.trim().toLowerCase(); state.selected = null; render(); fit(); });
+  $('#global-btn').onclick = () => { state.mode = 'global'; state.domain = null; setMode(); render(); fit(); };
+  $('#topic-btn').onclick = () => { state.mode = 'topic'; if (state.domain && !DATA.nodes.some(n => n.domain === state.domain)) state.domain = null; setMode(); render(); fit(); };
+  $('#list-btn').onclick = () => { state.list = !state.list; $('#list-view').style.display = state.list ? 'block' : 'none'; $('#list-btn').setAttribute('aria-pressed', String(state.list)); renderList(); };
+  $('#edge-filter').onchange = e => { state.edgeFilter = e.target.value; renderEdges(); };
+  $('#zoom-in').onclick = () => zoom(1.2);
+  $('#zoom-out').onclick = () => zoom(1 / 1.2);
+  $('#fit').onclick = fit;
+  $('#export-patch').onclick = exportPatch;
+  $('#export-snapshot').onclick = exportSnapshot;
+  $('#import-input').onchange = importSnapshot;
+  $('#import-file').onclick = () => $('#import-input').click();
+  $('#mobile-menu').onclick = () => { const open = $('#sidebar').classList.toggle('open'); $('#mobile-menu').setAttribute('aria-expanded', String(open)); };
+  $('#drawer-scrim').onclick = closeDrawer;
+  $('#close-modal').onclick = closeModal;
+  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeDrawer(); closeModal(); closeSidebar(); }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); $('#search').focus(); }
+    if (e.key === 'Tab' && $('#modal').classList.contains('open')) {
+      const focusable = $$('#modal button, #modal textarea, #modal a[href], #modal input, #modal select, #modal [tabindex="0"]').filter(el => !el.disabled);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable.at(-1);
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  const graph = $('#graph');
+  graph.addEventListener('wheel', e => {
+    e.preventDefault();
+    const rect = graph.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const old = state.scale, next = clamp(old * Math.exp(-e.deltaY * 0.0012), 0.18, 3.2);
+    state.x = mx - (mx - state.x) * next / old; state.y = my - (my - state.y) * next / old;
+    state.scale = next; state.autoFit = false;
+    applyTransform(); syncLevel();
+  }, { passive: false });
+  const pointers = new Map();
+  let lastDist = 0;
+  graph.addEventListener('pointerdown', e => { if (e.target.closest('.node')) return; pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); graph.setPointerCapture(e.pointerId); graph.classList.add('dragging'); lastDist = 0; });
+  graph.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (lastDist) { state.scale = clamp(state.scale * (dist / lastDist), 0.18, 3.2); state.autoFit = false; applyTransform(); syncLevel(); }
+      lastDist = dist; return;
+    }
+    state.x += e.clientX - prev.x; state.y += e.clientY - prev.y; state.autoFit = false; applyTransform();
+  });
+  const up = e => { pointers.delete(e.pointerId); if (!pointers.size) graph.classList.remove('dragging'); lastDist = 0; };
+  graph.addEventListener('pointerup', up);
+  graph.addEventListener('pointercancel', up);
+  graph.addEventListener('dblclick', e => {
+    const g = e.target.closest('[data-node]');
+    if (!g) return;
+    const n = byId(g.dataset.node);
+    state.selected = n.id; state.domain = n.domain; state.mode = 'topic';
+    setMode(); render(); fit(); showNode(n.id);
+  });
+  if (window.ResizeObserver) {
+    let raf = 0;
+    new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (state.autoFit) fit(); else applyTransform(); }); }).observe(graph);
+  }
+}
+function init() {
+  const focus = DATA.focus_questions?.[0]?.node_ids?.[0];
+  state.domain = (byId(focus)?.domain) || DATA.nodes[0]?.domain || null;
+  ensureStage();
+  buildSidebar(); buildFilters(); setMode(); bind(); restoreDraft();
+  render();
+  requestAnimationFrame(fit);
+  $('#sync').textContent = DATA.demo ? '教学演示数据 · 非真实用户经历' : '本地快照 · 尚未同步';
+  $('#sync').classList.remove('pending');
+  $('#empty-guide').onclick = () => openModal('从一次学习开始', '把材料交给智能体，不需要先学 JSON 或图谱语法。',
+    '<div class="spec-note">“把今天的索引学习加入我的个人知识空间。”<br><br>“我正在准备 Python 后端岗位，先整理已有笔记，再告诉我缺什么。”</div><p>首次构建后，这个页面会从工作区重新生成。你的真实学习记录应保存在个人 workspace.json，而不是教学演示快照中。</p>');
+}
+init();
+</script></body></html>
